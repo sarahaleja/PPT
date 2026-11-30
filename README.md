@@ -25,7 +25,7 @@ Trabajo de grado en Ingeniería Física, Universidad del Cauca.
 | Paso | Tema | Estado |
 |---|---|---|
 | 0 | Escenario y supuestos globales | Ambiguo |
-| 1 | Propiedades del PTFE (Tabla 2.1) | Pendiente |
+| 1 | Propiedades del PTFE (Tabla 2.1) | Error (C1) |
 | 2 | Fuente de calor: circuito RLC y acoplamiento | Pendiente |
 | 3 | Calentamiento sin fusión (Ecs. 2.1–2.5) | Pendiente |
 | 4 | Cambio de fase y despolimerización (Ecs. 2.6–2.10) | Pendiente |
@@ -42,6 +42,7 @@ Trabajo de grado en Ingeniería Física, Universidad del Cauca.
 ```bash
 pip install markdown
 python3 animaciones/generar_paso0_dominio.py
+python3 simulaciones/figura_paso1.py
 python3 scripts/md_a_html.py docs/01_modelo_wu.md paginas/modelo_wu.html
 python3 scripts/md_a_html.py docs/02_correcciones.md paginas/correcciones.html
 ```

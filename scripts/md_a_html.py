@@ -21,6 +21,8 @@ src, salida = args[0], args[1]
 fragmento = open(args[2], encoding="utf-8").read() if len(args) > 2 else ""
 sin_envoltura = "--sin-envoltura" in sys.argv
 md = open(src, encoding="utf-8").read()
+# las anclas <a id="..."></a> solo sirven para la vista de GitHub; en la página el id lo lleva cada sección
+md = re.sub(r'^<a id="[^"]+"></a>\s*$', "", md, flags=re.M)
 import os
 estilo = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "hoja.css"), encoding="utf-8").read()
 
@@ -43,6 +45,8 @@ def decorar(h):
     # botones: enlaces cuyo texto empieza por "Ver corrección" o "Ver simulación"
     h = re.sub(r'<a href="([^"]+)">(Ver (?:corrección|simulación)[^<]*)</a>',
                r'<a class="boton" href="\1">\2</a>', h)
+    # enlaces entre documentos: apuntan a la página generada, no al .md
+    h = h.replace('href="02_correcciones.md', 'href="correcciones.html').replace('href="01_modelo_wu.md', 'href="modelo_wu.html')
     # animaciones: una imagen ../animaciones/NOMBRE.svg se reemplaza por NOMBRE.html si existe
     def animar(m):
         frag = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "animaciones", m.group(1) + ".html")
@@ -100,9 +104,11 @@ for sec in secciones:
         out.append(f'<section class="resumen" id="{ident}"><h2>{html.escape(titulo)}</h2>{envolver_tablas(md2h(cuerpo))}</section>')
         continue
 
-    m = re.match(r"(Paso \d+)\s*—\s*(.*)", titulo)
+    m = re.match(r"(Paso \d+|C\d+)\s*—\s*(.*)", titulo)
     if m:
         eyebrow, h2 = m.group(1), m.group(2)
+        if eyebrow.startswith("C"):
+            ident, eyebrow = eyebrow.lower(), "Corrección " + eyebrow
     else:
         eyebrow, h2 = "Datos de entrada", titulo
     # Cada fila del paso es un bloque "### Título" con dos subsecciones:
@@ -121,14 +127,20 @@ for sec in secciones:
         else:
             cab.append(f'<div class="aclara">{md2h(p)}</div>')
     filas = []
+    etiquetas = ["Ecuaciones de partida", "Estado y análisis"]
     for b in bloques:
         nombre, _, contenido = b.partition("\n")
-        izq, _, der = contenido.partition("#### Estado y análisis")
-        izq = izq.replace("#### Ecuaciones de partida", "", 1).strip()
+        # las dos subsecciones "#### ..." de cada bloque son las dos columnas; sus títulos rotulan las columnas
+        partes = re.split(r"^#### (.+)$", contenido, flags=re.M)
+        if len(partes) >= 5:
+            etiquetas = [partes[1].strip(), partes[3].strip()]
+            izq, der = partes[2].strip(), partes[4].strip()
+        else:
+            izq, der = contenido.strip(), ""
         filas.append(fila(f"**{nombre.strip()}**\n\n{izq}", der))
     num = eyebrow.split()[-1] if m else "P"
     out.append(f'<article class="paso" id="{ident}"><div class="paso-cab"><div class="eyebrow">{eyebrow}</div><h2>{html.escape(h2)}</h2>{"".join(cab)}</div>'
-               f'<div class="colcab"><div>Ecuaciones de partida</div><div>Estado y análisis</div></div>{"".join(filas)}{resultado(despues)}</article>')
+               f'<div class="colcab"><div>{etiquetas[0]}</div><div>{etiquetas[1]}</div></div>{"".join(filas)}{resultado(despues)}</article>')
 
 # --- cabecera del documento ---
 cab_lineas = cabecera.strip().splitlines()

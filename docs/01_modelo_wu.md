@@ -176,3 +176,190 @@ En este capítulo Wu usa la ley de Fourier sin discutirla. En el capítulo 3, pa
 > **Resultado del paso 0:** modelo 1D de una cara promedio, PTFE homogéneo con fusión nítida en 600 K, tres etapas, masa que sale solo como monómero liberado de inmediato, fuente de calor impuesta desde el circuito y conducción de Fourier. Estado global: Ambiguo, por tres supuestos implícitos que reviso más adelante (S0.1, S0.8 y S0.11).
 >
 > **Con este resultado →** sé qué zonas tiene el dominio y qué fenómenos entran. El siguiente paso es revisar las propiedades del PTFE que alimentan todas las ecuaciones (Tabla 2.1).
+
+---
+
+## Paso 1 — Propiedades del PTFE
+
+**Pregunta:** ¿con qué propiedades del material alimenta Wu las ecuaciones del modelo, y son coherentes entre sí?
+
+**Viene de:** Tabla 2.1 (p. 32). Las propiedades entran en las ecuaciones de conducción (Ecs. 2.3, 2.7, 2.16 y 2.17), en las condiciones de frontera (Ecs. 2.4 y 2.10), en la interfaz (Ecs. 2.11 y 2.12) y en la ablación (Ecs. 2.8, 2.14 y 2.15).
+
+### Propiedades térmicas del sólido y del fundido
+
+#### Ecuaciones de partida
+
+Wu da cada propiedad como función de la temperatura $T$ en K. El subíndice $c$ es el sólido cristalino ($T < T_m$) y el subíndice $a$, el fundido ($T \ge T_m$):
+
+| Propiedad | Fase | Expresión de Wu |
+|---|---|---|
+| Conductividad, W/(m·K) | sólido | $\lambda_c = (5.023 + 6.11\times10^{-2}T)\times10^{-2}$ |
+| | fundido | $\lambda_a = (87.53 - 0.14T + 5.82\times10^{-5}T^2)\times10^{-2}$ |
+| Densidad, kg/m³ | sólido | $\rho_c = (2.119 + 7.92\times10^{-4}T - 2.105\times10^{-6}T^2)\times10^{3}$ |
+| | fundido | $\rho_a = (2.07 - 7\times10^{-4}T)\times10^{3}$ |
+| Calor específico, J/(kg·K) | sólido | $C_c = 514.9 + 1.563T$ |
+| | fundido | $C_a = 904.2 + 0.653T$ |
+
+En el texto la conductividad se llama $k$ y en la tabla $\lambda$; son la misma propiedad.
+
+Con estas tres propiedades se obtiene la difusividad térmica, que controla qué tan rápido penetra el calor:
+
+$$a = \frac{\lambda}{\rho C}$$
+
+![Propiedades del PTFE según la Tabla 2.1 de Wu et al. entre 300 y 1500 K](../figuras/paso1_propiedades.png)
+
+Para qué sirve: son los coeficientes de las ecuaciones de conducción del sólido (Ec. 2.3) y del fundido (Ec. 2.7).
+
+#### Estado y análisis
+
+**Estado: Ambiguo**
+
+**S1.1 · Rango de validez no declarado**
+
+Wu no indica entre qué temperaturas valen las funciones, pero la superficie llega a 1439 K (Fig. 2.9). En ese rango la conductividad del fundido, que es un polinomio de segundo grado, tiene un mínimo de 0.033 W/(m·K) en 1203 K y luego vuelve a subir.
+
+| T [K] | $\lambda_a$ [W/(m·K)] | $a$ fundido [m²/s] |
+|---|---|---|
+| 600 | 0.245 | 1.14×10⁻⁷ |
+| 900 | 0.087 | 4.0×10⁻⁸ |
+| 1203 | 0.033 | 1.6×10⁻⁸ |
+| 1439 | 0.066 | 3.4×10⁻⁸ |
+
+La difusividad del fundido cae unas 7 veces entre 600 y 1200 K. Si esa forma es una extrapolación del ajuste y no un comportamiento medido, cambia cuánto calor entra al material y cuánto se queda en la superficie.
+
+**S1.2 · Saltos en la fusión**
+
+En $T_m$ = 600 K las propiedades saltan al pasar de sólido a fundido:
+
+| Propiedad | Sólido | Fundido | Razón |
+|---|---|---|---|
+| $\lambda$ | 0.417 | 0.245 | 1.70 |
+| $\rho$ | 1836 | 1650 | 1.11 |
+| $C$ | 1453 | 1296 | 1.12 |
+
+El calor específico **baja** al fundirse. Lo registro como observación: no contradice ninguna ecuación, pero es un rasgo del ajuste que conviene confirmar con su fuente (Arai, 1979).
+
+**S1.3 · La densidad del fundido cambia mucho**
+
+$\rho_a$ baja de 1650 kg/m³ en 600 K a 1063 kg/m³ en 1439 K, un 36 %. El modelo 1D mantiene fija la geometría y no considera la dilatación que ese cambio implica.
+
+[Ver simulación del Paso 1](https://colab.research.google.com/github/sarahaleja/PPT/blob/main/simulaciones/paso1_propiedades.ipynb)
+
+### Densidad de referencia
+
+#### Ecuaciones de partida
+
+| Símbolo | Valor | Definición según Wu |
+|---|---|---|
+| $\rho_{ref}$ | 1933 kg/m³ | densidad de referencia del PTFE a $T_c$ = 298 K |
+
+Entra en la velocidad de recesión de la superficie (Ec. 2.14):
+
+$$v = -\frac{\dot m}{\rho_{ref}}$$
+
+Para qué sirve: convierte el flujo másico ablacionado en cuánto retrocede la superficie (Paso 6, flujo másico y recesión).
+
+#### Estado y análisis
+
+**Estado: Error**
+
+**S1.4 · Dos densidades distintas para el mismo sólido a 298 K**
+
+La misma Tabla 2.1 da la densidad del sólido como función de $T$. Evaluada en 298 K:
+
+$$\rho_c(298\ \text{K}) = 2168\ \text{kg/m}^3$$
+
+Es decir, para el mismo material y la misma temperatura la tabla tiene dos valores: 1933 y 2168 kg/m³. La diferencia es de 12 %, y con $\rho_{ref}$ = 1933 la recesión calculada sale 12 % mayor.
+
+[Ver corrección C1](02_correcciones.md#c1)
+
+### Coeficientes ópticos y de superficie
+
+#### Ecuaciones de partida
+
+| Símbolo | Valor en la tabla | En SI | Dónde entra |
+|---|---|---|---|
+| $\alpha_c$ | 0.056 cm⁻¹ | 5.6 m⁻¹ | absorción en el sólido (Ecs. 2.1–2.3) |
+| $\alpha_a$ | 0.22 cm⁻¹ | 22 m⁻¹ | absorción en el fundido (Ec. 2.7) |
+| $\varepsilon$ | ~0.92 | — | radiación de la superficie (Ecs. 2.4 y 2.10) |
+| $R_r$ | no aparece | — | reflexión en la superficie (Ecs. 2.2, 2.4, 2.10 y 2.11) |
+
+Para qué sirve: reparten el flujo del arco entre lo que se refleja, lo que se absorbe en volumen y lo que la superficie emite.
+
+#### Estado y análisis
+
+**Estado: Ambiguo**
+
+**S1.5 · Falta el coeficiente de reflexión**
+
+$R_r$ aparece en cuatro ecuaciones, pero no está en la Tabla 2.1 ni en el texto del capítulo. Sin él el modelo no se puede reproducir exactamente.
+
+**S1.6 · La absorción en volumen es despreciable**
+
+La profundidad de penetración es $1/\alpha$: 18 cm en el sólido y 4.5 cm en el fundido. En la capa que se calienta durante un pulso, del orden de 1 µm, se absorbe una fracción $\alpha \cdot 1\ \mu\text{m}$:
+
+| Fase | Fracción absorbida en 1 µm |
+|---|---|
+| Sólido | 5.6×10⁻⁶ |
+| Fundido | 2.2×10⁻⁵ |
+
+En la práctica toda la energía del arco entra por la superficie. Esto importa en el Paso 3 (calentamiento sin fusión, Ecs. 2.1–2.5), donde la energía aparece a la vez como flujo superficial y como fuente en volumen.
+
+**S1.7 · Errata en la tabla**
+
+La fila de $\alpha_a$ dice "Absorption system" en lugar de "Absorption coefficient".
+
+### Calores latentes y cinética
+
+#### Ecuaciones de partida
+
+| Símbolo | Valor | Significado |
+|---|---|---|
+| $H_m$ | 5.86×10⁴ J/kg | calor latente de fusión |
+| $H_p$ | $1.774\times10^{6} - 279.2T$ J/kg | energía de despolimerización por unidad de masa |
+| $E_T$ | 3.473 MJ/kg | energía de activación |
+| $A_p$ | 3.1×10¹⁹ s⁻¹ | factor de frecuencia |
+| $B_p$ | 41 769 K | temperatura de activación |
+
+Wu relaciona la temperatura de activación con la energía de activación mediante la Ec. 2.9:
+
+$$B_p = \frac{E_T}{R}, \qquad R = 83.14\ \text{J/(kg·K)}$$
+
+Para qué sirve: $H_m$ entra en la interfaz sólido-fundido (Ecs. 2.11 y 2.12) y $H_p$, $A_p$ y $B_p$ en la despolimerización (Ecs. 2.8 y 2.15).
+
+#### Estado y análisis
+
+**Estado: Correcto**
+
+**S1.8 · Consistencia de la cinética**
+
+$$\frac{E_T}{R} = \frac{3.473\times10^{6}}{83.14} = 41 773\ \text{K}$$
+
+Coincide con $B_p$ = 41 769 K con una diferencia de 0.01 %. La constante $R$ = 83.14 J/(kg·K) está por unidad de masa: es la constante universal, 8.314 J/(mol·K), dividida entre la masa molar del C₂F₄, 0.100 kg/mol.
+
+**S1.9 · Energía de despolimerización**
+
+$H_p$ es positiva en todo el rango del modelo: 1.61×10⁶ J/kg en 600 K y 1.37×10⁶ J/kg en 1439 K.
+
+### Parámetros del circuito
+
+#### Ecuaciones de partida
+
+| Símbolo | Valor | Significado |
+|---|---|---|
+| $w$ | 15 mm | ancho de los electrodos |
+| $h$ | 45 mm | separación de los electrodos |
+| $C$ | 12 µF | capacitancia |
+| $V_0$ | 1500 V | voltaje de carga |
+| $R_{eq}$ | 25.28 mΩ | resistencia equivalente del circuito |
+| $L_{eq}$ | 51.33 nH | inductancia equivalente del circuito |
+
+Para qué sirve: definen la descarga y, con ella, el flujo de calor $I_0(t)$.
+
+#### Estado y análisis
+
+*Fila de definiciones: estos valores se revisan en el Paso 2 (fuente de calor).*
+
+> **Resultado del paso 1:** las propiedades están completas salvo $R_r$; la cinética es consistente ($B_p = E_T/R$), pero la densidad de referencia contradice a la propia tabla y las funciones del fundido se usan hasta 1439 K sin rango de validez declarado. Estado global: Error, por la densidad de referencia (S1.4).
+>
+> **Con este resultado →** tengo los coeficientes de todas las ecuaciones. El siguiente paso es la fuente de calor: cómo el circuito de la Tabla 2.1 se convierte en el flujo $I_0(t)$ que recibe la superficie.
