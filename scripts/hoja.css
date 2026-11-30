@@ -13,9 +13,9 @@ html, body { margin: 0; }
   --nota-borde: #d9b45a;
   --nota-tinta: #6b4e0e;
   --ok: #2c7a4b;
-  --font-display: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
-  --font-texto: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
-  --font-dato: "IBM Plex Mono", ui-monospace, "Consolas", monospace;
+  --font-display: 'Linux Libertine', 'Georgia', 'Times', serif;
+  --font-texto: sans-serif;
+  --font-dato: 'Menlo', 'Consolas', 'Liberation Mono', 'Courier New', monospace;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
@@ -164,3 +164,10 @@ td strong { color: var(--acento); }
 .sello-error { color: var(--error); }
 a.boton { display: inline-block; align-self: flex-start; font-family: var(--font-dato); font-size: .82rem; padding: 6px 12px; border-radius: 4px; border: 1px solid var(--acento); color: var(--acento); background: var(--hoja); text-decoration: none; }
 a.boton:hover, a.boton:focus-visible { background: var(--acento-suave); outline: none; }
+
+/* ---- Tipografía estilo Wikipedia: títulos serif de peso normal ---- */
+h1, h2 { font-weight: normal; }
+h1 { font-size: 2.1rem; }
+h2 { font-size: 1.7rem; padding-bottom: 4px; border-bottom: 1px solid var(--linea); }
+h3, .res h4, .nota h4 { font-family: var(--font-texto); font-weight: bold; }
+.res > p:first-child > strong:only-child, .nota > p > strong:only-child { font-family: var(--font-texto); font-weight: bold; }
