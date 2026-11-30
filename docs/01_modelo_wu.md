@@ -29,6 +29,10 @@ El propelente es una barra de PTFE cuya cara expuesta recibe el arco. El modelo 
 | $x = s_m(t)$ | interfaz sólido-fundido, a partir del Paso 4 |
 | $A_g = h w$ | área de la cara expuesta: separación $h$ por ancho $w$ de los electrodos |
 
+![Dominio unidimensional: barra de PTFE entre x = 0 y x = s, calentada por el arco en la cara](../animaciones/paso0_dominio.svg)
+
+El arco entrega el mismo flujo en toda la cara, así que la temperatura cambia solo a lo largo de $x$: cualquier corte vertical de la barra tiene la misma temperatura en toda su altura. Por eso basta una coordenada.
+
 Para qué sirve: define dónde se aplican las ecuaciones de conducción (Pasos 3, 4 y 7) y las condiciones de frontera.
 
 #### Estado y análisis

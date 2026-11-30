@@ -11,6 +11,7 @@ Trabajo de grado en Ingeniería Física, Universidad del Cauca.
 |---|---|
 | [`docs/01_modelo_wu.md`](docs/01_modelo_wu.md) | El modelo de Wu et al., capítulo 2, paso a paso: ecuaciones de partida a la izquierda, estado y análisis a la derecha |
 | [`docs/02_correcciones.md`](docs/02_correcciones.md) | Corrección de cada paso con estado Error |
+| [`animaciones/`](animaciones/) | Animaciones de apoyo: cada una tiene su generador en Python, el fragmento interactivo y una imagen fija para GitHub |
 | [`simulaciones/`](simulaciones/) | Notebooks de verificación numérica, ejecutables en Google Colab |
 | [`scripts/md_a_html.py`](scripts/md_a_html.py) | Convierte los documentos `.md` en páginas de hoja dividida |
 
@@ -40,6 +41,7 @@ Trabajo de grado en Ingeniería Física, Universidad del Cauca.
 
 ```bash
 pip install markdown
+python3 animaciones/generar_paso0_dominio.py
 python3 scripts/md_a_html.py docs/01_modelo_wu.md paginas/modelo_wu.html
 python3 scripts/md_a_html.py docs/02_correcciones.md paginas/correcciones.html
 ```

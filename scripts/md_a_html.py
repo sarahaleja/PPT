@@ -43,6 +43,11 @@ def decorar(h):
     # botones: enlaces cuyo texto empieza por "Ver corrección" o "Ver simulación"
     h = re.sub(r'<a href="([^"]+)">(Ver (?:corrección|simulación)[^<]*)</a>',
                r'<a class="boton" href="\1">\2</a>', h)
+    # animaciones: una imagen ../animaciones/NOMBRE.svg se reemplaza por NOMBRE.html si existe
+    def animar(m):
+        frag = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "animaciones", m.group(1) + ".html")
+        return open(frag, encoding="utf-8").read() if os.path.exists(frag) else m.group(0)
+    h = re.sub(r'<p><img alt="[^"]*" src="\.\./animaciones/([\w-]+)\.svg" ?/?></p>', animar, h)
     return h
 def md2h(t):
     return decorar(restaurar(markdown.markdown(proteger(t.strip()), extensions=["tables", "sane_lists"])))

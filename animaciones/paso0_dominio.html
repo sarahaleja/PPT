@@ -1,0 +1,103 @@
+<style>
+.d1 { display: flex; flex-direction: column; gap: 8px; margin: 4px 0; }
+.d1-svg { width: 100%; height: auto; background: var(--hoja, #fff); border: 1px solid var(--linea, #dde2ea); border-radius: 6px; }
+.d1-barra { fill: none; stroke: var(--tinta, #1b2330); stroke-width: 1.5; }
+.d1-interfaz { stroke: var(--tinta, #1b2330); stroke-width: 1.5; stroke-dasharray: 5 4; }
+.d1-electrodo { fill: var(--tenue, #5b6575); opacity: .55; }
+.d1-flecha { stroke: var(--acento, #1f4f9a); stroke-width: 2; }
+.d1-punta { fill: var(--acento, #1f4f9a); }
+.d1-eje { stroke: var(--tinta, #1b2330); stroke-width: 1.2; fill: none; }
+.d1-sonda { stroke: var(--tinta, #1b2330); stroke-width: 1; stroke-dasharray: 2 3; }
+.d1-et { font: 13px sans-serif; fill: var(--tinta, #1b2330); }
+.d1-claro { fill: #1b2330; }
+.d1-tenue { fill: var(--tenue, #5b6575); font-size: 12px; }
+.d1-ctrl { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; font-size: .85rem; color: var(--tenue, #5b6575); }
+.d1-ctrl button { font: inherit; color: var(--acento, #1f4f9a); background: var(--hoja, #fff); border: 1px solid var(--acento, #1f4f9a); border-radius: 4px; padding: 4px 12px; cursor: pointer; }
+.d1-ctrl button:hover, .d1-ctrl button:focus-visible { background: var(--acento-suave, #e8eef8); outline: none; }
+</style><figure class="d1"><svg viewBox="0 0 680 330" role="img" aria-labelledby="d1-tit d1-desc" class="d1-svg" xmlns="http://www.w3.org/2000/svg">
+<title id="d1-tit">Dominio unidimensional del modelo de Wu</title>
+<desc id="d1-desc">Barra de PTFE entre x = 0 y x = s. El arco entrega el mismo flujo de calor en toda la cara, así que la temperatura solo cambia a lo largo de x.</desc>
+<defs><marker id="d1-punta" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="d1-punta"/></marker>
+<linearGradient id="d1-rampa"><stop offset="0" stop-color="rgb(232,236,242)"/><stop offset=".35" stop-color="rgb(240,196,120)"/><stop offset=".7" stop-color="rgb(222,120,60)"/><stop offset="1" stop-color="rgb(179,38,30)"/></linearGradient>
+<radialGradient id="d1-arco" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#cfe3ff" stop-opacity=".95"/><stop offset="60%" stop-color="#7fb0f0" stop-opacity=".45"/><stop offset="100%" stop-color="#7fb0f0" stop-opacity="0"/></radialGradient></defs>
+<rect x="460" y="36" width="190" height="16" rx="2" class="d1-electrodo"/><text x="555" y="30" class="d1-et" text-anchor="middle">cátodo</text>
+<rect x="460" y="208" width="190" height="16" rx="2" class="d1-electrodo"/><text x="555" y="240" class="d1-et" text-anchor="middle">ánodo</text>
+<ellipse id="d1-plasma" cx="529.2" cy="130.0" rx="78" ry="76.0" fill="url(#d1-arco)"/>
+<text x="620" y="134.0" class="d1-et" text-anchor="middle">arco</text>
+<g id="d1-tiras"><rect x="70.00" y="70" width="5.46" height="120" fill="rgb(232,235,240)"/><rect x="74.86" y="70" width="5.46" height="120" fill="rgb(232,235,240)"/><rect x="79.73" y="70" width="5.46" height="120" fill="rgb(232,235,240)"/><rect x="84.59" y="70" width="5.46" height="120" fill="rgb(232,235,240)"/><rect x="89.46" y="70" width="5.46" height="120" fill="rgb(232,235,239)"/><rect x="94.33" y="70" width="5.46" height="120" fill="rgb(232,235,239)"/><rect x="99.19" y="70" width="5.46" height="120" fill="rgb(232,235,239)"/><rect x="104.06" y="70" width="5.46" height="120" fill="rgb(232,235,239)"/><rect x="108.92" y="70" width="5.46" height="120" fill="rgb(232,235,239)"/><rect x="113.78" y="70" width="5.46" height="120" fill="rgb(232,235,238)"/><rect x="118.65" y="70" width="5.46" height="120" fill="rgb(232,235,238)"/><rect x="123.52" y="70" width="5.46" height="120" fill="rgb(232,235,238)"/><rect x="128.38" y="70" width="5.46" height="120" fill="rgb(232,235,238)"/><rect x="133.25" y="70" width="5.46" height="120" fill="rgb(232,234,237)"/><rect x="138.11" y="70" width="5.46" height="120" fill="rgb(232,234,237)"/><rect x="142.98" y="70" width="5.46" height="120" fill="rgb(232,234,237)"/><rect x="147.84" y="70" width="5.46" height="120" fill="rgb(232,234,236)"/><rect x="152.70" y="70" width="5.46" height="120" fill="rgb(232,234,236)"/><rect x="157.57" y="70" width="5.46" height="120" fill="rgb(232,234,235)"/><rect x="162.44" y="70" width="5.46" height="120" fill="rgb(232,234,235)"/><rect x="167.30" y="70" width="5.46" height="120" fill="rgb(232,234,235)"/><rect x="172.17" y="70" width="5.46" height="120" fill="rgb(233,233,234)"/><rect x="177.03" y="70" width="5.46" height="120" fill="rgb(233,233,234)"/><rect x="181.90" y="70" width="5.46" height="120" fill="rgb(233,233,233)"/><rect x="186.76" y="70" width="5.46" height="120" fill="rgb(233,233,232)"/><rect x="191.62" y="70" width="5.46" height="120" fill="rgb(233,233,232)"/><rect x="196.49" y="70" width="5.46" height="120" fill="rgb(233,232,231)"/><rect x="201.36" y="70" width="5.46" height="120" fill="rgb(233,232,230)"/><rect x="206.22" y="70" width="5.46" height="120" fill="rgb(233,232,229)"/><rect x="211.09" y="70" width="5.46" height="120" fill="rgb(233,232,229)"/><rect x="215.95" y="70" width="5.46" height="120" fill="rgb(233,231,228)"/><rect x="220.81" y="70" width="5.46" height="120" fill="rgb(233,231,227)"/><rect x="225.68" y="70" width="5.46" height="120" fill="rgb(233,231,226)"/><rect x="230.55" y="70" width="5.46" height="120" fill="rgb(233,230,225)"/><rect x="235.41" y="70" width="5.46" height="120" fill="rgb(233,230,224)"/><rect x="240.28" y="70" width="5.46" height="120" fill="rgb(233,230,222)"/><rect x="245.14" y="70" width="5.46" height="120" fill="rgb(233,229,221)"/><rect x="250.00" y="70" width="5.46" height="120" fill="rgb(233,229,220)"/><rect x="254.87" y="70" width="5.46" height="120" fill="rgb(234,228,218)"/><rect x="259.74" y="70" width="5.46" height="120" fill="rgb(234,228,217)"/><rect x="264.60" y="70" width="5.46" height="120" fill="rgb(234,227,215)"/><rect x="269.47" y="70" width="5.46" height="120" fill="rgb(234,227,213)"/><rect x="274.33" y="70" width="5.46" height="120" fill="rgb(234,226,211)"/><rect x="279.20" y="70" width="5.46" height="120" fill="rgb(234,225,209)"/><rect x="284.06" y="70" width="5.46" height="120" fill="rgb(234,224,207)"/><rect x="288.93" y="70" width="5.46" height="120" fill="rgb(234,224,204)"/><rect x="293.79" y="70" width="5.46" height="120" fill="rgb(235,223,202)"/><rect x="298.65" y="70" width="5.46" height="120" fill="rgb(235,222,199)"/><rect x="303.52" y="70" width="5.46" height="120" fill="rgb(235,221,196)"/><rect x="308.38" y="70" width="5.46" height="120" fill="rgb(235,220,193)"/><rect x="313.25" y="70" width="5.46" height="120" fill="rgb(235,219,190)"/><rect x="318.12" y="70" width="5.46" height="120" fill="rgb(236,218,187)"/><rect x="322.98" y="70" width="5.46" height="120" fill="rgb(236,217,183)"/><rect x="327.85" y="70" width="5.46" height="120" fill="rgb(236,215,179)"/><rect x="332.71" y="70" width="5.46" height="120" fill="rgb(236,214,175)"/><rect x="337.57" y="70" width="5.46" height="120" fill="rgb(237,213,170)"/><rect x="342.44" y="70" width="5.46" height="120" fill="rgb(237,211,166)"/><rect x="347.31" y="70" width="5.46" height="120" fill="rgb(237,209,161)"/><rect x="352.17" y="70" width="5.46" height="120" fill="rgb(238,208,155)"/><rect x="357.04" y="70" width="5.46" height="120" fill="rgb(238,206,149)"/><rect x="361.90" y="70" width="5.46" height="120" fill="rgb(238,204,143)"/><rect x="366.76" y="70" width="5.46" height="120" fill="rgb(239,201,137)"/><rect x="371.63" y="70" width="5.46" height="120" fill="rgb(239,199,129)"/><rect x="376.50" y="70" width="5.46" height="120" fill="rgb(240,197,122)"/><rect x="381.36" y="70" width="5.46" height="120" fill="rgb(239,192,117)"/><rect x="386.23" y="70" width="5.46" height="120" fill="rgb(238,187,113)"/><rect x="391.09" y="70" width="5.46" height="120" fill="rgb(237,181,108)"/><rect x="395.96" y="70" width="5.46" height="120" fill="rgb(235,175,104)"/><rect x="400.82" y="70" width="5.46" height="120" fill="rgb(234,169,98)"/><rect x="405.69" y="70" width="5.46" height="120" fill="rgb(232,162,93)"/><rect x="410.55" y="70" width="5.46" height="120" fill="rgb(230,154,87)"/><rect x="415.42" y="70" width="5.46" height="120" fill="rgb(228,147,81)"/><rect x="420.28" y="70" width="5.46" height="120" fill="rgb(226,138,74)"/><rect x="425.15" y="70" width="5.46" height="120" fill="rgb(224,129,67)"/><rect x="430.01" y="70" width="5.46" height="120" fill="rgb(222,120,60)"/><rect x="434.88" y="70" width="5.46" height="120" fill="rgb(215,107,55)"/><rect x="439.74" y="70" width="5.46" height="120" fill="rgb(208,93,50)"/><rect x="444.61" y="70" width="5.46" height="120" fill="rgb(200,79,45)"/><rect x="449.47" y="70" width="5.46" height="120" fill="rgb(192,63,39)"/><rect x="454.34" y="70" width="5.46" height="120" fill="rgb(184,47,33)"/></g>
+<rect id="d1-borde" x="70" y="70" width="389.20" height="120" class="d1-barra"/>
+<line id="d1-sm" x1="390.18" y1="70" x2="390.18" y2="190" class="d1-interfaz"/>
+<g id="d1-flechas"><line x1="521.2" y1="82" x2="471.2" y2="82" class="d1-flecha" marker-end="url(#d1-punta)"/><line x1="521.2" y1="106" x2="471.2" y2="106" class="d1-flecha" marker-end="url(#d1-punta)"/><line x1="521.2" y1="130" x2="471.2" y2="130" class="d1-flecha" marker-end="url(#d1-punta)"/><line x1="521.2" y1="154" x2="471.2" y2="154" class="d1-flecha" marker-end="url(#d1-punta)"/><line x1="521.2" y1="178" x2="471.2" y2="178" class="d1-flecha" marker-end="url(#d1-punta)"/></g>
+<text id="d1-fund" x="424.69" y="62" class="d1-et" text-anchor="middle">fundido</text>
+<rect x="510" y="286" width="120" height="10" fill="url(#d1-rampa)" stroke="#9aa5b6" stroke-width=".5"/>
+<text x="504" y="295" class="d1-et d1-tenue" text-anchor="end">T baja</text>
+<text x="636" y="295" class="d1-et d1-tenue">T alta</text>
+<text x="80" y="92" class="d1-et d1-claro">PTFE sólido</text>
+<line x1="70" y1="260" x2="490" y2="260" class="d1-eje" marker-end="url(#d1-punta)"/>
+<text x="498" y="264" class="d1-et">x</text>
+<line x1="70" y1="254" x2="70" y2="266" class="d1-eje"/><text x="70" y="282" class="d1-et" text-anchor="middle">0 (cola)</text>
+<g id="d1-marca-sm"><line x1="390.18" y1="254" x2="390.18" y2="266" class="d1-eje"/><text x="390.18" y="282" class="d1-et" text-anchor="end">s<tspan baseline-shift="sub" font-size="10">m</tspan>(t)</text></g>
+<g id="d1-marca-s"><line x1="459.20" y1="254" x2="459.20" y2="266" class="d1-eje"/><text x="463.20" y="282" class="d1-et">s(t)</text></g>
+<line id="d1-sonda" x1="0" y1="64" x2="0" y2="196" class="d1-sonda" visibility="hidden"/>
+<text id="d1-sonda-t" x="0" y="60" class="d1-et" text-anchor="middle" visibility="hidden"></text>
+<text x="70" y="318" class="d1-et d1-tenue">Escala exagerada: en un pulso real la capa calentada mide del orden de 1 µm.</text>
+</svg><div class="d1-ctrl"><button id="d1-play" type="button">Pausar</button><button id="d1-reset" type="button">Reiniciar</button><span id="d1-t" aria-live="polite"></span></div></figure><script>
+(function () {
+  const X0 = 70, X1 = 470, Y0 = 70, Y1 = 190, N = 80, DUR = 9000;
+  const stops = [[0,[232,236,242]],[.35,[240,196,120]],[.7,[222,120,60]],[1,[179,38,30]]];
+  function color(f) {
+    for (let k = 0; k < stops.length - 1; k++) {
+      const [a, ca] = stops[k], [b, cb] = stops[k + 1];
+      if (f <= b) { const u = (f - a) / (b - a); return `rgb(${ca.map((c, i) => Math.round(c + u * (cb[i] - c))).join(",")})`; }
+    }
+    return "rgb(179,38,30)";
+  }
+  const svgNS = "http://www.w3.org/2000/svg";
+  const g = document.getElementById("d1-tiras"); g.innerHTML = "";
+  const tiras = [];
+  for (let i = 0; i < N; i++) { const r = document.createElementNS(svgNS, "rect"); r.setAttribute("y", Y0); r.setAttribute("height", Y1 - Y0); g.appendChild(r); tiras.push(r); }
+  const borde = document.getElementById("d1-borde"), sm = document.getElementById("d1-sm"),
+        msm = document.getElementById("d1-marca-sm"), ms = document.getElementById("d1-marca-s"),
+        flechas = document.getElementById("d1-flechas"), plasma = document.getElementById("d1-plasma"),
+        sonda = document.getElementById("d1-sonda"), fund = document.getElementById("d1-fund"), sondaT = document.getElementById("d1-sonda-t"),
+        boton = document.getElementById("d1-play"), tiempo = document.getElementById("d1-t");
+  let t = 0, corriendo = !window.matchMedia("(prefers-reduced-motion: reduce)").matches, previo = null, estado = null;
+  function perfil(t) {
+    const delta = 150 * Math.sqrt(Math.max(t, 1e-4)), rec = 18 * Math.max(0, t - .25) / .75, cara = X1 - rec;
+    const interfaz = t > .12 ? cara - delta * .55 : cara;
+    return { cara, interfaz, delta };
+  }
+  function temp(x, e) { return Math.exp(-Math.max(e.cara - x, 0) / (e.delta * .6)); }
+  function dibujar() {
+    const e = perfil(t); estado = e;
+    const ancho = (e.cara - X0) / N;
+    tiras.forEach((r, i) => { const x = X0 + i * ancho; r.setAttribute("x", x); r.setAttribute("width", ancho + .6); r.setAttribute("fill", color(temp(x + ancho / 2, e))); });
+    borde.setAttribute("width", e.cara - X0);
+    [sm].forEach(l => { l.setAttribute("x1", e.interfaz); l.setAttribute("x2", e.interfaz); l.style.opacity = t > .12 ? 1 : 0; });
+    msm.setAttribute("transform", `translate(${e.interfaz - 390.175548},0)`); msm.style.opacity = t > .12 ? 1 : 0;
+    ms.setAttribute("transform", `translate(${e.cara - 459.200000},0)`);
+    flechas.setAttribute("transform", `translate(${e.cara - 459.200000},0)`);
+    plasma.setAttribute("cx", e.cara + 70);
+    fund.setAttribute("x", (e.interfaz + e.cara) / 2); fund.style.opacity = t > .2 ? 1 : 0;
+    tiempo.textContent = t < .12 ? "Etapa 1: calentamiento del sólido" : "Etapa 2: aparece el fundido entre la interfaz y la superficie";
+  }
+  function paso(ts) {
+    if (previo !== null && corriendo) { t += (ts - previo) / DUR; if (t > 1) t = 0; dibujar(); }
+    previo = ts; requestAnimationFrame(paso);
+  }
+  boton.addEventListener("click", () => { corriendo = !corriendo; boton.textContent = corriendo ? "Pausar" : "Reproducir"; });
+  document.getElementById("d1-reset").addEventListener("click", () => { t = 0; dibujar(); });
+  boton.textContent = corriendo ? "Pausar" : "Reproducir";
+  const svg = document.querySelector(".d1-svg");
+  svg.addEventListener("pointermove", ev => {
+    const p = svg.createSVGPoint(); p.x = ev.clientX; p.y = ev.clientY;
+    const q = p.matrixTransform(svg.getScreenCTM().inverse());
+    if (!estado || q.x < X0 || q.x > estado.cara || q.y < Y0 - 20 || q.y > Y1 + 20) { sonda.setAttribute("visibility", "hidden"); sondaT.setAttribute("visibility", "hidden"); return; }
+    sonda.setAttribute("x1", q.x); sonda.setAttribute("x2", q.x); sonda.setAttribute("visibility", "visible");
+    sondaT.setAttribute("x", q.x); sondaT.textContent = "misma T en toda la altura";
+    sondaT.setAttribute("visibility", "visible");
+  });
+  svg.addEventListener("pointerleave", () => { sonda.setAttribute("visibility", "hidden"); sondaT.setAttribute("visibility", "hidden"); });
+  t = corriendo ? 0 : .7; dibujar(); requestAnimationFrame(paso);
+})();
+</script>
