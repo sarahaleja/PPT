@@ -338,7 +338,7 @@ Para el mismo estado la tabla da 2168 kg/m³ en una fila y 1933 kg/m³ en otra. 
 | temperatura a la que el sólido tiene 1933 kg/m³ | unos 540 K |
 | temperatura a la que el fundido tendría 1933 kg/m³ | unos 196 K, donde no hay fundido |
 
-*Dónde entra cada densidad.* En el capítulo aparecen cuatro, y cada una entra en ecuaciones distintas:
+*Dónde entra cada densidad.* En el capítulo aparecen cinco valores, y cada uno entra en ecuaciones distintas:
 
 | Densidad | Valor | Ecuación | Para qué |
 |---|---|---|---|
@@ -346,6 +346,11 @@ Para el mismo estado la tabla da 2168 kg/m³ en una fila y 1933 kg/m³ en otra. 
 | $\rho_a(T)$ | 1650 a 600 K | Ecs. 2.7 y 2.15 | calentar el fundido y calcular la masa ablacionada |
 | $\rho_m$ | promedio de sólido y fundido en $T_m$, unos 1743 | Ecs. 2.11 y 2.12 | avance del frente de fusión |
 | $\rho_{ref}$ | 1933 | Ec. 2.14 | convertir la masa ablacionada en recesión |
+| $\rho_c$ constante | 1914 | validación, Ec. 2.27 (p. 29) | caso de prueba con propiedades constantes |
+
+Dos detalles de notación: $\rho_m$ es el promedio de sólido y fundido en la Ec. 2.11, pero en las Ecs. 2.16 y 2.26 el mismo símbolo es la densidad del fundido; y Wu nunca da el valor numérico de $\rho_m$.
+
+*Qué dice la resolución.* En la sección de resultados (2.3, Figs. 2.8–2.14) Wu no vuelve a mencionar la densidad. Que la recesión de la Fig. 2.10 se calculó con 1933 kg/m³ es una inferencia a partir de la Ec. 2.14 y la Tabla 2.1, no algo que los autores confirmen.
 
 *Qué afecta en los cálculos.* $\rho_{ref}$ solo entra en la recesión, $v = -\dot m/\rho_{ref}$:
 
