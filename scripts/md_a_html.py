@@ -100,8 +100,13 @@ for sec in secciones:
         eyebrow, h2 = m.group(1), m.group(2)
     else:
         eyebrow, h2 = "Datos de entrada", titulo
-    antes, _, resto = cuerpo.partition("<table>")
-    tabla, _, despues = resto.partition("</table>")
+    # Cada fila del paso es un bloque "### Título" con dos subsecciones:
+    # "#### Ecuaciones de partida" (columna izquierda) y "#### Estado y análisis" (derecha).
+    # El cierre del paso es la cita final "> **Resultado ...".
+    cuerpo, _, cola = cuerpo.partition("\n> **Resultado")
+    despues = "> **Resultado" + cola if cola else ""
+    bloques = re.split(r"^### ", "\n" + cuerpo, flags=re.M)
+    antes, bloques = bloques[0], bloques[1:]
     cab = []
     for p in [x.strip() for x in antes.strip().split("\n\n") if x.strip()]:
         if p.startswith("**Pregunta"):
@@ -111,10 +116,11 @@ for sec in secciones:
         else:
             cab.append(f'<div class="aclara">{md2h(p)}</div>')
     filas = []
-    for tr in re.findall(r"<tr>(.*?)</tr>", tabla, flags=re.S):
-        celdas = re.findall(r"<td[^>]*>(.*?)</td>", tr, flags=re.S)
-        if len(celdas) == 2:
-            filas.append(fila(*celdas))
+    for b in bloques:
+        nombre, _, contenido = b.partition("\n")
+        izq, _, der = contenido.partition("#### Estado y análisis")
+        izq = izq.replace("#### Ecuaciones de partida", "", 1).strip()
+        filas.append(fila(f"**{nombre.strip()}**\n\n{izq}", der))
     num = eyebrow.split()[-1] if m else "P"
     out.append(f'<article class="paso" id="{ident}"><div class="paso-cab"><div class="eyebrow">{eyebrow}</div><h2>{html.escape(h2)}</h2>{"".join(cab)}</div>'
                f'<div class="colcab"><div>Ecuaciones de partida</div><div>Estado y análisis</div></div>{"".join(filas)}{resultado(despues)}</article>')

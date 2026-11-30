@@ -15,12 +15,9 @@ Ecuaciones originales: Wu, J. et al. (2025), Springer, https://doi.org/10.1007/9
 
 **Viene de:** capítulo 2, introducción y sección 2.1 (pp. 21–23).
 
-<table>
-<tr><th width="60%">Ecuaciones de partida</th><th width="40%">Estado y análisis</th></tr>
-<tr>
-<td valign="top">
+### Dominio y geometría
 
-**Dominio y geometría**
+#### Ecuaciones de partida
 
 El propelente es una barra de PTFE cuya cara expuesta recibe el arco. El modelo es unidimensional a lo largo del eje de la barra:
 
@@ -30,12 +27,11 @@ El propelente es una barra de PTFE cuya cara expuesta recibe el arco. El modelo 
 | $x = 0$ | cola de la barra (extremo opuesto al arco) |
 | $x = s(t)$ | superficie ablacionada (cara expuesta al arco) |
 | $x = s_m(t)$ | interfaz sólido-fundido, a partir del Paso 4 |
-| $A_g = h\,w$ | área de la cara expuesta: separación $h$ por ancho $w$ de los electrodos |
+| $A_g = h w$ | área de la cara expuesta: separación $h$ por ancho $w$ de los electrodos |
 
 Para qué sirve: define dónde se aplican las ecuaciones de conducción (Pasos 3, 4 y 7) y las condiciones de frontera.
 
-</td>
-<td valign="top">
+#### Estado y análisis
 
 **Estado: Ambiguo**
 
@@ -51,12 +47,9 @@ Wu llama $s$ a la longitud del propelente, pero no reporta su valor. Para el pro
 
 En las Figs. 2.2–2.4, $x$ crece desde la cola hacia el arco. Reviso en el Paso 3 si las condiciones de frontera usan la misma convención.
 
-</td>
-</tr>
-<tr>
-<td valign="top">
+### El material
 
-**El material**
+#### Ecuaciones de partida
 
 Wu describe el PTFE con estos datos:
 
@@ -77,8 +70,7 @@ Supuestos del modelo sobre el material:
 
 Para qué sirve: fija qué ecuación de conducción se usa en cada zona (sólido o fundido) y dónde empieza la despolimerización.
 
-</td>
-<td valign="top">
+#### Estado y análisis
 
 **Estado: Correcto**
 
@@ -97,12 +89,9 @@ La fusión real del PTFE ocurre en un intervalo de unos 20 K alrededor de 600 K,
 - **C–F = 466 kJ/mol:** mi cálculo por la ley de Hess con C₂F₆ da 530.5 ± 5.7 kJ/mol. Wu no indica de dónde sale su valor. No afecta el modelo porque ninguna ecuación lo usa.
 - **Viscosidad de 10¹¹–10¹² Pa·s:** otras fuentes dan del orden de 10¹⁰ Pa·s en la fusión. Tampoco entra en las ecuaciones.
 
-</td>
-</tr>
-<tr>
-<td valign="top">
+### Las tres etapas
 
-**Las tres etapas**
+#### Ecuaciones de partida
 
 Según la fase del material, Wu divide la ablación en tres etapas:
 
@@ -116,8 +105,7 @@ $T_s$ es la temperatura de la superficie ablacionada.
 
 Para qué sirve: organiza el modelo. Cada etapa tiene sus propias ecuaciones y condiciones de frontera, y la distribución final de temperatura de una etapa es la condición inicial de la siguiente.
 
-</td>
-<td valign="top">
+#### Estado y análisis
 
 **Estado: Correcto**
 
@@ -127,12 +115,9 @@ El paso de la etapa 1 a la 2 lo decide la temperatura de la superficie, y el de 
 
 La etapa 3 es la que permite estudiar el **retardo de ablación**, uno de los objetivos del capítulo: el fundido sigue caliente después de que la corriente se apaga.
 
-</td>
-</tr>
-<tr>
-<td valign="top">
+### Cómo sale la masa
 
-**Cómo sale la masa**
+#### Ecuaciones de partida
 
 Wu describe así la pérdida de masa:
 
@@ -144,8 +129,7 @@ En el modelo la masa sale solo por despolimerización del fundido (Paso 6). La e
 
 Para qué sirve: justifica que el flujo másico se calcule como la tasa de despolimerización integrada en el fundido (Paso 6).
 
-</td>
-<td valign="top">
+#### Estado y análisis
 
 **Estado: Ambiguo**
 
@@ -155,29 +139,25 @@ Suponer que el C₂F₄ sale apenas se forma equivale a decir que su transporte 
 
 **S0.9 · 720 K frente a 600 K**
 
-El texto dice que los enlaces C–C se disocian a 720 K, pero el modelo integra la despolimerización desde $T_m$ = 600 K. En la práctica no hay conflicto: con los parámetros cinéticos de Wu (Paso 4), el tiempo de reacción $1/(A_p\,e^{-B_p/T})$ es de unos $6\times10^{10}$ s a 600 K y de unos $5\times10^{5}$ s a 720 K. Baja a 1 ms en 1100 K y a 3 µs en 1300 K. En la escala del pulso (µs) la ablación solo es apreciable por encima de unos 1300 K.
+El texto dice que los enlaces C–C se disocian a 720 K, pero el modelo integra la despolimerización desde $T_m$ = 600 K. En la práctica no hay conflicto: con los parámetros cinéticos de Wu (Paso 4), el tiempo de reacción $1/(A_p e^{-B_p/T})$ es de unos $6\times10^{10}$ s a 600 K y de unos $5\times10^{5}$ s a 720 K. Baja a 1 ms en 1100 K y a 3 µs en 1300 K. En la escala del pulso (µs) la ablación solo es apreciable por encima de unos 1300 K.
 
 **S0.10 · Partículas**
 
 El capítulo se propone analizar la emisión de partículas, pero el modelo no tiene ningún mecanismo que la produzca. Las conclusiones sobre partículas se infieren del espesor del fundido (Paso 11).
 
-</td>
-</tr>
-<tr>
-<td valign="top">
+### Fuente de calor y ley de conducción
 
-**Fuente de calor y ley de conducción**
+#### Ecuaciones de partida
 
 - El arco entrega un flujo de calor $I_0(t)$ a la superficie. Una fracción se refleja (coeficiente $R_r$) y otra puede absorberse en volumen (coeficiente $\alpha$). Se detalla en el Paso 2.
 - La superficie pierde energía por radiación, $\sigma\varepsilon T_s^4$.
 - La cola de la barra es adiabática.
 - El acoplamiento es **en un solo sentido**: el circuito fija $I_0(t)$ y la masa ablacionada no modifica el circuito ni el plasma.
-- La conducción sigue la ley de Fourier, $q = -k\,\partial T/\partial x$.
+- La conducción sigue la ley de Fourier, $q = -k \partial T/\partial x$.
 
 Para qué sirve: define las entradas de energía de todas las etapas.
 
-</td>
-<td valign="top">
+#### Estado y análisis
 
 **Estado: Ambiguo**
 
@@ -187,11 +167,8 @@ En un PPT real la masa ablacionada cambia la resistencia y la inductancia del pl
 
 **S0.12 · Ley de Fourier**
 
-La corrección no-Fourier depende de la longitud $\sqrt{a\,\tau_0}$. Con $a \approx 10^{-7}$ m²/s y $\tau_0 \approx 10^{-12}$ s, esa longitud es de unos 0.3 nm, mientras que la capa calentada en un pulso de arco mide de 0.3 a 1 µm. Para la ablación por arco, Fourier es adecuada. En el capítulo 3 los autores sí usan conducción no-Fourier para pulsos láser.
+La corrección no-Fourier depende de la longitud $\sqrt{a \tau_0}$. Con $a \approx 10^{-7}$ m²/s y $\tau_0 \approx 10^{-12}$ s, esa longitud es de unos 0.3 nm, mientras que la capa calentada en un pulso de arco mide de 0.3 a 1 µm. Para la ablación por arco, Fourier es adecuada. En el capítulo 3 los autores sí usan conducción no-Fourier para pulsos láser.
 
-</td>
-</tr>
-</table>
 
 > **Resultado del paso 0:** modelo 1D de una cara promedio, PTFE homogéneo con fusión nítida en 600 K, tres etapas, masa que sale solo como monómero liberado de inmediato, fuente de calor impuesta desde el circuito y conducción de Fourier. Estado global: Ambiguo, por tres supuestos implícitos que reviso más adelante (S0.1, S0.8 y S0.11).
 >
