@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PPT · Ablación del PTFE</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&family=Space+Grotesk:wght@600;700&display=swap">
+<style>
+:root { --bg: #f7f8fa; --hoja: #fff; --tinta: #1b2330; --tenue: #5b6575; --linea: #dde2ea; --acento: #1f4f9a; }
+@media (prefers-color-scheme: dark) { :root { --bg: #11151c; --hoja: #171c25; --tinta: #e3e8f0; --tenue: #9aa5b6; --linea: #2b3340; --acento: #8db4f2; color-scheme: dark; } }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--tinta); font: 16px/1.6 "IBM Plex Sans", system-ui, sans-serif; padding: 48px max(16px, env(safe-area-inset-left, 0px)); }
+main { max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; gap: 24px; }
+h1 { font-family: "Space Grotesk", system-ui, sans-serif; font-size: 2rem; margin: 0; }
+p { margin: 0; color: var(--tenue); }
+.eyebrow { font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; color: var(--tenue); }
+.doc { display: flex; flex-direction: column; gap: 4px; padding: 18px 20px; background: var(--hoja); border: 1px solid var(--linea); border-radius: 8px; color: var(--tinta); text-decoration: none; }
+a.doc:hover, a.doc:focus-visible { border-color: var(--acento); outline: none; }
+.doc b { font-family: "Space Grotesk", system-ui, sans-serif; color: var(--acento); font-size: 1.1rem; }
+.grupo { font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; color: var(--tenue); margin-top: 8px; }
+.tarjetas { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+.doc.pend { opacity: .65; border-style: dashed; cursor: default; }
+.estado { align-self: flex-start; font-size: .72rem; letter-spacing: .05em; text-transform: uppercase; padding: 2px 8px; border-radius: 4px; border: 1px solid var(--linea); color: var(--tenue); }
+.estado.listo { border-color: var(--acento); color: var(--acento); }
+.doc span.d { font-size: .92rem; }
+</style>
+</head>
+<body>
+<main>
+  <div class="eyebrow">PPT · Ablación del PTFE</div>
+  <h1>Modelo de ablación por arco</h1>
+  <p>Reconstrucción y auditoría, paso a paso, del modelo de ablación del PTFE de Wu et al. (2025), capítulo 2. Ecuaciones de partida a la izquierda; estado y análisis a la derecha.</p>
+  <div class="grupo">Documentos</div>
+  <div class="tarjetas">
+    <div class="doc pend" aria-disabled="true">
+      <span class="estado">En preparación</span>
+      <b>Modelo de Wu, paso a paso</b>
+      <span class="d">Pasos 0 a 11: escenario, propiedades, fuente de calor, etapas de ablación, transformación de coordenadas, malla, validación y resultados.</span>
+    </div>
+    <div class="doc pend" aria-disabled="true">
+      <span class="estado">En preparación</span>
+      <b>Correcciones</b>
+      <span class="d">La corrección de cada paso con estado Error, con su demostración.</span>
+    </div>
+  </div>
+  <p>Código fuente y documentos en el repositorio <a href="https://github.com/sarahaleja/ppt">sarahaleja/ppt</a>. Formato adaptado de <a href="https://github.com/ATLASX-ROCKETRY/motor-solido">Atlas X · Propulsión</a>.</p>
+</main>
+</body>
+</html>

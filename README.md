@@ -1,0 +1,53 @@
+# PPT — Ablación del PTFE en propulsores de plasma pulsado
+
+Reconstrucción y auditoría, paso a paso, del modelo de ablación por arco del PTFE de
+Wu et al. (2025), como base para un modelo de ablación anclado en la física del material.
+
+Trabajo de grado en Ingeniería Física, Universidad del Cauca.
+
+## Contenido
+
+| Archivo | Qué contiene |
+|---|---|
+| [`docs/01_modelo_wu.md`](docs/01_modelo_wu.md) | El modelo de Wu et al., capítulo 2, paso a paso: ecuaciones de partida a la izquierda, estado y análisis a la derecha |
+| [`docs/02_correcciones.md`](docs/02_correcciones.md) | Corrección de cada paso con estado Error |
+| [`simulaciones/`](simulaciones/) | Notebooks de verificación numérica, ejecutables en Google Colab |
+| [`scripts/md_a_html.py`](scripts/md_a_html.py) | Convierte los documentos `.md` en páginas de hoja dividida |
+
+## Cómo leer los pasos
+
+- **Ecuaciones de partida:** lo que plantean los autores, qué significa cada término y para qué sirve en el paso siguiente.
+- **Estado y análisis:** supuestos, fronteras y verificación. Estado: Correcto, Ambiguo o Error.
+
+## Estado
+
+| Paso | Tema | Estado |
+|---|---|---|
+| 0 | Escenario y supuestos globales | Pendiente |
+| 1 | Propiedades del PTFE (Tabla 2.1) | Pendiente |
+| 2 | Fuente de calor: circuito RLC y acoplamiento | Pendiente |
+| 3 | Calentamiento sin fusión (Ecs. 2.1–2.5) | Pendiente |
+| 4 | Cambio de fase y despolimerización (Ecs. 2.6–2.10) | Pendiente |
+| 5 | Interfaz sólido-fundido (Ecs. 2.11–2.13) | Pendiente |
+| 6 | Flujo másico y recesión (Ecs. 2.14–2.15) | Pendiente |
+| 7 | Enfriamiento natural (Ecs. 2.16–2.20) | Pendiente |
+| 8 | Transformación de coordenadas (Ecs. 2.21, 2.23–2.26) | Pendiente |
+| 9 | Malla (Ec. 2.22) | Pendiente |
+| 10 | Validación (Ecs. 2.27–2.29) | Pendiente |
+| 11 | Resultados y consistencia (Figs. 2.8–2.14) | Pendiente |
+
+## Regenerar las páginas
+
+```bash
+pip install markdown
+python3 scripts/md_a_html.py docs/01_modelo_wu.md paginas/modelo_wu.html
+python3 scripts/md_a_html.py docs/02_correcciones.md paginas/correcciones.html
+```
+
+## Fuente y licencia
+
+- Modelo original: Wu, J. et al. (2025). *Numerical Simulation of Pulsed Plasma Thruster*, cap. 2.
+  Springer. https://doi.org/10.1007/978-981-97-7958-1_2. Publicado en acceso abierto bajo
+  [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); las ecuaciones se reproducen con atribución.
+- Formato de hoja dividida adaptado de [ATLASX-ROCKETRY/motor-solido](https://github.com/ATLASX-ROCKETRY/motor-solido).
+- Textos de este repositorio: CC BY 4.0. Código: MIT.
