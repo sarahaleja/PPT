@@ -182,6 +182,12 @@ h2 { font-size: 1.7rem; padding-bottom: 4px; border-bottom: 1px solid var(--line
 h3, .res h4, .nota h4 { font-family: var(--font-texto); font-weight: bold; }
 .res > p:first-child > strong:only-child, .nota > p > strong:only-child { font-family: var(--font-texto); font-weight: bold; }
 .res img, .nota img { max-width: 100%; height: auto; display: block; border: 1px solid var(--linea); border-radius: 6px; background: #fff; }
+
+/* ---- Ancho completo de la ventana ---- */
+.doc { max-width: none; }
+body { padding-left: max(24px, env(safe-area-inset-left, 0px)); padding-right: max(24px, env(safe-area-inset-right, 0px)); }
+.intro { max-width: none; }
+.pregunta, .aclara { max-width: none; }
 </style>
 </head>
 <body>
@@ -579,13 +585,16 @@ las fronteras y el estado de la verificación.</p>
 <p><img alt="Propiedades del PTFE según la Tabla 2.1 de Wu et al. entre 300 y 1500 K" src="../figuras/paso1_propiedades.png" /></p>
 <p>Para qué sirve: son los coeficientes de todas las ecuaciones de conducción, de frontera y de interfaz del modelo (tabla de arriba).</p></div><div class="nota"><p class="sello sello-ambiguo">Estado: Ambiguo</p>
 <p><strong>S1.1 · Rango de validez no declarado</strong></p>
-<p>Wu no indica entre qué temperaturas valen las funciones, pero la superficie llega a 1439 K (Fig. 2.9). En ese rango la conductividad del fundido, que es un polinomio de segundo grado, tiene un mínimo de 0.033 W/(m·K) en 1203 K y luego vuelve a subir.</p>
+<p><em>La idea.</em> Las expresiones de la Tabla 2.1 son ajustes a mediciones, y un ajuste solo describe bien el material dentro del rango de temperatura en que se midió. Fuera de ese rango el polinomio sigue dando números, pero ya no hay datos que los respalden. Wu no dice hasta qué temperatura valen, y en la simulación la superficie llega a 1439 K (Fig. 2.9).</p>
+<p><em>Por qué miro la conductividad del fundido.</em> Es una parábola, y toda parábola con coeficiente positivo en $T^2$ baja, llega a un mínimo y vuelve a subir. Esta tiene el mínimo en 1203 K, dentro de la zona que simula Wu. No sé si ese mínimo es del PTFE o solo de la forma del polinomio.</p>
+<p><em>Qué es la difusividad.</em> La difusividad $a = \lambda/(\rho C)$ dice qué tan rápido se propaga el calor hacia adentro: en un tiempo $t$ el calor alcanza una distancia del orden de $\sqrt{a t}$.</p>
 <div class="tabla"><table>
 <thead>
 <tr>
 <th>T [K]</th>
 <th>$\lambda_a$ [W/(m·K)]</th>
-<th>$a$ fundido [m²/s]</th>
+<th>$a$ del fundido [m²/s]</th>
+<th>Distancia en 1 µs</th>
 </tr>
 </thead>
 <tbody>
@@ -593,93 +602,101 @@ las fronteras y el estado de la verificación.</p>
 <td>600</td>
 <td>0.245</td>
 <td>1.14×10⁻⁷</td>
+<td>0.34 µm</td>
 </tr>
 <tr>
 <td>900</td>
 <td>0.087</td>
 <td>4.0×10⁻⁸</td>
+<td>0.20 µm</td>
 </tr>
 <tr>
 <td>1203</td>
 <td>0.033</td>
 <td>1.6×10⁻⁸</td>
+<td>0.13 µm</td>
 </tr>
 <tr>
 <td>1439</td>
 <td>0.066</td>
 <td>3.4×10⁻⁸</td>
+<td>0.18 µm</td>
 </tr>
 </tbody>
 </table></div>
-<p>La difusividad del fundido cae unas 7 veces entre 600 y 1200 K. Si esa forma es una extrapolación del ajuste y no un comportamiento medido, cambia cuánto calor entra al material y cuánto se queda en la superficie.</p>
-<p>Gatsonis et al. (2007, sec. V.S) advierten que las propiedades del PTFE a alta temperatura están poco caracterizadas y dependen del método de fabricación, y muestran que el flujo másico calculado cambia mucho según el conjunto de propiedades que se use (su Fig. 16).</p>
+<p><em>Por qué cambia el resultado.</em> Con difusividad baja el calor no alcanza a entrar y se queda en la superficie, que se calienta más. Como la despolimerización depende de forma exponencial de la temperatura (Arrhenius, Ec. 2.8), unos pocos kelvin de diferencia cambian mucho la masa ablacionada. Si el mínimo de 1203 K es un efecto del polinomio, el modelo puede estar calculando una superficie más caliente y más ablación de la real.</p>
+<p><em>Lo que dice la literatura.</em> Gatsonis et al. (2007, sec. V.S) advierten que las propiedades del PTFE a alta temperatura están poco caracterizadas y dependen del método de fabricación, y muestran que el flujo másico calculado cambia varias veces según el conjunto de propiedades que se use (su Fig. 16).</p>
 <p><strong>S1.2 · Por la forma de las expresiones, la conducción es no lineal</strong></p>
-<p>Como $\rho$, $C$ y $\lambda$ dependen de $T$, la ecuación de conducción (Ec. 2.3) tiene coeficientes que dependen de la propia incógnita:</p>
+<p><em>La idea.</em> Si $\lambda$, $\rho$ y $C$ fueran constantes, la ecuación de conducción sería lineal: al duplicar el flujo de calor se duplica el aumento de temperatura, se pueden sumar soluciones y existen fórmulas exactas, como la Ec. 2.27. En Wu las propiedades dependen de $T$, y la Ec. 2.3 queda con coeficientes que dependen de la propia incógnita:</p>
 <p>$$\rho(T) C(T) \frac{\partial T}{\partial t} = \frac{\partial}{\partial x}\left(\lambda(T) \frac{\partial T}{\partial x}\right)$$</p>
-<p>Eso la vuelve no lineal: no tiene solución analítica general y hay que resolverla numéricamente. Por la misma razón, la solución analítica con la que Wu valida su código (Ec. 2.27) usa propiedades constantes; lo reviso en el Paso 10 (validación).</p>
-<p>La forma de cada expresión también fija dónde deja de tener sentido:</p>
+<p>La temperatura que se quiere calcular cambia los coeficientes mientras se calcula. Eso es una ecuación no lineal: no hay fórmula general, duplicar el flujo no duplica la temperatura y hay que resolverla numéricamente, paso a paso en el tiempo.</p>
+<p><em>Consecuencia para la validación.</em> Wu valida su código con la Ec. 2.27, que solo vale con propiedades constantes. Esa prueba muestra que el código resuelve bien la ecuación lineal, pero no prueba la parte no lineal que usa en la simulación real. Lo reviso en el Paso 10 (validación).</p>
+<p><em>Dónde deja de tener sentido cada forma.</em></p>
 <div class="tabla"><table>
 <thead>
 <tr>
 <th>Expresión</th>
-<th>Punto singular</th>
-<th>¿Cae en el rango del modelo?</th>
+<th>Qué pasa</th>
+<th>¿Afecta al modelo?</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>$\rho_c$ (parábola)</td>
-<td>máximo en 188 K</td>
-<td>no, está por debajo de 298 K</td>
+<td>máximo en 188 K: por debajo, la densidad bajaría al enfriar</td>
+<td>no, el modelo empieza en 298 K</td>
 </tr>
 <tr>
 <td>$\rho_a$ (recta)</td>
-<td>llega a cero en 2957 K</td>
-<td>no, está por encima de 1439 K</td>
+<td>densidad cero en 2957 K, lo cual es imposible</td>
+<td>no, el modelo llega a 1439 K</td>
 </tr>
 <tr>
 <td>$\lambda_a$ (parábola)</td>
-<td>mínimo en 1203 K</td>
-<td><strong>sí</strong>, dentro de 600–1439 K</td>
+<td>mínimo en 1203 K y después la conductividad sube</td>
+<td><strong>sí</strong>, cae dentro de 600–1439 K</td>
 </tr>
 </tbody>
 </table></div>
-<p>Solo la conductividad del fundido tiene un comportamiento extraño dentro del rango simulado (S1.1).</p>
+<p>Por eso S1.1 se concentra en la conductividad del fundido: es la única cuyo comportamiento raro ocurre donde el modelo trabaja.</p>
 <p><strong>S1.3 · Saltos en la fusión</strong></p>
-<p>En $T_m$ = 600 K las propiedades saltan al pasar de sólido a fundido:</p>
+<p><em>La idea.</em> Al fundirse, en $T_m$ = 600 K, el material pasa de las ecuaciones del sólido a las del fundido y sus propiedades cambian de golpe:</p>
 <div class="tabla"><table>
 <thead>
 <tr>
 <th>Propiedad</th>
 <th>Sólido</th>
 <th>Fundido</th>
-<th>Razón</th>
+<th>Qué significa</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>$\lambda$</td>
+<td>$\lambda$ [W/(m·K)]</td>
 <td>0.417</td>
 <td>0.245</td>
-<td>1.70</td>
+<td>el fundido conduce 1.7 veces peor: cuando la superficie se funde, el calor se acumula más ahí</td>
 </tr>
 <tr>
-<td>$\rho$</td>
+<td>$\rho$ [kg/m³]</td>
 <td>1836</td>
 <td>1650</td>
-<td>1.11</td>
+<td>el fundido es 11 % menos denso: el material se expande al fundirse</td>
 </tr>
 <tr>
-<td>$C$</td>
+<td>$C$ [J/(kg·K)]</td>
 <td>1453</td>
 <td>1296</td>
-<td>1.12</td>
+<td>el fundido necesita menos energía por kelvin para calentarse</td>
 </tr>
 </tbody>
 </table></div>
-<p>El calor específico <strong>baja</strong> al fundirse. Lo registro como observación: no contradice ninguna ecuación, pero es un rasgo del ajuste que conviene confirmar con su fuente (Arai, 1979).</p>
+<p>Los saltos no son un error: el cambio de fase los produce, y el modelo los maneja con la condición de interfaz (Ec. 2.11).</p>
+<p><em>Por qué marco el calor específico.</em> En muchos materiales el calor específico del líquido es igual o mayor que el del sólido. Aquí baja, y puede ser un rasgo del ajuste más que del PTFE. No contradice ninguna ecuación; lo registro para confirmarlo en los trabajos de Arai.</p>
 <p><strong>S1.4 · La densidad del fundido cambia mucho</strong></p>
-<p>$\rho_a$ baja de 1650 kg/m³ en 600 K a 1063 kg/m³ en 1439 K, un 36 %. El modelo 1D mantiene fija la geometría y no considera la dilatación que ese cambio implica.</p>
+<p><em>La idea.</em> El fundido pasa de 1650 kg/m³ en 600 K a 1063 kg/m³ en 1439 K: pierde un 36 % de densidad. Si la masa se conserva y la densidad baja, el volumen tiene que crecer: una capa de fundido de 1 µm se haría unas 1.55 veces más gruesa (1650/1063).</p>
+<p><em>El problema.</em> El modelo 1D mantiene fijas las posiciones $x$: el material no se mueve ni se estira. Usa $\rho(T)$ en la ecuación de energía, pero no deja que el material se expanda, así que cambia la densidad sin cambiar el volumen y la masa no se conserva exactamente.</p>
+<p><em>Cómo lo manejan los modelos de esta familia.</em> Gatsonis et al. (2007) reconocen que desprecian la dilatación térmica, y por eso calculan la recesión con la densidad del sólido antes de calentarse y no con la de la superficie. Es la misma idea de la corrección C1: S1.4 y S1.5 son dos caras del mismo supuesto, que el modelo ignora la dilatación.</p>
 <p><a class="boton" href="https://colab.research.google.com/github/sarahaleja/PPT/blob/main/simulaciones/paso1_propiedades.ipynb">Ver simulación del Paso 1</a></p></div></div><div class="fila"><div class="res"><p><strong>Densidad de referencia</strong></p>
 <div class="tabla"><table>
 <thead>

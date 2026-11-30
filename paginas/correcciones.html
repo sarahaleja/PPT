@@ -182,6 +182,12 @@ h2 { font-size: 1.7rem; padding-bottom: 4px; border-bottom: 1px solid var(--line
 h3, .res h4, .nota h4 { font-family: var(--font-texto); font-weight: bold; }
 .res > p:first-child > strong:only-child, .nota > p > strong:only-child { font-family: var(--font-texto); font-weight: bold; }
 .res img, .nota img { max-width: 100%; height: auto; display: block; border: 1px solid var(--linea); border-radius: 6px; background: #fff; }
+
+/* ---- Ancho completo de la ventana ---- */
+.doc { max-width: none; }
+body { padding-left: max(24px, env(safe-area-inset-left, 0px)); padding-right: max(24px, env(safe-area-inset-right, 0px)); }
+.intro { max-width: none; }
+.pregunta, .aclara { max-width: none; }
 </style>
 </head>
 <body>
