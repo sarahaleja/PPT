@@ -200,7 +200,7 @@ Wu da cada propiedad como función de la temperatura $T$ en K. El subíndice $c$
 | Calor específico, J/(kg·K) | sólido | $C_c = 514.9 + 1.563T$ |
 | | fundido | $C_a = 904.2 + 0.653T$ |
 
-Wu toma estas expresiones de Arai (1979), referencias [10, 11] del capítulo, sin explicar cómo se obtuvieron. Por su forma, $c_0 + c_1 T + c_2 T^2$ con coeficientes sin significado físico propio, parecen ajustes empíricos (una recta o una parábola) a mediciones hechas a varias temperaturas; esto es una inferencia mía, pendiente de verificar en la fuente. Si lo son, solo serían confiables dentro del rango de temperatura en que se midió, y ni Wu ni la tabla indican ese rango.
+Wu toma estas expresiones de Arai (1979), referencias [10, 11] del capítulo, sin explicar cómo se obtuvieron. En el modelo del grupo de WPI del que Wu parte (Gatsonis et al., 2007), las mismas propiedades son **rectas** en cada fase, construidas con dos valores medidos por Clark (1971) a dos temperaturas de referencia. Wu usa en cambio **parábolas** para $\lambda_a$ y $\rho_c$; esa forma no viene de Gatsonis et al., y no he podido verificar su origen en Arai. En cualquier caso son ajustes a mediciones, confiables solo en el rango de temperatura medido, y ni Wu ni la tabla indican ese rango.
 
 En el texto la conductividad se llama $k$ y en la tabla $\lambda$; son la misma propiedad.
 
@@ -228,6 +228,8 @@ Wu no indica entre qué temperaturas valen las funciones, pero la superficie lle
 | 1439 | 0.066 | 3.4×10⁻⁸ |
 
 La difusividad del fundido cae unas 7 veces entre 600 y 1200 K. Si esa forma es una extrapolación del ajuste y no un comportamiento medido, cambia cuánto calor entra al material y cuánto se queda en la superficie.
+
+Gatsonis et al. (2007, sec. V.S) advierten que las propiedades del PTFE a alta temperatura están poco caracterizadas y dependen del método de fabricación, y muestran que el flujo másico calculado cambia mucho según el conjunto de propiedades que se use (su Fig. 16).
 
 **S1.2 · Saltos en la fusión**
 
@@ -365,3 +367,12 @@ Para qué sirve: definen la descarga y, con ella, el flujo de calor $I_0(t)$.
 > **Resultado del paso 1:** las propiedades están completas salvo $R_r$; la cinética es consistente ($B_p = E_T/R$), pero la densidad de referencia contradice a la propia tabla y las funciones del fundido se usan hasta 1439 K sin rango de validez declarado. Estado global: Error, por la densidad de referencia (S1.4).
 >
 > **Con este resultado →** tengo los coeficientes de todas las ecuaciones. El siguiente paso es la fuente de calor: cómo el circuito de la Tabla 2.1 se convierte en el flujo $I_0(t)$ que recibe la superficie.
+
+---
+
+## Referencias
+
+- Wu, J. et al. (2025). *Numerical Simulation of Pulsed Plasma Thruster*, cap. 2. Springer. https://doi.org/10.1007/978-981-97-7958-1_2 (CC BY 4.0).
+- Gatsonis, N. A., Juric, D., Stechmann, D. P. y Byrne, L. (2007). Numerical analysis of Teflon ablation in pulsed plasma thrusters. AIAA 2007-5227, 43rd AIAA/ASME/SAE/ASEE Joint Propulsion Conference.
+- Clark, B. L. (1971). An experimental and analytical investigation of Teflon ablation heat transfer parameters by the method of nonlinear estimation. Cornell University. Citado a través de Gatsonis et al. (2007).
+- Arai, N. (1979). Transient ablation of Teflon in intense radiative and convective environments. AIAA Journal, 17(6), 634–640. Citado por Wu como [10]; no consultado.

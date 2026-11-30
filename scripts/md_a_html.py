@@ -100,7 +100,7 @@ for sec in secciones:
     if titulo.startswith("Animación"):
         out.append(fragmento if fragmento else f'<section class="resumen" id="{ident}"><h2>{html.escape(titulo)}</h2>{md2h(cuerpo)}</section>')
         continue
-    if titulo.startswith("Resumen"):
+    if titulo.startswith(("Resumen", "Referencias")):
         out.append(f'<section class="resumen" id="{ident}"><h2>{html.escape(titulo)}</h2>{envolver_tablas(md2h(cuerpo))}</section>')
         continue
 

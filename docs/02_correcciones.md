@@ -33,8 +33,17 @@ La recesión convierte masa ablacionada en longitud de barra consumida. Esa long
 
 $$v = -\frac{\dot m}{\rho_c(T_0)}, \qquad \rho_c(298\ \text{K}) = 2168\ \text{kg/m}^3$$
 
+Es la misma definición que da el modelo del que Wu parte (Gatsonis et al., 2007, p. 7): la densidad de referencia es la del PTFE inicial, antes de calentarse, y se usa en lugar de la densidad de la superficie porque esta daría velocidades de recesión erróneas cuando se desprecia la dilatación térmica.
+
 Así el modelo usa una sola densidad para el sólido. Con la corrección, la recesión calculada baja un 11 % respecto a la de Wu (1933/2168 = 0.89).
 
 > **Resultado de C1:** $\rho_{ref}$ se reemplaza por $\rho_c(T_0)$ = 2168 kg/m³.
 >
 > **Con este resultado →** la recesión del Paso 6 (flujo másico y recesión, Ecs. 2.14–2.15) se calcula con la densidad corregida.
+
+---
+
+## Referencias
+
+- Wu, J. et al. (2025). *Numerical Simulation of Pulsed Plasma Thruster*, cap. 2. Springer. https://doi.org/10.1007/978-981-97-7958-1_2 (CC BY 4.0).
+- Gatsonis, N. A., Juric, D., Stechmann, D. P. y Byrne, L. (2007). Numerical analysis of Teflon ablation in pulsed plasma thrusters. AIAA 2007-5227.
