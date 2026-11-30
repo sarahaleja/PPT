@@ -613,11 +613,9 @@ Como $\zeta = (R_{eq}/2)\sqrt{C/L_{eq}}$, al bajar la inductancia sube el amorti
 
 **Viene de:** sección 2.1.1, Ecs. 2.1–2.5 (pp. 23–24) y Fig. 2.2. Usa las propiedades del sólido (Paso 1) y el flujo $I_0(t)$ (Paso 2).
 
-Dos diagramas resumen lo que reviso en este paso. El primero muestra que Wu mide $x$ desde la cola en sus figuras, pero escribe algunas ecuaciones para una profundidad medida desde la superficie (S3.1 y S3.4). El segundo muestra que la energía del arco entra dos veces: por la superficie (Ec. 2.4) y en volumen (Ec. 2.3) (S3.5).
+El diagrama resume el origen de dos de los errores de este paso: Wu mide $x$ desde la cola en sus figuras, pero escribe algunas ecuaciones para una profundidad medida desde la superficie hacia adentro (S3.1 y S3.4).
 
 ![Las dos convenciones del eje que mezclan las Ecs. 2.1–2.4](../animaciones/paso3_convencion.svg)
-
-![La energía del arco entra por la superficie (Ec. 2.4) y otra vez en volumen (Ec. 2.3)](../animaciones/paso3_energia.svg)
 
 ### Absorción en volumen
 
@@ -637,6 +635,10 @@ $$I(x) = (1-R_r) I_0~e^{-\alpha_c (s-x)} \qquad \text{(Ec. 2.2)}$$
 | $\alpha_c$ | coeficiente de absorción del sólido, 5.6 m⁻¹ (Paso 1) |
 | $R_r$ | coeficiente de reflexión de la superficie (no reportado, S1.6) |
 
+**Cómo se ve el error.** Arriba, el flujo que da la Ec. 2.2; abajo, el que da la Ec. 2.1 si se resuelve tal como está escrita:
+
+![La Ec. 2.2 da un flujo que se debilita; la Ec. 2.1 resuelta como está escrita da un flujo que crece](../animaciones/paso3_error_absorcion.svg)
+
 Para qué sirve: da la energía absorbida por unidad de volumen, que entra como fuente en la conducción (Ec. 2.3).
 
 #### Estado y análisis
@@ -645,15 +647,25 @@ Para qué sirve: da la energía absorbida por unidad de volumen, que entra como 
 
 **S3.1 · La Ec. 2.2 no es la solución de la Ec. 2.1**
 
-*La idea.* Derivo la Ec. 2.2 respecto a $x$:
+*Dónde está el error, paso a paso.* Si la Ec. 2.2 fuera la solución de la Ec. 2.1, al derivarla tendría que salir la Ec. 2.1.
 
-$$\frac{d}{dx}\left[(1-R_r) I_0~e^{-\alpha_c (s-x)}\right] = +\alpha_c I(x)$$
+1. Escribo la Ec. 2.2 separando el exponente: $I(x) = (1-R_r) I_0~e^{u}$, con $u = -\alpha_c (s-x)$.
+2. Derivo el exponente respecto a $x$: $\dfrac{du}{dx} = -\alpha_c \cdot \dfrac{d(s-x)}{dx} = -\alpha_c \cdot (-1) = +\alpha_c$.
+3. Por la regla de la cadena: $\dfrac{dI}{dx} = (1-R_r) I_0~e^{u} \cdot \dfrac{du}{dx} = +\alpha_c I(x)$.
+4. La Ec. 2.1 dice $\dfrac{dI}{dx} = -\alpha_c I(x)$. **Los signos no coinciden**: el error está en el paso 2, donde $s - x$ aporta un signo menos que la Ec. 2.1 no tiene.
 
-El signo es positivo, mientras que la Ec. 2.1 dice $-\alpha_c I$. Si se resuelve la Ec. 2.1 tal como está escrita, el resultado es $I(x) = (1-R_r) I_0~e^{+\alpha_c (s-x)}$, un flujo que **crece** hacia la cola, lo cual no tiene sentido físico.
+*Qué da la Ec. 2.1 si se resuelve tal como está.* Separando variables, $dI/I = -\alpha_c~dx$, e integrando desde la superficie, $I(x) = (1-R_r) I_0~e^{+\alpha_c (s-x)}$. Entonces:
 
-*Por qué pasa.* La Ec. 2.2 usa $x$ desde la cola, como en la Fig. 2.2, y es la correcta: el flujo se atenúa al alejarse de la superficie. La Ec. 2.1 está escrita para una coordenada de profundidad que crece desde la superficie hacia adentro. El propio texto llama a $x$ "depth", aunque la figura lo mide desde la cola.
+| Posición | Ec. 2.2 (correcta) | Ec. 2.1 tal como está |
+|---|---|---|
+| superficie, $s - x = 0$ | $1.000~I(s)$ | $1.000~I(s)$ |
+| 1 cm adentro | $0.946~I(s)$ | $1.058~I(s)$ |
 
-*Qué afecta.* Nada numérico si el código usó la Ec. 2.2, como sugiere la Ec. 2.3. Es un error de transcripción que mezcla dos convenciones.
+Con la Ec. 2.1 el flujo sería mayor adentro que en la superficie: saldría más energía de la que entra.
+
+*Por qué pasa.* La Ec. 2.2 usa $x$ desde la cola, como la figura. La Ec. 2.1 está escrita para una profundidad $z = s - x$ que crece hacia adentro, en la que $dI/dz = -\alpha_c I$ sí es correcta (diagrama del inicio del paso). El texto incluso llama a $x$ "depth".
+
+*Qué afecta.* Nada numérico si el código usó la Ec. 2.2, que es la que aparece dentro de la Ec. 2.3. Es un error de escritura.
 
 [Ver corrección C3](02_correcciones.md#c3)
 
@@ -694,30 +706,63 @@ $$-k_c \left.\frac{\partial T_c}{\partial x}\right|_{x=s} = (1-R_r) I_0 - \sigma
 | $(1-R_r) I_0$ | flujo del arco que entra por la superficie |
 | $\sigma\varepsilon T_s^4$ | radiación que emite la superficie |
 
+**Cómo se ve el error de signo.** Los dos lados de la Ec. 2.4 evaluados en el instante en que la superficie llega a 600 K:
+
+![Los dos lados de la Ec. 2.4 tienen signo opuesto](../animaciones/paso3_error_signo.svg)
+
+**Cómo se ve el doble conteo.** El balance de energía de la barra:
+
+![La barra recibe más energía de la que llega del arco](../animaciones/paso3_error_energia.svg)
+
 Para qué sirve: es la entrada de energía del modelo durante la etapa 1.
 
 #### Estado y análisis
 
 **Estado: Error**
 
-**S3.4 · El signo corresponde a la otra convención**
+**S3.4 · Los dos lados de la Ec. 2.4 tienen signo opuesto**
 
-Con $x$ desde la cola, la temperatura sube hacia la superficie y $\partial T/\partial x > 0$ al calentar. El lado izquierdo, $-k_c~\partial T/\partial x$, es entonces negativo, mientras que el derecho es positivo: la ecuación se contradice. Con la coordenada de profundidad del primer diagrama del paso, el calor que entra es $-k~\partial T/\partial z$ y la ecuación sí cuadra.
+*Dónde está el error, paso a paso.*
 
-Gatsonis et al. (2007, p. 6), de donde viene esta condición, usan una convención explícita: el flujo aplicado es "negative when directed into the Teflon domain". Wu copia la forma de la ecuación sin esa aclaración y con el eje de su Fig. 2.2.
+1. Con $x$ desde la cola, la superficie es la parte más caliente: la temperatura **sube** al acercarse a $x = s$. Entonces $\partial T/\partial x > 0$ en la superficie.
+2. El lado izquierdo de la Ec. 2.4 es $-k_c~\partial T/\partial x$: un número positivo ($k_c$) por otro positivo ($\partial T/\partial x$), con un signo menos delante. **Es negativo.**
+3. El lado derecho es $(1-R_r) I_0 - \sigma\varepsilon T_s^4$: el flujo del arco, del orden de 10⁹ W/m², menos una radiación de unos 10³ W/m². **Es positivo.**
+4. Una ecuación con un lado negativo y otro positivo no se puede cumplir.
+
+*Con números.* Cuando la superficie llega a 600 K (t = 0.25 µs, simulación del Paso 3), $k_c$ = 0.42 W/(m·K) y $\partial T/\partial x$ = +1.7×10⁹ K/m:
+
+| Lado | Cálculo | Valor |
+|---|---|---|
+| izquierdo | $-(0.42)(+1.7\times10^{9})$ | −7.1×10⁸ W/m² |
+| derecho | $(1-R_r) I_0 - \sigma\varepsilon T_s^4$ con $R_r = 0$ | +7.1×10⁸ W/m² |
+
+Es el mismo número con el signo cambiado: la ecuación correcta es la que tiene $+k_c~\partial T/\partial x$.
+
+*Por qué pasa.* Por la ley de Fourier, $q = -k~\partial T/\partial x$ es el flujo en la dirección $+x$, hacia la superficie. El calor que entra va hacia la cola, en la dirección $-x$, así que su valor es $+k~\partial T/\partial x$. Con la profundidad $z$ que crece hacia adentro, el calor que entra sí es $-k~\partial T/\partial z$: la Ec. 2.4 está escrita para esa coordenada. Gatsonis et al. (2007, p. 6), de donde viene esta condición, lo aclaran con una convención explícita: el flujo aplicado es "negative when directed into the Teflon domain". Wu copia la ecuación sin esa aclaración y con el eje de su Fig. 2.2.
 
 **S3.5 · La energía del arco entra dos veces**
 
-*La idea.* La Ec. 2.4 hace entrar todo el flujo $(1-R_r) I_0$ por la superficie, y la Ec. 2.3 vuelve a absorber ese mismo flujo dentro de la barra. La parte que se absorbe en volumen queda contada dos veces. En el modelo de Arai, de donde viene la absorción en volumen, la radiación que penetra no se cuenta además en la superficie.
+*Dónde está el error, paso a paso.* Integro la Ec. 2.3 sobre toda la barra, de $x = 0$ a $x = s$, para ver cuánta energía gana por unidad de área:
 
-*Cuánto.* En una barra de largo $L$ se absorbe en volumen la fracción $1 - e^{-\alpha_c L}$ del flujo. Wu no da $L$ (S0.2):
+$$\frac{dE}{dt} = Q_{ext} + Q_{vol}$$
 
-| Largo de la barra | Fracción contada dos veces |
-|---|---|
-| 1 cm | 5.4 % |
-| 3 cm | 15.5 % |
+donde $E = \int_0^s \rho_c C_c T~dx$ es la energía de la barra, $Q_{ext} = \big[k_c~\partial T/\partial x\big]_0^s$ lo que entra por los extremos y $Q_{vol} = \int_0^s (1-R_r)\alpha_c I_0~e^{-\alpha_c (s-x)}~dx$ lo que aporta la fuente en volumen.
 
-Esa energía se reparte en centímetros, lejos de la superficie, así que casi no cambia la temperatura superficial de un pulso; sí viola la conservación de energía.
+1. **$Q_{ext}$**, lo que entra por los extremos. En la cola es cero (Ec. 2.5) y en la superficie es lo que fija la Ec. 2.4 (corregida con C3): $(1-R_r) I_0 - \sigma\varepsilon T_s^4$.
+2. **$Q_{vol}$**, la fuente en volumen. La integral vale $(1-R_r) I_0~(1 - e^{-\alpha_c s})$.
+3. **Total** (sin radiación): $(1-R_r) I_0~\big[1 + (1 - e^{-\alpha_c s})\big]$.
+4. Pero del arco llega solo $(1-R_r) I_0$. **El término $(1 - e^{-\alpha_c s})$ es energía que no existe**: es la parte del flujo que ya entró por la superficie y se vuelve a sumar en volumen.
+
+*Cuánto.* Wu no da el largo de la barra (S0.2):
+
+| Largo de la barra | Energía que recibe la barra | Sobrante |
+|---|---|---|
+| 1 cm | 105.4 % de lo que llega | 5.4 % |
+| 3 cm | 115.5 % de lo que llega | 15.5 % |
+
+*Por qué casi no cambia la temperatura de la superficie.* El sobrante se reparte en centímetros de barra, mientras que el calentamiento de un pulso ocurre en décimas de µm. En la simulación del Paso 3 el tiempo hasta 600 K es el mismo con la fuente y sin ella. Lo que falla es la conservación de la energía.
+
+*De dónde viene.* La absorción en volumen viene del modelo de Arai, donde una parte del flujo es radiación que penetra y no se cuenta además en la superficie. Gatsonis et al. (2007) no incluyen absorción en volumen. Wu combina las dos cosas: la condición de superficie de Gatsonis con la fuente en volumen de Arai.
 
 **S3.6 · La radiación es despreciable**
 

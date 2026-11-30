@@ -1,7 +1,6 @@
 """Genera los dos diagramas del Paso 3 como SVG fijos (se ven igual en GitHub y en la página).
 
 paso3_convencion.svg: las dos convenciones del eje que mezclan las Ecs. 2.1–2.4 de Wu et al. (2025).
-paso3_energia.svg: la energía del arco entra dos veces, por la superficie (Ec. 2.4) y en volumen (Ec. 2.3).
 """
 import os, re
 
@@ -104,5 +103,4 @@ def energia():
 
 
 open(os.path.join(AQUI, "paso3_convencion.svg"), "w", encoding="utf-8").write(convencion())
-open(os.path.join(AQUI, "paso3_energia.svg"), "w", encoding="utf-8").write(energia())
 print("ok")
