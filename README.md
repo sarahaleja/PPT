@@ -10,7 +10,7 @@ Trabajo de grado en Ingeniería Física, Universidad del Cauca.
 | Archivo | Qué contiene |
 |---|---|
 | [`docs/01_modelo_wu.md`](docs/01_modelo_wu.md) | El modelo de Wu et al., capítulo 2, paso a paso: ecuaciones de partida a la izquierda, estado y análisis a la derecha |
-| [`docs/02_correcciones.md`](docs/02_correcciones.md) | Corrección de cada paso con estado Error |
+| [`docs/02_correcciones.md`](docs/02_correcciones.md) | Correcciones de los pasos con estado Error y correcciones propuestas para pasos ambiguos |
 | [`animaciones/`](animaciones/) | Animaciones de apoyo: cada una tiene su generador en Python, el fragmento interactivo y una imagen fija para GitHub |
 | [`simulaciones/`](simulaciones/) | Notebooks de verificación numérica, ejecutables en Google Colab |
 | [`scripts/md_a_html.py`](scripts/md_a_html.py) | Convierte los documentos `.md` en páginas de hoja dividida |
@@ -25,7 +25,7 @@ Trabajo de grado en Ingeniería Física, Universidad del Cauca.
 | Paso | Tema | Estado |
 |---|---|---|
 | 0 | Escenario y supuestos globales | Ambiguo |
-| 1 | Propiedades del PTFE (Tabla 2.1) | Error (C1) |
+| 1 | Propiedades del PTFE (Tabla 2.1) | Ambiguo (corrección propuesta C1) |
 | 2 | Fuente de calor: circuito RLC y acoplamiento | Pendiente |
 | 3 | Calentamiento sin fusión (Ecs. 2.1–2.5) | Pendiente |
 | 4 | Cambio de fase y despolimerización (Ecs. 2.6–2.10) | Pendiente |

@@ -316,11 +316,11 @@ Para qué sirve: convierte el flujo másico ablacionado en cuánto retrocede la 
 
 #### Estado y análisis
 
-**Estado: Error**
+**Estado: Ambiguo**
 
-**S1.5 · Dos densidades distintas para el mismo sólido a 298 K**
+**S1.5 · La densidad de referencia no coincide con la densidad del sólido de la misma tabla**
 
-Wu no da la densidad del sólido a 298 K como número, pero la misma Tabla 2.1 la da como función de $T$, $\rho_c = (2.119 + 7.92\times10^{-4}T - 2.105\times10^{-6}T^2)\times10^{3}$. La evalué en la temperatura con la que Wu define $\rho_{ref}$ ($T_c$ = 298 K, p. 26):
+*La idea.* Wu define $\rho_{ref}$ como la densidad del PTFE a $T_c$ = 298 K (p. 26); el subíndice $c$ es el del sólido. La misma Tabla 2.1 da la densidad del sólido como función de $T$, $\rho_c = (2.119 + 7.92\times10^{-4}T - 2.105\times10^{-6}T^2)\times10^{3}$. Evaluada en 298 K:
 
 | Término | Cálculo | Valor |
 |---|---|---|
@@ -329,9 +329,38 @@ Wu no da la densidad del sólido a 298 K como número, pero la misma Tabla 2.1 l
 | cuadrático | 2.105×10⁻⁶ × 298² | −0.187 |
 | suma × 10³ | | **2168 kg/m³** |
 
-Es decir, para el mismo material y la misma temperatura la tabla tiene dos valores: 1933 y 2168 kg/m³. La diferencia es de 12 %, y con $\rho_{ref}$ = 1933 la recesión calculada sale 12 % mayor.
+Para el mismo estado la tabla da 2168 kg/m³ en una fila y 1933 kg/m³ en otra. Busqué si 1933 corresponde a otro estado de la tabla y no coincide con ninguno:
 
-[Ver corrección C1](02_correcciones.md#c1)
+| Posibilidad | Resultado |
+|---|---|
+| sólido a 298 K | 2168 kg/m³ |
+| fundido a 298 K (extrapolando su recta) | 1861 kg/m³ |
+| temperatura a la que el sólido tiene 1933 kg/m³ | unos 540 K |
+| temperatura a la que el fundido tendría 1933 kg/m³ | unos 196 K, donde no hay fundido |
+
+*Dónde entra cada densidad.* En el capítulo aparecen cuatro, y cada una entra en ecuaciones distintas:
+
+| Densidad | Valor | Ecuación | Para qué |
+|---|---|---|---|
+| $\rho_c(T)$ | 2168 a 298 K, 1836 a 600 K | Ec. 2.3 | calentar el sólido |
+| $\rho_a(T)$ | 1650 a 600 K | Ecs. 2.7 y 2.15 | calentar el fundido y calcular la masa ablacionada |
+| $\rho_m$ | promedio de sólido y fundido en $T_m$, unos 1743 | Ecs. 2.11 y 2.12 | avance del frente de fusión |
+| $\rho_{ref}$ | 1933 | Ec. 2.14 | convertir la masa ablacionada en recesión |
+
+*Qué afecta en los cálculos.* $\rho_{ref}$ solo entra en la recesión, $v = -\dot m/\rho_{ref}$:
+
+| Resultado | ¿Cambia con $\rho_{ref}$? |
+|---|---|
+| temperatura $T(x,t)$ | prácticamente no |
+| flujo másico $\dot m$ y masa ablacionada por pulso | no: la Ec. 2.15 usa $\rho_a$ |
+| velocidad de recesión y retroceso de la superficie | sí: con 1933 sale 12 % mayor que con 2168 |
+| posición de la superficie en la simulación | casi nada: el retroceso es del orden de 0.1 µm frente a una capa fundida de 1–2 µm |
+
+La masa ablacionada, que es la que importa para el empuje, no cambia. Lo que cambia es cuánta barra se consume por pulso, que sirve para estimar cuántos disparos aguanta el propelente.
+
+*Por qué queda como Ambiguo y no como Error.* El mismo valor de 1933 kg/m³ aparece como densidad de referencia en las tablas de parámetros de los capítulos 3 y 5, así que es un valor elegido a propósito y no una errata. Lo que Wu no explica es de dónde sale ni por qué no coincide con su propia función del sólido a 298 K.
+
+[Ver corrección propuesta C1](02_correcciones.md#c1)
 
 ### Coeficientes ópticos y de superficie
 
@@ -420,7 +449,7 @@ Para qué sirve: definen la descarga y, con ella, el flujo de calor $I_0(t)$.
 
 *Fila de definiciones: estos valores se revisan en el Paso 2 (fuente de calor).*
 
-> **Resultado del paso 1:** las propiedades están completas salvo $R_r$; la cinética es consistente ($B_p = E_T/R$), pero la densidad de referencia contradice a la propia tabla y las funciones del fundido se usan hasta 1439 K sin rango de validez declarado. Estado global: Error, por la densidad de referencia (S1.5).
+> **Resultado del paso 1:** las propiedades están completas salvo $R_r$; la cinética es consistente ($B_p = E_T/R$), pero la densidad de referencia no coincide con la función del sólido de la misma tabla y las funciones del fundido se usan hasta 1439 K sin rango de validez declarado. Estado global: Ambiguo: no hay errores, pero sí datos sin fuente o sin rango declarado (S1.1, S1.5 y S1.6).
 >
 > **Con este resultado →** tengo los coeficientes de todas las ecuaciones. El siguiente paso es la fuente de calor: cómo el circuito de la Tabla 2.1 se convierte en el flujo $I_0(t)$ que recibe la superficie.
 

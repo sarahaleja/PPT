@@ -1,6 +1,6 @@
 # Correcciones al modelo de Wu et al. (2025), capítulo 2
 
-Cada corrección corresponde a una fila con estado Error en
+Cada corrección corresponde a una fila con estado Error, o a una fila Ambigua para la que propongo un ajuste, en
 [`01_modelo_wu.md`](01_modelo_wu.md). En cada una indico qué plantea Wu, por qué está mal y
 cuál es la forma corregida.
 
@@ -8,7 +8,7 @@ cuál es la forma corregida.
 
 <a id="c1"></a>
 
-## C1 — Densidad de referencia
+## C1 — Densidad de referencia (corrección propuesta)
 
 **Viene de:** Paso 1, fila "Densidad de referencia" (Tabla 2.1 y Ec. 2.14).
 
@@ -35,9 +35,11 @@ $$v = -\frac{\dot m}{\rho_c(T_0)}, \qquad \rho_c(298\ \text{K}) = 2168\ \text{kg
 
 Es la misma definición que da el modelo del que Wu parte (Gatsonis et al., 2007, p. 7): la densidad de referencia es la del PTFE inicial, antes de calentarse, y se usa en lugar de la densidad de la superficie porque esta daría velocidades de recesión erróneas cuando se desprecia la dilatación térmica.
 
-Así el modelo usa una sola densidad para el sólido. Con la corrección, la recesión calculada baja un 11 % respecto a la de Wu (1933/2168 = 0.89).
+Así el modelo usa una sola densidad para el sólido.
 
-> **Resultado de C1:** $\rho_{ref}$ se reemplaza por $\rho_c(T_0)$ = 2168 kg/m³.
+*Alcance.* La corrección solo cambia la velocidad de recesión y el retroceso de la superficie; la masa ablacionada por pulso no cambia, porque se calcula con la densidad del fundido (Ec. 2.15). Queda como propuesta mientras no se conozca de dónde sale el valor de 1933 kg/m³, que Wu usa igual en los capítulos 3 y 5. Con la corrección, la recesión calculada baja un 11 % respecto a la de Wu (1933/2168 = 0.89).
+
+> **Resultado de C1:** propongo reemplazar $\rho_{ref}$ por $\rho_c(T_0)$ = 2168 kg/m³.
 >
 > **Con este resultado →** la recesión del Paso 6 (flujo másico y recesión, Ecs. 2.14–2.15) se calcula con la densidad corregida.
 
