@@ -718,8 +718,38 @@ las fronteras y el estado de la verificación.</p>
 <p>$$v = -\frac{\dot m}{\rho_{ref}}$$</p>
 <p>Para qué sirve: convierte el flujo másico ablacionado en cuánto retrocede la superficie (Paso 6, flujo másico y recesión).</p></div><div class="nota"><p class="sello sello-error">Estado: Error</p>
 <p><strong>S1.5 · Dos densidades distintas para el mismo sólido a 298 K</strong></p>
-<p>La misma Tabla 2.1 da la densidad del sólido como función de $T$. Evaluada en 298 K:</p>
-<p>$$\rho_c(298\ \text{K}) = 2168\ \text{kg/m}^3$$</p>
+<p>Wu no da la densidad del sólido a 298 K como número, pero la misma Tabla 2.1 la da como función de $T$, $\rho_c = (2.119 + 7.92\times10^{-4}T - 2.105\times10^{-6}T^2)\times10^{3}$. La evalué en la temperatura con la que Wu define $\rho_{ref}$ ($T_c$ = 298 K, p. 26):</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Término</th>
+<th>Cálculo</th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>constante</td>
+<td>2.119</td>
+<td>2.119</td>
+</tr>
+<tr>
+<td>lineal</td>
+<td>7.92×10⁻⁴ × 298</td>
+<td>+0.236</td>
+</tr>
+<tr>
+<td>cuadrático</td>
+<td>2.105×10⁻⁶ × 298²</td>
+<td>−0.187</td>
+</tr>
+<tr>
+<td>suma × 10³</td>
+<td></td>
+<td><strong>2168 kg/m³</strong></td>
+</tr>
+</tbody>
+</table></div>
 <p>Es decir, para el mismo material y la misma temperatura la tabla tiene dos valores: 1933 y 2168 kg/m³. La diferencia es de 12 %, y con $\rho_{ref}$ = 1933 la recesión calculada sale 12 % mayor.</p>
 <p><a class="boton" href="correcciones.html#c1">Ver corrección C1</a></p></div></div><div class="fila"><div class="res"><p><strong>Coeficientes ópticos y de superficie</strong></p>
 <div class="tabla"><table>

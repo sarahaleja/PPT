@@ -320,9 +320,14 @@ Para qué sirve: convierte el flujo másico ablacionado en cuánto retrocede la 
 
 **S1.5 · Dos densidades distintas para el mismo sólido a 298 K**
 
-La misma Tabla 2.1 da la densidad del sólido como función de $T$. Evaluada en 298 K:
+Wu no da la densidad del sólido a 298 K como número, pero la misma Tabla 2.1 la da como función de $T$, $\rho_c = (2.119 + 7.92\times10^{-4}T - 2.105\times10^{-6}T^2)\times10^{3}$. La evalué en la temperatura con la que Wu define $\rho_{ref}$ ($T_c$ = 298 K, p. 26):
 
-$$\rho_c(298\ \text{K}) = 2168\ \text{kg/m}^3$$
+| Término | Cálculo | Valor |
+|---|---|---|
+| constante | 2.119 | 2.119 |
+| lineal | 7.92×10⁻⁴ × 298 | +0.236 |
+| cuadrático | 2.105×10⁻⁶ × 298² | −0.187 |
+| suma × 10³ | | **2168 kg/m³** |
 
 Es decir, para el mismo material y la misma temperatura la tabla tiene dos valores: 1933 y 2168 kg/m³. La diferencia es de 12 %, y con $\rho_{ref}$ = 1933 la recesión calculada sale 12 % mayor.
 
