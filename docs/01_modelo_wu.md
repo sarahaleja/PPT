@@ -229,7 +229,7 @@ Con estas tres propiedades se obtiene la difusividad térmica, que controla qué
 
 $$a = \frac{\lambda}{\rho C}$$
 
-![Propiedades del PTFE según la Tabla 2.1 de Wu et al. entre 300 y 1500 K](../figuras/paso1_propiedades.png)
+![Anatomía de la barra: dónde actúa cada propiedad de la Tabla 2.1](../animaciones/paso1_anatomia.svg)
 
 Para qué sirve: son los coeficientes de todas las ecuaciones de conducción, de frontera y de interfaz del modelo (tabla de arriba).
 
@@ -488,7 +488,7 @@ y su solución, con $\alpha = R_{eq}/(2L_{eq})$, $\omega_0 = 1/\sqrt{L_{eq}C}$ y
 
 $$I(t) = \frac{V_0}{L_{eq}\omega_d} e^{-\alpha t}\sin(\omega_d t), \qquad V_C(t) = V_0 e^{-\alpha t}\left[\cos(\omega_d t) + \frac{\alpha}{\omega_d}\sin(\omega_d t)\right]$$
 
-![Descarga del circuito de la Tabla 2.1 y flujo de calor según dos lecturas de la fórmula de Wu](../figuras/paso2_fuente.png)
+![Anatomía de la descarga: el circuito RLC, el arco y la energía que llega a la superficie](../animaciones/paso2_circuito.svg)
 
 Para qué sirve: da la corriente $I(t)$ y el voltaje $V(t)$ con los que Wu calcula el flujo de calor.
 

@@ -10,6 +10,4 @@ Notebooks de verificación numérica asociados a los pasos del modelo. Cada uno 
 Scripts de apoyo:
 
 - `propiedades_wu.py`: funciones de la Tabla 2.1.
-- `figura_paso1.py`: genera `figuras/paso1_propiedades.png`.
 - `circuito_wu.py`: circuito RLC de la Tabla 2.1.
-- `figura_paso2.py`: genera `figuras/paso2_fuente.png`.

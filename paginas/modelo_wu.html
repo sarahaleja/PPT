@@ -183,11 +183,6 @@ h3, .res h4, .nota h4 { font-family: var(--font-texto); font-weight: bold; }
 .res > p:first-child > strong:only-child, .nota > p > strong:only-child { font-family: var(--font-texto); font-weight: bold; }
 .res img, .nota img { max-width: 100%; height: auto; display: block; border: 1px solid var(--linea); border-radius: 6px; background: #fff; }
 
-/* ---- Ancho completo de la ventana ---- */
-.doc { max-width: none; }
-body { padding-left: max(24px, env(safe-area-inset-left, 0px)); padding-right: max(24px, env(safe-area-inset-right, 0px)); }
-.intro { max-width: none; }
-.pregunta, .aclara { max-width: none; }
 </style>
 </head>
 <body>
@@ -582,7 +577,46 @@ las fronteras y el estado de la verificación.</p>
 <p>En el texto la conductividad se llama $k$ y en la tabla $\lambda$; son la misma propiedad.</p>
 <p>Con estas tres propiedades se obtiene la difusividad térmica, que controla qué tan rápido penetra el calor:</p>
 <p>$$a = \frac{\lambda}{\rho C}$$</p>
-<p><img alt="Propiedades del PTFE según la Tabla 2.1 de Wu et al. entre 300 y 1500 K" src="../figuras/paso1_propiedades.png" /></p>
+<style>
+.a1 { display: flex; flex-direction: column; gap: 8px; margin: 4px 0; }
+.a1-svg { width: 100%; height: auto; background: var(--hoja, #fff); border: 1px solid var(--linea, #dde2ea); border-radius: 6px; }
+.a1 figcaption { font-size: .85rem; color: var(--tenue, #5b6575); }
+.a1-txt { font: 13px sans-serif; fill: var(--tinta, #1b2330); }
+.a1-chico { font-size: 11.5px; }
+.a1-negrita { font-weight: bold; }
+.a1-tenue-txt { fill: var(--tenue, #5b6575); }
+.a1-oscuro { fill: #1b2330; }
+.a1-solido { fill: #e8ecf2; }
+.a1-zona { transition: opacity .15s; }
+.a1-borde { fill: none; stroke: var(--tinta, #1b2330); stroke-width: 1.5; }
+.a1-linea { stroke: var(--tinta, #1b2330); }
+.a1-discontinua { stroke-width: 1.5; stroke-dasharray: 5 4; }
+.a1-gruesa { stroke-width: 2; }
+.a1-electrodo { fill: var(--tenue, #5b6575); opacity: .5; }
+.a1-flecha { stroke: var(--acento, #1f4f9a); stroke-width: 2; }
+.a1-relleno { fill: var(--acento, #1f4f9a); }
+.a1-tenue { opacity: .6; }
+.a1-absorcion { stroke: #1b2330; stroke-width: 1; stroke-dasharray: 2 3; opacity: .7; }
+.a1-mono { fill: var(--acento, #1f4f9a); opacity: .7; }
+.a1-guia { stroke: var(--tenue, #5b6575); stroke-width: 1; }
+.a1-etiqueta { cursor: default; outline: none; }
+.a1-svg.a1-hay-activa .a1-zona:not(.a1-activa), .a1-svg.a1-hay-activa .a1-etiqueta:not(.a1-activa) { opacity: .3; }
+.a1-svg .a1-activa.a1-linea { stroke: var(--acento, #1f4f9a); stroke-width: 4; }
+</style><figure class="a1"><svg viewBox="0 0 760 400" class="a1-svg" role="img" xmlns="http://www.w3.org/2000/svg" aria-label="Anatomía de la barra de PTFE: el sólido usa ρc, Cc y λc; la interfaz, ρm y Hm; el fundido, ρa, Ca, λa y la cinética; la superficie, ε y Rr; la recesión se calcula con ρref."><defs><marker id="a1-punta" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="a1-relleno"/></marker><linearGradient id="a1-calor" x1="0" x2="1"><stop offset="0" stop-color="#f0c478"/><stop offset="1" stop-color="#c8442a"/></linearGradient><radialGradient id="a1-arco" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#cfe3ff" stop-opacity=".95"/><stop offset="60%" stop-color="#7fb0f0" stop-opacity=".45"/><stop offset="100%" stop-color="#7fb0f0" stop-opacity="0"/></radialGradient></defs><rect x="514" y="120" width="200" height="14" rx="2" class="a1-electrodo"/><rect x="514" y="266" width="200" height="14" rx="2" class="a1-electrodo"/><ellipse cx="600" cy="200" rx="80" ry="64" fill="url(#a1-arco)"/><text x="670" y="204" class="a1-txt" text-anchor="middle">arco</text><rect data-z="solido" x="70" y="150" width="330" height="100" class="a1-zona a1-solido"/><rect data-z="fundido" x="400" y="150" width="120" height="100" class="a1-zona" fill="url(#a1-calor)"/><line data-z="interfaz" x1="400" y1="150" x2="400" y2="250" class="a1-linea a1-discontinua"/><line data-z="superficie" x1="520" y1="150" x2="520" y2="250" class="a1-linea a1-gruesa"/><line data-z="cola" x1="70" y1="150" x2="70" y2="250" class="a1-linea a1-gruesa"/><rect x="70" y="150" width="450" height="100" class="a1-borde"/><text x="82" y="172" class="a1-txt a1-oscuro">PTFE sólido</text><text x="410" y="172" class="a1-txt a1-oscuro">fundido</text><line x1="524" y1="162" x2="560" y2="162" class="a1-flecha a1-tenue" marker-end="url(#a1-punta)"/><text x="566" y="166" class="a1-txt a1-chico">σεT<tspan baseline-shift="sub" font-size="9">s</tspan>⁴</text><line x1="572" y1="186" x2="530" y2="186" class="a1-flecha" marker-end="url(#a1-punta)"/><line x1="572" y1="208" x2="530" y2="208" class="a1-flecha" marker-end="url(#a1-punta)"/><line x1="572" y1="230" x2="530" y2="230" class="a1-flecha" marker-end="url(#a1-punta)"/><text x="550" y="248" class="a1-txt a1-chico" text-anchor="middle">(1−R<tspan baseline-shift="sub" font-size="9">r</tspan>) I<tspan baseline-shift="sub" font-size="9">0</tspan></text><line x1="514" y1="234" x2="420" y2="234" class="a1-absorcion" marker-end="url(#a1-punta)"/><text x="466.0" y="226" class="a1-txt a1-chico a1-oscuro" text-anchor="middle">absorción α ≈ 0</text><g class="a1-etiqueta" data-z="solido" tabindex="0"><rect x="115" y="54" width="240" height="38" fill="transparent"/><line x1="235" y1="150" x2="235" y2="96" class="a1-guia"/><text x="235" y="70" class="a1-txt a1-negrita" text-anchor="middle">Sólido: ρ<tspan baseline-shift="sub" font-size="9">c</tspan>, C<tspan baseline-shift="sub" font-size="9">c</tspan>, λ<tspan baseline-shift="sub" font-size="9">c</tspan></text><text x="235" y="86" class="a1-txt a1-chico a1-tenue-txt" text-anchor="middle">conducción, Ec. 2.3</text></g><g class="a1-etiqueta" data-z="interfaz" tabindex="0"><rect x="280" y="18" width="240" height="38" fill="transparent"/><line x1="400" y1="150" x2="400" y2="60" class="a1-guia"/><text x="400" y="34" class="a1-txt a1-negrita" text-anchor="middle">Interfaz: ρ<tspan baseline-shift="sub" font-size="9">m</tspan>, H<tspan baseline-shift="sub" font-size="9">m</tspan></text><text x="400" y="50" class="a1-txt a1-chico a1-tenue-txt" text-anchor="middle">frente de fusión, Ecs. 2.11–2.12</text></g><g class="a1-etiqueta" data-z="superficie" tabindex="0"><rect x="610" y="54" width="240" height="38" fill="transparent"/><line x1="520" y1="150" x2="610" y2="96" class="a1-guia"/><text x="610" y="70" class="a1-txt a1-negrita" text-anchor="start">Superficie: ε, R<tspan baseline-shift="sub" font-size="9">r</tspan></text><text x="610" y="86" class="a1-txt a1-chico a1-tenue-txt" text-anchor="start">fronteras, Ecs. 2.4 y 2.10</text></g><g class="a1-etiqueta" data-z="fundido" tabindex="0"><rect x="340" y="284" width="240" height="38" fill="transparent"/><line x1="460" y1="250" x2="460" y2="284" class="a1-guia"/><text x="460" y="300" class="a1-txt a1-negrita" text-anchor="middle">Fundido: ρ<tspan baseline-shift="sub" font-size="9">a</tspan>, C<tspan baseline-shift="sub" font-size="9">a</tspan>, λ<tspan baseline-shift="sub" font-size="9">a</tspan> · A<tspan baseline-shift="sub" font-size="9">p</tspan>, B<tspan baseline-shift="sub" font-size="9">p</tspan>, H<tspan baseline-shift="sub" font-size="9">p</tspan></text><text x="460" y="316" class="a1-txt a1-chico a1-tenue-txt" text-anchor="middle">Ecs. 2.7, 2.8 y 2.15</text></g><g class="a1-etiqueta" data-z="recesion" tabindex="0"><rect x="640" y="324" width="240" height="38" fill="transparent"/><line x1="520" y1="250" x2="640" y2="324" class="a1-guia"/><text x="640" y="340" class="a1-txt a1-negrita" text-anchor="start">Recesión: ṁ / ρ<tspan baseline-shift="sub" font-size="9">ref</tspan></text><text x="640" y="356" class="a1-txt a1-chico a1-tenue-txt" text-anchor="start">Ec. 2.14</text></g><g class="a1-etiqueta" data-z="cola" tabindex="0"><rect x="70" y="284" width="240" height="38" fill="transparent"/><line x1="70" y1="250" x2="70" y2="284" class="a1-guia"/><text x="70" y="300" class="a1-txt a1-negrita" text-anchor="start">Cola adiabática</text><text x="70" y="316" class="a1-txt a1-chico a1-tenue-txt" text-anchor="start">Ec. 2.5</text></g></svg><figcaption>Cada propiedad de la Tabla 2.1 actúa en una zona distinta de la barra. Pasa el cursor sobre una etiqueta para resaltar su zona. La absorción en volumen es casi nula: el calor entra por la superficie.</figcaption></figure><script>
+(function () {
+  const svg = document.querySelector(".a1-svg"); if (!svg) return;
+  function activar(z) {
+    svg.classList.toggle("a1-hay-activa", !!z);
+    svg.querySelectorAll("[data-z]").forEach(el => el.classList.toggle("a1-activa", el.dataset.z === z));
+  }
+  svg.querySelectorAll(".a1-etiqueta").forEach(g => {
+    g.addEventListener("pointerenter", () => activar(g.dataset.z));
+    g.addEventListener("focus", () => activar(g.dataset.z));
+    g.addEventListener("pointerleave", () => activar(null));
+    g.addEventListener("blur", () => activar(null));
+  });
+})();
+</script>
 <p>Para qué sirve: son los coeficientes de todas las ecuaciones de conducción, de frontera y de interfaz del modelo (tabla de arriba).</p></div><div class="nota"><p class="sello sello-ambiguo">Estado: Ambiguo</p>
 <p><strong>S1.1 · Rango de validez no declarado</strong></p>
 <p><em>La idea.</em> Las expresiones de la Tabla 2.1 son ajustes a mediciones, y un ajuste solo describe bien el material dentro del rango de temperatura en que se midió. Fuera de ese rango el polinomio sigue dando números, pero ya no hay datos que los respalden. Wu no dice hasta qué temperatura valen, y en la simulación la superficie llega a 1439 K (Fig. 2.9).</p>
@@ -1036,7 +1070,71 @@ las fronteras y el estado de la verificación.</p>
 <p>$$L_{eq}\frac{dI}{dt} + R_{eq} I + \frac{q}{C} = 0, \qquad I = -\frac{dq}{dt}, \qquad q(0) = C V_0,\ \ I(0) = 0$$</p>
 <p>y su solución, con $\alpha = R_{eq}/(2L_{eq})$, $\omega_0 = 1/\sqrt{L_{eq}C}$ y $\omega_d = \sqrt{\omega_0^2 - \alpha^2}$, es</p>
 <p>$$I(t) = \frac{V_0}{L_{eq}\omega_d} e^{-\alpha t}\sin(\omega_d t), \qquad V_C(t) = V_0 e^{-\alpha t}\left[\cos(\omega_d t) + \frac{\alpha}{\omega_d}\sin(\omega_d t)\right]$$</p>
-<p><img alt="Descarga del circuito de la Tabla 2.1 y flujo de calor según dos lecturas de la fórmula de Wu" src="../figuras/paso2_fuente.png" /></p>
+<style>
+.c2 { display: flex; flex-direction: column; gap: 8px; margin: 4px 0; }
+.c2-svg { width: 100%; height: auto; background: var(--hoja, #fff); border: 1px solid var(--linea, #dde2ea); border-radius: 6px; }
+.c2 figcaption { font-size: .85rem; color: var(--tenue, #5b6575); }
+.c2-txt { font: 13px sans-serif; fill: var(--tinta, #1b2330); }
+.c2-chico { font-size: 11.5px; }
+.c2-grande { font-size: 18px; font-weight: bold; }
+.c2-negrita { font-weight: bold; }
+.c2-tenue { fill: var(--tenue, #5b6575); }
+.c2-oscuro { fill: #1b2330; }
+.c2-cable { stroke: var(--tinta, #1b2330); stroke-width: 2; fill: none; }
+.c2-placa { stroke: var(--tinta, #1b2330); stroke-width: 4; }
+.c2-electrodo { fill: var(--tenue, #5b6575); opacity: .55; }
+.c2-barra { fill: #e8ecf2; stroke: var(--tinta, #1b2330); stroke-width: 1.5; }
+.c2-flujo { stroke: #c8442a; }
+.c2-relleno-calor { fill: #c8442a; }
+.c2-chev { stroke: var(--acento, #1f4f9a); stroke-width: 3; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.c2-sep { stroke: var(--linea, #dde2ea); }
+.c2-ctrl { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; font-size: .85rem; color: var(--tenue, #5b6575); }
+.c2-ctrl button { font: inherit; color: var(--acento, #1f4f9a); background: var(--hoja, #fff); border: 1px solid var(--acento, #1f4f9a); border-radius: 4px; padding: 4px 12px; cursor: pointer; }
+.c2-ctrl button:hover, .c2-ctrl button:focus-visible { background: var(--acento-suave, #e8eef8); outline: none; }
+.c2-ctrl input[type=range] { flex: 1; min-width: 160px; accent-color: var(--acento, #1f4f9a); }
+</style><figure class="c2"><svg viewBox="0 0 780 450" class="c2-svg" role="img" xmlns="http://www.w3.org/2000/svg" aria-label="Circuito RLC de la descarga: el condensador se descarga a través de la resistencia y la inductancia hacia los electrodos; la corriente oscila, el arco calienta la cara del PTFE y la energía que llega a la superficie depende de cómo se lea la fórmula de Wu."><defs><marker id="c2-punta" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="16" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="c2-relleno-calor"/></marker><radialGradient id="c2-arco" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#cfe3ff" stop-opacity=".95"/><stop offset="60%" stop-color="#7fb0f0" stop-opacity=".45"/><stop offset="100%" stop-color="#7fb0f0" stop-opacity="0"/></radialGradient><radialGradient id="c2-arco-vuelve" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#ffe2b8" stop-opacity=".95"/><stop offset="60%" stop-color="#f2a65a" stop-opacity=".45"/><stop offset="100%" stop-color="#f2a65a" stop-opacity="0"/></radialGradient></defs><polyline class="c2-cable" points="80,170 80,50 200,50"/><polyline class="c2-cable" points="270,50 330,50"/><polyline class="c2-cable" points="426,50 700,50 700,120"/><polyline class="c2-cable" points="80,190 80,330 700,330 700,286"/><line class="c2-placa" x1="54" y1="170" x2="106" y2="170"/><line class="c2-placa" x1="54" y1="190" x2="106" y2="190"/><text id="c2-q1" x="114" y="168" class="c2-txt c2-grande">+</text><text id="c2-q2" x="114" y="206" class="c2-txt c2-grande">−</text><text x="46" y="184" class="c2-txt c2-negrita" text-anchor="end">C</text><text id="c2-vc" x="46" y="202" class="c2-txt c2-chico" text-anchor="end">1109 V</text><polyline class="c2-cable" points="200,50 207,42 214,58 221,42 228,58 235,42 242,58 249,42 256,58 263,42 270,50"/><text x="235" y="34" class="c2-txt c2-negrita" text-anchor="middle">R<tspan baseline-shift="sub" font-size="9">eq</tspan></text><path class="c2-cable" d="M330,50 a 12 12 0 0 1 24 0 a 12 12 0 0 1 24 0 a 12 12 0 0 1 24 0 a 12 12 0 0 1 24 0" fill="none"/><text x="378" y="32" class="c2-txt c2-negrita" text-anchor="middle">L<tspan baseline-shift="sub" font-size="9">eq</tspan></text><rect x="520" y="120" width="200" height="14" rx="2" class="c2-electrodo"/><rect x="520" y="272" width="200" height="14" rx="2" class="c2-electrodo"/><text x="726" y="131" class="c2-txt c2-chico">cátodo</text><text x="726" y="283" class="c2-txt c2-chico">ánodo</text><ellipse id="c2-plasma" cx="612" cy="203.0" rx="74" ry="62" fill="url(#c2-arco)" opacity="1.00"/><rect x="380" y="160" width="160" height="100" class="c2-barra"/><text x="392" y="182" class="c2-txt c2-oscuro">PTFE</text><line id="c2-flujo" x1="590" y1="210" x2="548" y2="210" class="c2-flujo" stroke-width="10.0" marker-end="url(#c2-punta)"/><text x="570" y="194" class="c2-txt c2-chico" text-anchor="middle">I<tspan baseline-shift="sub" font-size="8">0</tspan></text><path id="c2-ch-s0" class="c2-chev" d="M134,43 L146,50 L134,57" /><path id="c2-ch-s1" class="c2-chev" d="M294,43 L306,50 L294,57" /><path id="c2-ch-s2" class="c2-chev" d="M464,43 L476,50 L464,57" /><path id="c2-ch-s3" class="c2-chev" d="M614,43 L626,50 L614,57" /><path id="c2-ch-i0" class="c2-chev" d="M626,323 L614,330 L626,337" /><path id="c2-ch-i1" class="c2-chev" d="M406,323 L394,330 L406,337" /><path id="c2-ch-i2" class="c2-chev" d="M206,323 L194,330 L206,337" /><text id="c2-i" x="560" y="36" class="c2-txt c2-chico">I = 13.9 kA</text><line x1="30" y1="356" x2="750" y2="356" class="c2-sep"/><text id="c2-t" x="30" y="380" class="c2-txt c2-negrita">t = 0.61 µs</text><text id="c2-fase-pos" x="30" y="402" class="c2-txt" visibility="visible">V<tspan baseline-shift="sub" font-size="9">C</tspan>·I &gt; 0: el condensador entrega energía</text><text id="c2-fase-neg" x="30" y="402" class="c2-txt" visibility="hidden">V<tspan baseline-shift="sub" font-size="9">C</tspan>·I &lt; 0: la energía vuelve al condensador</text><text x="30" y="424" class="c2-txt c2-chico c2-tenue">El brillo del arco sigue |V<tspan baseline-shift="sub" font-size="9">C</tspan>·I|; en ámbar cuando V<tspan baseline-shift="sub" font-size="9">C</tspan>·I &lt; 0.</text><text x="470" y="380" class="c2-txt c2-negrita">Energía que llega a la superficie</text><text x="470" y="402" class="c2-txt">con 0.05·|V<tspan baseline-shift="sub" font-size="9">C</tspan>·I|: <tspan id="c2-eabs">0.306 J (2.3 % de E₀)</tspan></text><text x="470" y="424" class="c2-txt">con 0.05·I²R<tspan baseline-shift="sub" font-size="9">eq</tspan>: <tspan id="c2-er">0.058 J (0.4 % de E₀)</tspan></text></svg><div class="c2-ctrl"><button id="c2-play" type="button">Pausar</button><button id="c2-reset" type="button">Reiniciar</button><input id="c2-slider" type="range" min="0" max="1000" value="0" aria-label="Tiempo de la descarga"></div><figcaption>La descarga del circuito de la Tabla 2.1, 15 µs en 15 s. La corriente cambia de sentido varias veces. Cuando V<sub>C</sub>·I es negativo la energía vuelve al condensador, pero la lectura 0.05·|V<sub>C</sub>·I| la cuenta igual como calor: al final de la descarga entrega el 9.1 % de la energía almacenada, frente al 5 % de 0.05·I²R<sub>eq</sub>.</figcaption></figure><script>
+(function () {
+  const C = 1.2e-05, V0 = 1500.0, R = 0.02528, L = 5.133e-08, AG = 0.0006749999999999999, F = 0.05, TMAX = 15e-6, DUR = 15000;
+  const w0 = 1 / Math.sqrt(L * C), a = R / (2 * L), wd = Math.sqrt(w0 * w0 - a * a), E0 = .5 * C * V0 * V0;
+  const est = t => { const e = Math.exp(-a * t);
+    return [V0 / (L * wd) * e * Math.sin(wd * t), V0 * e * (Math.cos(wd * t) + a / wd * Math.sin(wd * t))]; };
+  // energías acumuladas precalculadas
+  const N = 3000, eAbs = new Float64Array(N + 1), eR = new Float64Array(N + 1), dt = TMAX / N;
+  for (let k = 0; k < N; k++) { const [I, V] = est((k + .5) * dt); eAbs[k + 1] = eAbs[k] + F * Math.abs(V * I) * dt; eR[k + 1] = eR[k] + F * I * I * R * dt; }
+  const $ = id => document.getElementById(id);
+  const plasma = $("c2-plasma"), flujo = $("c2-flujo"), slider = $("c2-slider"), boton = $("c2-play");
+  const chevS = [0, 1, 2, 3].map(k => $("c2-ch-s" + k)), chevI = [0, 1, 2].map(k => $("c2-ch-i" + k));
+  const centros = el => { const b = el.getBBox(); return [b.x + b.width / 2, b.y + b.height / 2]; };
+  const cS = chevS.map(centros), cI = chevI.map(centros);
+  let frac = 0, corriendo = !window.matchMedia("(prefers-reduced-motion: reduce)").matches, previo = null;
+  function dibujar() {
+    const t = frac * TMAX, [I, V] = est(t), P = V * I, k = Math.min(N, Math.round(frac * N));
+    const dir = I >= 0 ? 1 : -1, op = Math.min(1, .15 + Math.abs(I) / 17.5e3);
+    chevS.forEach((el, i) => { el.setAttribute("transform", `translate(${cS[i][0]},${cS[i][1]}) scale(${dir},1) translate(${-cS[i][0]},${-cS[i][1]})`); el.style.opacity = op; });
+    chevI.forEach((el, i) => { el.setAttribute("transform", `translate(${cI[i][0]},${cI[i][1]}) scale(${dir},1) translate(${-cI[i][0]},${-cI[i][1]})`); el.style.opacity = op; });
+    plasma.setAttribute("opacity", Math.min(1, Math.abs(P) / 1.54e7).toFixed(2));
+    plasma.setAttribute("fill", P >= 0 ? "url(#c2-arco)" : "url(#c2-arco-vuelve)");
+    flujo.setAttribute("stroke-width", (1 + 9 * Math.min(1, F * Math.abs(P) / AG / 1.14e9)).toFixed(1));
+    $("c2-q1").textContent = V >= 0 ? "+" : "−"; $("c2-q2").textContent = V >= 0 ? "−" : "+";
+    $("c2-vc").textContent = V.toFixed(0) + " V"; $("c2-i").textContent = "I = " + (I / 1e3).toFixed(1) + " kA";
+    $("c2-t").textContent = "t = " + (t * 1e6).toFixed(2) + " µs";
+    $("c2-fase-pos").setAttribute("visibility", P >= 0 ? "visible" : "hidden"); $("c2-fase-neg").setAttribute("visibility", P >= 0 ? "hidden" : "visible");
+    $("c2-eabs").textContent = `${eAbs[k].toFixed(3)} J (${(100 * eAbs[k] / E0).toFixed(1)} % de E₀)`;
+    $("c2-er").textContent = `${eR[k].toFixed(3)} J (${(100 * eR[k] / E0).toFixed(1)} % de E₀)`;
+    slider.value = Math.round(frac * 1000);
+  }
+  function paso(ts) {
+    if (previo !== null && corriendo) { frac += (ts - previo) / DUR; if (frac > 1) { frac = 1; corriendo = false; boton.textContent = "Reproducir"; } dibujar(); }
+    previo = ts; requestAnimationFrame(paso);
+  }
+  boton.addEventListener("click", () => { if (frac >= 1) frac = 0; corriendo = !corriendo; boton.textContent = corriendo ? "Pausar" : "Reproducir"; });
+  $("c2-reset").addEventListener("click", () => { frac = 0; dibujar(); });
+  slider.addEventListener("input", () => { frac = slider.value / 1000; corriendo = false; boton.textContent = "Reproducir"; dibujar(); });
+  boton.textContent = corriendo ? "Pausar" : "Reproducir";
+  if (!corriendo) frac = .61 / 15;
+  dibujar(); requestAnimationFrame(paso);
+})();
+</script>
 <p>Para qué sirve: da la corriente $I(t)$ y el voltaje $V(t)$ con los que Wu calcula el flujo de calor.</p></div><div class="nota"><p class="sello sello-ambiguo">Estado: Ambiguo</p>
 <p><strong>S2.1 · Las ecuaciones del circuito no están escritas</strong></p>
 <p>Wu dice que la descarga equivale a un RLC, pero no escribe la ecuación, la solución ni las condiciones iniciales. Uso el RLC serie estándar con el condensador cargado a $V_0$; con él reproduzco la forma del flujo de la Fig. 2.8 (fila siguiente), así que es probable que sea el mismo.</p>
