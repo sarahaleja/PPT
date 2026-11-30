@@ -1,0 +1,42 @@
+# Acople: del modelo de Wu a un modelo anclado en el material
+
+Cómo se cierran los vacíos que deja la auditoría del modelo de Wu (`01_modelo_wu.md`) con la física del material
+(`03_fisica_material.md`).
+
+*Documento en construcción: la tabla de vacíos crece con cada paso auditado.*
+
+## 1. Tipos de vacío
+
+| Tipo | Qué es | Cómo se cierra |
+|---|---|---|
+| A | error de escritura: la física es correcta pero la ecuación está mal escrita | una corrección en `02_correcciones.md` |
+| B | dato sin anclar: el parámetro existe pero sin fuente o sin rango | el bloque del material |
+| C | física ausente: el modelo no tiene el mecanismo | el modelo nuevo de tiempos característicos |
+
+## 2. Vacíos identificados
+
+| Vacío | Dónde (Wu) | Tipo | Cómo se cierra | Verificación |
+|---|---|---|---|---|
+| Signos de las Ecs. 2.1 y 2.4 | Paso 3 | A | C3 | — |
+| Energía del arco contada dos veces | Paso 3 | A | C4 | balance de energía |
+| Rango de validez de las propiedades del fundido | Paso 1 (S1.1) | B | bloque del material | sensibilidad de la ablación |
+| Densidad de referencia sin fuente | Paso 1 (S1.5) | B | densidad del material inicial (C1) | recesión |
+| Coeficiente de reflexión no reportado | Paso 1 (S1.6) | B | escenario con sensibilidad | tiempo hasta 600 K |
+| Fracción de energía al arco (5 %) | Paso 2 (S2.8) | B | inferencia con datos del motor | masa por pulso |
+| Liberación inmediata del monómero | Paso 0 (S0.8), Ec. 2.15 | C | $\tau_{trans}$ y Da | masa por pulso, acumulación |
+| Emisión de partículas | Paso 0 (S0.10) | C | Da, $\tau_{ac}$, $\tau_{visc}$ | masa no vaporizada |
+| Retardo de ablación | Paso 7 (pendiente) | C | $\tau_{quim}(T_s(t))$ frente a $\delta^2/a$ | ablación después del pulso |
+| Conducción no-Fourier | Paso 0 (S0.12) | C, resuelto | $\tau_0$: despreciable para el arco | — |
+
+## 3. Arquitectura del modelo nuevo
+
+1. **Capa 1, Wu corregido:** las ecuaciones de Wu con las correcciones C1–Cn, verificadas contra sus propias figuras.
+2. **Capa 2, extensiones:** una por cada vacío de tipo C, empezando por el balance de volátiles en el fundido,
+   $\partial \rho_v/\partial t + \nabla\cdot J_v = \rho/\tau_{quim}$, con liberación en la superficie controlada por $\tau_{trans}$.
+   El punto de entrada es el flujo másico del Paso 6 (Ecs. 2.14–2.15), donde Wu supone Da → 0.
+3. **Interfaz con la fuente:** una sola entrada, el flujo $q''(t)$ en la superficie. Arco (este trabajo) o láser (trabajo futuro).
+
+## 4. Validación
+
+Con el APPT de Pisa (Agüero et al., 2025): reemplazar su ablación electromagnética (ṁ ∝ μ₀I²/U_crit) por el modelo de la capa 2 y
+comparar con la masa por pulso medida (~22 µg) y con V(t) e I(t). Los datos de Pisa no se suben al repositorio sin autorización.

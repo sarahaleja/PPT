@@ -11,6 +11,8 @@ Trabajo de grado en Ingeniería Física, Universidad del Cauca.
 |---|---|
 | [`docs/01_modelo_wu.md`](docs/01_modelo_wu.md) | El modelo de Wu et al., capítulo 2, paso a paso: ecuaciones de partida a la izquierda, estado y análisis a la derecha |
 | [`docs/02_correcciones.md`](docs/02_correcciones.md) | Correcciones de los pasos con estado Error y correcciones propuestas para pasos ambiguos |
+| [`docs/03_fisica_material.md`](docs/03_fisica_material.md) | Física del material: bloque invariante y tiempos característicos (en construcción) |
+| [`docs/04_acople.md`](docs/04_acople.md) | Vacíos del modelo de Wu y cómo se cierran con la física del material (en construcción) |
 | [`animaciones/`](animaciones/) | Animaciones de apoyo: cada una tiene su generador en Python, el fragmento interactivo y una imagen fija para GitHub |
 | [`simulaciones/`](simulaciones/) | Notebooks de verificación numérica, ejecutables en Google Colab |
 | [`scripts/md_a_html.py`](scripts/md_a_html.py) | Convierte los documentos `.md` en páginas de hoja dividida |
