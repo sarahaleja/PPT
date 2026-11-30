@@ -49,5 +49,4 @@ python3 scripts/md_a_html.py docs/02_correcciones.md paginas/correcciones.html
 - Modelo original: Wu, J. et al. (2025). *Numerical Simulation of Pulsed Plasma Thruster*, cap. 2.
   Springer. https://doi.org/10.1007/978-981-97-7958-1_2. Publicado en acceso abierto bajo
   [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); las ecuaciones se reproducen con atribución.
-- Formato de hoja dividida adaptado de [ATLASX-ROCKETRY/motor-solido](https://github.com/ATLASX-ROCKETRY/motor-solido).
 - Textos de este repositorio: CC BY 4.0. Código: MIT.

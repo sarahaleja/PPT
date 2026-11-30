@@ -1,5 +1,4 @@
-/* Estilo de las páginas en formato de hoja dividida (generadas con scripts/md_a_html.py).
-   Adaptado de ATLASX-ROCKETRY/motor-solido. */
+/* Estilo de las páginas en formato de hoja dividida (generadas con scripts/md_a_html.py). */
 html, body { margin: 0; }
 /* Hoja de cálculo de ingeniería: dos columnas por fila — resolución | suposición y su análisis */
 :root {

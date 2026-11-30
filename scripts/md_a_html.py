@@ -1,7 +1,5 @@
 """Convierte un documento .md en formato de hoja dividida en una página HTML.
 
-Adaptado del formato del repositorio ATLASX-ROCKETRY/motor-solido (Atlas X · Propulsión).
-
 Uso:
     pip install markdown
     python3 scripts/md_a_html.py docs/01_modelo_wu.md paginas/modelo_wu.html
