@@ -27,7 +27,7 @@ Trabajo de grado en Ingeniería Física, Universidad del Cauca.
 | 0 | Escenario y supuestos globales | Ambiguo |
 | 1 | Propiedades del PTFE (Tabla 2.1) | Ambiguo (corrección propuesta C1) |
 | 2 | Fuente de calor: circuito RLC y acoplamiento | Ambiguo (corrección propuesta C2) |
-| 3 | Calentamiento sin fusión (Ecs. 2.1–2.5) | Pendiente |
+| 3 | Calentamiento sin fusión (Ecs. 2.1–2.5) | Error (correcciones C3 y C4) |
 | 4 | Cambio de fase y despolimerización (Ecs. 2.6–2.10) | Pendiente |
 | 5 | Interfaz sólido-fundido (Ecs. 2.11–2.13) | Pendiente |
 | 6 | Flujo másico y recesión (Ecs. 2.14–2.15) | Pendiente |
@@ -44,6 +44,7 @@ pip install markdown
 python3 animaciones/generar_paso0_dominio.py
 python3 animaciones/generar_paso1_anatomia.py
 python3 animaciones/generar_paso2_circuito.py
+python3 animaciones/generar_paso3_diagramas.py
 python3 scripts/md_a_html.py docs/01_modelo_wu.md paginas/modelo_wu.html
 python3 scripts/md_a_html.py docs/02_correcciones.md paginas/correcciones.html
 ```

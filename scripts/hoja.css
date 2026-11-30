@@ -173,3 +173,6 @@ h3, .res h4, .nota h4 { font-family: var(--font-texto); font-weight: bold; }
 .res > p:first-child > strong:only-child, .nota > p > strong:only-child { font-family: var(--font-texto); font-weight: bold; }
 .res img, .nota img { max-width: 100%; height: auto; display: block; border: 1px solid var(--linea); border-radius: 6px; background: #fff; }
 
+/* diagramas en el encabezado de un paso: más anchos que el texto */
+.aclara:has(img) { max-width: none; }
+.aclara img { display: block; width: 100%; max-width: 920px; margin: 4px auto; border: 1px solid var(--linea); border-radius: 6px; background: #fff; }

@@ -604,6 +604,179 @@ Como $\zeta = (R_{eq}/2)\sqrt{C/L_{eq}}$, al bajar la inductancia sube el amorti
 >
 > **Con este resultado →** tengo el flujo $I_0(t)$ que entra por la superficie. El siguiente paso es la primera etapa: cómo se calienta el sólido antes de fundirse (Ecs. 2.1–2.5).
 
+
+---
+
+## Paso 3 — Calentamiento sin fusión
+
+**Pregunta:** ¿cómo se calienta el sólido desde que empieza la descarga hasta que la superficie llega a la temperatura de fusión?
+
+**Viene de:** sección 2.1.1, Ecs. 2.1–2.5 (pp. 23–24) y Fig. 2.2. Usa las propiedades del sólido (Paso 1) y el flujo $I_0(t)$ (Paso 2).
+
+Dos diagramas resumen lo que reviso en este paso. El primero muestra que Wu mide $x$ desde la cola en sus figuras, pero escribe algunas ecuaciones para una profundidad medida desde la superficie (S3.1 y S3.4). El segundo muestra que la energía del arco entra dos veces: por la superficie (Ec. 2.4) y en volumen (Ec. 2.3) (S3.5).
+
+![Las dos convenciones del eje que mezclan las Ecs. 2.1–2.4](../animaciones/paso3_convencion.svg)
+
+![La energía del arco entra por la superficie (Ec. 2.4) y otra vez en volumen (Ec. 2.3)](../animaciones/paso3_energia.svg)
+
+### Absorción en volumen
+
+#### Ecuaciones de partida
+
+Wu supone que una parte del flujo del arco penetra en el sólido y se atenúa según la ley de Beer-Lambert:
+
+$$\frac{dI(x)}{dx} = -\alpha_c I(x) \qquad \text{(Ec. 2.1)}$$
+
+y, con la condición $I(s) = (1-R_r) I_0$ en la superficie, escribe la solución
+
+$$I(x) = (1-R_r) I_0~e^{-\alpha_c (s-x)} \qquad \text{(Ec. 2.2)}$$
+
+| Símbolo | Significado |
+|---|---|
+| $I(x)$ | flujo que llega a la posición $x$ |
+| $\alpha_c$ | coeficiente de absorción del sólido, 5.6 m⁻¹ (Paso 1) |
+| $R_r$ | coeficiente de reflexión de la superficie (no reportado, S1.6) |
+
+Para qué sirve: da la energía absorbida por unidad de volumen, que entra como fuente en la conducción (Ec. 2.3).
+
+#### Estado y análisis
+
+**Estado: Error**
+
+**S3.1 · La Ec. 2.2 no es la solución de la Ec. 2.1**
+
+*La idea.* Derivo la Ec. 2.2 respecto a $x$:
+
+$$\frac{d}{dx}\left[(1-R_r) I_0~e^{-\alpha_c (s-x)}\right] = +\alpha_c I(x)$$
+
+El signo es positivo, mientras que la Ec. 2.1 dice $-\alpha_c I$. Si se resuelve la Ec. 2.1 tal como está escrita, el resultado es $I(x) = (1-R_r) I_0~e^{+\alpha_c (s-x)}$, un flujo que **crece** hacia la cola, lo cual no tiene sentido físico.
+
+*Por qué pasa.* La Ec. 2.2 usa $x$ desde la cola, como en la Fig. 2.2, y es la correcta: el flujo se atenúa al alejarse de la superficie. La Ec. 2.1 está escrita para una coordenada de profundidad que crece desde la superficie hacia adentro. El propio texto llama a $x$ "depth", aunque la figura lo mide desde la cola.
+
+*Qué afecta.* Nada numérico si el código usó la Ec. 2.2, como sugiere la Ec. 2.3. Es un error de transcripción que mezcla dos convenciones.
+
+[Ver corrección C3](02_correcciones.md#c3)
+
+### Conducción en el sólido
+
+#### Ecuaciones de partida
+
+$$\rho_c(T) C_c(T) \frac{\partial T_c}{\partial t} = \frac{\partial}{\partial x}\left(k_c(T) \frac{\partial T_c}{\partial x}\right) + (1-R_r)\alpha_c I_0~e^{-\alpha_c (s-x)} \qquad \text{(Ec. 2.3)}$$
+
+| Término | Qué representa |
+|---|---|
+| $\rho_c C_c~\partial T/\partial t$ | energía que se acumula al calentar el sólido |
+| $\partial/\partial x~(k_c~\partial T/\partial x)$ | calor que llega por conducción |
+| $(1-R_r)\alpha_c I_0~e^{-\alpha_c(s-x)}$ | energía del arco absorbida en volumen (Ecs. 2.1–2.2) |
+
+Para qué sirve: da el perfil de temperatura del sólido $T_c(x,t)$ durante la etapa 1, y también en la etapa 2 para la parte que sigue sólida.
+
+#### Estado y análisis
+
+**Estado: Correcto**
+
+**S3.2 · La fuente es coherente con la Ec. 2.2**
+
+La energía absorbida por unidad de volumen es la que pierde el flujo al avanzar, $\alpha_c I(x)$, que con la Ec. 2.2 es exactamente el último término. La ecuación es consistente con la forma correcta de la absorción.
+
+**S3.3 · La fuente en volumen no cambia el resultado**
+
+Con $\alpha_c$ = 5.6 m⁻¹, en la capa que se calienta (unas décimas de µm) se absorbe una fracción del orden de 10⁻⁶ del flujo (S1.7). En mi simulación de la etapa 1 el tiempo hasta 600 K es el mismo con la fuente y sin ella. La ecuación es no lineal por las propiedades (S1.2) y se resuelve numéricamente.
+
+### Condición en la superficie
+
+#### Ecuaciones de partida
+
+$$-k_c \left.\frac{\partial T_c}{\partial x}\right|_{x=s} = (1-R_r) I_0 - \sigma\varepsilon T_s^4 \qquad \text{(Ec. 2.4)}$$
+
+| Término | Qué representa |
+|---|---|
+| $(1-R_r) I_0$ | flujo del arco que entra por la superficie |
+| $\sigma\varepsilon T_s^4$ | radiación que emite la superficie |
+
+Para qué sirve: es la entrada de energía del modelo durante la etapa 1.
+
+#### Estado y análisis
+
+**Estado: Error**
+
+**S3.4 · El signo corresponde a la otra convención**
+
+Con $x$ desde la cola, la temperatura sube hacia la superficie y $\partial T/\partial x > 0$ al calentar. El lado izquierdo, $-k_c~\partial T/\partial x$, es entonces negativo, mientras que el derecho es positivo: la ecuación se contradice. Con la coordenada de profundidad del primer diagrama del paso, el calor que entra es $-k~\partial T/\partial z$ y la ecuación sí cuadra.
+
+Gatsonis et al. (2007, p. 6), de donde viene esta condición, usan una convención explícita: el flujo aplicado es "negative when directed into the Teflon domain". Wu copia la forma de la ecuación sin esa aclaración y con el eje de su Fig. 2.2.
+
+**S3.5 · La energía del arco entra dos veces**
+
+*La idea.* La Ec. 2.4 hace entrar todo el flujo $(1-R_r) I_0$ por la superficie, y la Ec. 2.3 vuelve a absorber ese mismo flujo dentro de la barra. La parte que se absorbe en volumen queda contada dos veces. En el modelo de Arai, de donde viene la absorción en volumen, la radiación que penetra no se cuenta además en la superficie.
+
+*Cuánto.* En una barra de largo $L$ se absorbe en volumen la fracción $1 - e^{-\alpha_c L}$ del flujo. Wu no da $L$ (S0.2):
+
+| Largo de la barra | Fracción contada dos veces |
+|---|---|
+| 1 cm | 5.4 % |
+| 3 cm | 15.5 % |
+
+Esa energía se reparte en centímetros, lejos de la superficie, así que casi no cambia la temperatura superficial de un pulso; sí viola la conservación de energía.
+
+**S3.6 · La radiación es despreciable**
+
+A 600 K la superficie emite $\sigma\varepsilon T^4$ = 6.8×10³ W/m², contra un flujo del arco del orden de 10⁹ W/m²: unas 10⁵ veces menos.
+
+[Ver corrección C3](02_correcciones.md#c3)
+
+[Ver corrección C4](02_correcciones.md#c4)
+
+### Cola de la barra
+
+#### Ecuaciones de partida
+
+$$-k_c \left.\frac{\partial T_c}{\partial x}\right|_{x=0} = 0 \qquad \text{(Ec. 2.5)}$$
+
+Para qué sirve: cierra el problema en el otro extremo de la barra.
+
+#### Estado y análisis
+
+**Estado: Correcto**
+
+**S3.7 · La cola no influye en un pulso**
+
+Un flujo nulo es nulo en cualquier convención, así que el signo no importa aquí. En un pulso el calor penetra unas décimas de µm, mucho menos que el largo de la barra, y la cola no se entera. Gatsonis et al. (2007) usan en cambio un disipador de calor en la cola, que importa al simular muchos pulsos seguidos.
+
+### Condición inicial y duración de la etapa
+
+#### Ecuaciones de partida
+
+Wu dice que "the initial value of the temperature at any point in the propellant is obtained from the final temperature distribution in the first stage" para la etapa 2, pero no da la temperatura inicial de la etapa 1. En los resultados afirma que la superficie llega a 600 K "after a relaxation time of approximately 0.5 µs" (p. 31).
+
+Para qué sirve: fija cuándo empieza la fusión y, con ella, la ablación.
+
+#### Estado y análisis
+
+**Estado: Ambiguo**
+
+**S3.8 · No hay temperatura inicial declarada**
+
+Solo la validación usa $T_0$ = 300 K. Supongo el mismo valor para la simulación.
+
+**S3.9 · El tiempo de 0.5 µs depende de $R_r$, que no está reportado**
+
+Simulé la etapa 1 con las propiedades del sólido de la Tabla 2.1, $T_0$ = 300 K y el flujo del Paso 2:
+
+| Flujo | $R_r$ | Tiempo hasta 600 K |
+|---|---|---|
+| $0.05~\lvert V_C I\rvert/A_g$ (lectura de Wu) | 0 | 0.25 µs |
+| $0.05~\lvert V_C I\rvert/A_g$ | 0.6 | 0.53 µs |
+| $0.05~I^2 R_{eq}/A_g$ (C2) | 0 | 0.75 µs |
+
+Con la lectura del flujo que reproduce la Fig. 2.8, llegar a 600 K en 0.5 µs exige $R_r \approx 0.6$. Sin el valor de $R_r$ no se puede confirmar. Al empezar la fusión, el calor ha penetrado unas 0.3 µm.
+
+[Ver simulación del Paso 3](https://colab.research.google.com/github/sarahaleja/PPT/blob/main/simulaciones/paso3_calentamiento.ipynb)
+
+> **Resultado del paso 3:** la conducción en el sólido (Ec. 2.3) y la cola adiabática (Ec. 2.5) son correctas, pero las Ecs. 2.1 y 2.4 están escritas en una convención del eje distinta a la de la figura y de la Ec. 2.2, y la energía absorbida en volumen se cuenta dos veces. Estado global: Error (S3.1, S3.4 y S3.5), con efecto numérico pequeño.
+>
+> **Con este resultado →** sé cómo llega el sólido a la temperatura de fusión. El siguiente paso es la etapa de cambio de fase: conducción en el fundido y despolimerización (Ecs. 2.6–2.10).
+
 ---
 
 ## Referencias

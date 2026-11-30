@@ -183,6 +183,9 @@ h3, .res h4, .nota h4 { font-family: var(--font-texto); font-weight: bold; }
 .res > p:first-child > strong:only-child, .nota > p > strong:only-child { font-family: var(--font-texto); font-weight: bold; }
 .res img, .nota img { max-width: 100%; height: auto; display: block; border: 1px solid var(--linea); border-radius: 6px; background: #fff; }
 
+/* diagramas en el encabezado de un paso: más anchos que el texto */
+.aclara:has(img) { max-width: none; }
+.aclara img { display: block; width: 100%; max-width: 920px; margin: 4px auto; border: 1px solid var(--linea); border-radius: 6px; background: #fff; }
 </style>
 </head>
 <body>
@@ -251,7 +254,41 @@ cuál es la forma corregida.</p>
 </tbody>
 </table></div>
 <p>Con la corrección el máximo del flujo baja a 5.7×10⁸ W/m² y ocurre en el máximo de corriente (1.1 µs), en lugar de 1.14×10⁹ W/m² a 0.61 µs.</p>
-<p><em>Alcance.</em> La corrección hace consistente el balance de energía con el 5 % que el propio Wu declara, pero no resuelve qué fracción de la energía llega realmente a la superficie: ese 5 % sigue siendo un dato de otro propulsor (Alexeev et al., 2003). Queda como propuesta mientras no se confirme qué voltaje usaron los autores.</p></div></div><div class="resultado"><div><b class="etq">Resultado</b><div class="valor"><p>propongo $I_0 = 0.05~I^2 R_{eq}/A_g$, que entrega a la superficie exactamente el 5 % de la energía disipada.</p></div></div><div class="sig"><b class="etq">Con este resultado →</b><p>la etapa de calentamiento (Paso 3, Ecs. 2.1–2.5) y la de cambio de fase (Paso 4, Ecs. 2.6–2.10) se pueden calcular con un flujo de calor consistente con su propia fracción de energía.</p></div></div></article><section class="resumen" id="referencias"><h2>Referencias</h2><ul>
+<p><em>Alcance.</em> La corrección hace consistente el balance de energía con el 5 % que el propio Wu declara, pero no resuelve qué fracción de la energía llega realmente a la superficie: ese 5 % sigue siendo un dato de otro propulsor (Alexeev et al., 2003). Queda como propuesta mientras no se confirme qué voltaje usaron los autores.</p></div></div><div class="resultado"><div><b class="etq">Resultado</b><div class="valor"><p>propongo $I_0 = 0.05~I^2 R_{eq}/A_g$, que entrega a la superficie exactamente el 5 % de la energía disipada.</p></div></div><div class="sig"><b class="etq">Con este resultado →</b><p>la etapa de calentamiento (Paso 3, Ecs. 2.1–2.5) y la de cambio de fase (Paso 4, Ecs. 2.6–2.10) se pueden calcular con un flujo de calor consistente con su propia fracción de energía.</p></div></div></article><article class="paso" id="c3"><div class="paso-cab"><div class="eyebrow">Corrección C3</div><h2>Convención de signos del eje</h2><p class="viene"><strong>Viene de:</strong> Paso 3, filas "Absorción en volumen" y "Condición en la superficie" (Ecs. 2.1 y 2.4). La misma corrección se aplica a las Ecs. 2.10, 2.11–2.12 y 2.18–2.19, que reviso en los pasos siguientes.</p></div><div class="colcab"><div>Planteamiento de Wu</div><div>Corrección</div></div><div class="fila"><div class="res"><p><strong>Una sola convención: x desde la cola</strong></p>
+<p>La Fig. 2.2 y las Ecs. 2.2 y 2.3 miden $x$ desde la cola ($x = 0$) hasta la superficie ($x = s$). Las Ecs. 2.1 y 2.4 están escritas para una coordenada de profundidad que crece desde la superficie:</p>
+<p>$$\frac{dI}{dx} = -\alpha_c I \qquad (2.1), \qquad\qquad -k_c \left.\frac{\partial T_c}{\partial x}\right|_{x=s} = (1-R_r) I_0 - \sigma\varepsilon T_s^4 \qquad (2.4)$$</p>
+<p>Con $x$ desde la cola, la Ec. 2.1 da un flujo que crece hacia la cola, y la Ec. 2.4 tiene un lado izquierdo negativo y uno derecho positivo.</p></div><div class="nota"><p>Escribo todo con $x$ desde la cola, la convención de la figura. El flujo de calor en la dirección $+x$ es $q = -k~\partial T/\partial x$, y el calor que entra por la superficie es $+k~\partial T/\partial x$:</p>
+<p>$$\frac{dI}{dx} = +\alpha_c I \qquad (2.1\ \text{corregida})$$</p>
+<p>$$k_c \left.\frac{\partial T_c}{\partial x}\right|_{x=s} = (1-R_r) I_0 - \sigma\varepsilon T_s^4 \qquad (2.4\ \text{corregida})$$</p>
+<p>La Ec. 2.2 ya es la solución de la 2.1 corregida, y la Ec. 2.3 no cambia. La Ec. 2.5 tampoco, porque un flujo nulo es nulo en cualquier convención.</p>
+<p><em>Alcance.</em> Es una corrección de escritura: no cambia los resultados si el código de Wu usó internamente una sola convención, como sugiere que sus temperaturas sean físicas. Importa para quien reproduzca el modelo a partir de las ecuaciones impresas.</p></div></div><div class="resultado"><div><b class="etq">Resultado</b><div class="valor"><p>todas las ecuaciones se escriben con $x$ desde la cola; en la superficie el calor que entra es $+k~\partial T/\partial x$.</p></div></div><div class="sig"><b class="etq">Con este resultado →</b><p>las condiciones de frontera de la etapa de cambio de fase (Paso 4, Ec. 2.10) y de la interfaz (Paso 5, Ecs. 2.11–2.12) se revisan con esta misma convención.</p></div></div></article><article class="paso" id="c4"><div class="paso-cab"><div class="eyebrow">Corrección C4</div><h2>Energía del arco contada dos veces</h2><p class="viene"><strong>Viene de:</strong> Paso 3, fila "Condición en la superficie" (Ecs. 2.3 y 2.4). Lo mismo ocurre en la etapa de cambio de fase (Ecs. 2.7 y 2.10).</p></div><div class="colcab"><div>Planteamiento de Wu</div><div>Corrección</div></div><div class="fila"><div class="res"><p><strong>La energía del arco entra una sola vez</strong></p>
+<p>El flujo $(1-R_r) I_0$ entra completo por la superficie (Ec. 2.4) y además se absorbe en volumen dentro de la barra (fuente de la Ec. 2.3). En una barra de largo $L$, la fracción $1 - e^{-\alpha_c L}$ queda contada dos veces: 5.4 % para 1 cm y 15.5 % para 3 cm.</p></div><div class="nota"><p>Hay dos formas consistentes de repartir el flujo, según qué parte penetre en el material:</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Opción</th>
+<th>Superficie (Ec. 2.4)</th>
+<th>Volumen (Ec. 2.3)</th>
+<th>Cuándo usarla</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A, todo superficial</td>
+<td>$(1-R_r) I_0$</td>
+<td>sin fuente</td>
+<td>si el calor del arco llega como conducción y partículas, que no penetran</td>
+</tr>
+<tr>
+<td>B, reparto</td>
+<td>$(1-R_r)(1-f) I_0$</td>
+<td>$(1-R_r) f \alpha_c I_0~e^{-\alpha_c(s-x)}$</td>
+<td>si una fracción $f$ del flujo es radiación que penetra</td>
+</tr>
+</tbody>
+</table></div>
+<p>Para el arco propongo la opción A: con $\alpha_c$ = 5.6 m⁻¹ la absorción en la capa calentada es del orden de 10⁻⁶ (S1.7), así que quitar la fuente no cambia la temperatura de la superficie, y el balance de energía queda cerrado.</p>
+<p><em>Alcance.</em> El efecto sobre la temperatura superficial de un pulso es despreciable; lo que se corrige es el balance de energía de la barra completa.</p></div></div><div class="resultado"><div><b class="etq">Resultado</b><div class="valor"><p>el flujo del arco entra solo por la superficie y la Ec. 2.3 queda sin fuente en volumen.</p></div></div><div class="sig"><b class="etq">Con este resultado →</b><p>en la etapa de cambio de fase (Paso 4, Ecs. 2.7 y 2.10) se aplica el mismo criterio.</p></div></div></article><section class="resumen" id="referencias"><h2>Referencias</h2><ul>
 <li>Wu, J. et al. (2025). <em>Numerical Simulation of Pulsed Plasma Thruster</em>, cap. 2. Springer. https://doi.org/10.1007/978-981-97-7958-1_2 (CC BY 4.0).</li>
 <li>Alexeev, Yu. A., Kazeev, M. N. y Kozlov, V. F. (2003). Propellant energy flux measurements in pulsed plasma thruster. IEPC-2003-0039.</li>
 <li>Gatsonis, N. A., Juric, D., Stechmann, D. P. y Byrne, L. (2007). Numerical analysis of Teflon ablation in pulsed plasma thrusters. AIAA 2007-5227.</li>

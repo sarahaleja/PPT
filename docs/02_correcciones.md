@@ -80,6 +80,72 @@ Con la corrección el máximo del flujo baja a 5.7×10⁸ W/m² y ocurre en el m
 >
 > **Con este resultado →** la etapa de calentamiento (Paso 3, Ecs. 2.1–2.5) y la de cambio de fase (Paso 4, Ecs. 2.6–2.10) se pueden calcular con un flujo de calor consistente con su propia fracción de energía.
 
+
+---
+
+<a id="c3"></a>
+
+## C3 — Convención de signos del eje
+
+**Viene de:** Paso 3, filas "Absorción en volumen" y "Condición en la superficie" (Ecs. 2.1 y 2.4). La misma corrección se aplica a las Ecs. 2.10, 2.11–2.12 y 2.18–2.19, que reviso en los pasos siguientes.
+
+### Una sola convención: x desde la cola
+
+#### Planteamiento de Wu
+
+La Fig. 2.2 y las Ecs. 2.2 y 2.3 miden $x$ desde la cola ($x = 0$) hasta la superficie ($x = s$). Las Ecs. 2.1 y 2.4 están escritas para una coordenada de profundidad que crece desde la superficie:
+
+$$\frac{dI}{dx} = -\alpha_c I \qquad (2.1), \qquad\qquad -k_c \left.\frac{\partial T_c}{\partial x}\right|_{x=s} = (1-R_r) I_0 - \sigma\varepsilon T_s^4 \qquad (2.4)$$
+
+Con $x$ desde la cola, la Ec. 2.1 da un flujo que crece hacia la cola, y la Ec. 2.4 tiene un lado izquierdo negativo y uno derecho positivo.
+
+#### Corrección
+
+Escribo todo con $x$ desde la cola, la convención de la figura. El flujo de calor en la dirección $+x$ es $q = -k~\partial T/\partial x$, y el calor que entra por la superficie es $+k~\partial T/\partial x$:
+
+$$\frac{dI}{dx} = +\alpha_c I \qquad (2.1\ \text{corregida})$$
+
+$$k_c \left.\frac{\partial T_c}{\partial x}\right|_{x=s} = (1-R_r) I_0 - \sigma\varepsilon T_s^4 \qquad (2.4\ \text{corregida})$$
+
+La Ec. 2.2 ya es la solución de la 2.1 corregida, y la Ec. 2.3 no cambia. La Ec. 2.5 tampoco, porque un flujo nulo es nulo en cualquier convención.
+
+*Alcance.* Es una corrección de escritura: no cambia los resultados si el código de Wu usó internamente una sola convención, como sugiere que sus temperaturas sean físicas. Importa para quien reproduzca el modelo a partir de las ecuaciones impresas.
+
+> **Resultado de C3:** todas las ecuaciones se escriben con $x$ desde la cola; en la superficie el calor que entra es $+k~\partial T/\partial x$.
+>
+> **Con este resultado →** las condiciones de frontera de la etapa de cambio de fase (Paso 4, Ec. 2.10) y de la interfaz (Paso 5, Ecs. 2.11–2.12) se revisan con esta misma convención.
+
+---
+
+<a id="c4"></a>
+
+## C4 — Energía del arco contada dos veces
+
+**Viene de:** Paso 3, fila "Condición en la superficie" (Ecs. 2.3 y 2.4). Lo mismo ocurre en la etapa de cambio de fase (Ecs. 2.7 y 2.10).
+
+### La energía del arco entra una sola vez
+
+#### Planteamiento de Wu
+
+El flujo $(1-R_r) I_0$ entra completo por la superficie (Ec. 2.4) y además se absorbe en volumen dentro de la barra (fuente de la Ec. 2.3). En una barra de largo $L$, la fracción $1 - e^{-\alpha_c L}$ queda contada dos veces: 5.4 % para 1 cm y 15.5 % para 3 cm.
+
+#### Corrección
+
+Hay dos formas consistentes de repartir el flujo, según qué parte penetre en el material:
+
+| Opción | Superficie (Ec. 2.4) | Volumen (Ec. 2.3) | Cuándo usarla |
+|---|---|---|---|
+| A, todo superficial | $(1-R_r) I_0$ | sin fuente | si el calor del arco llega como conducción y partículas, que no penetran |
+| B, reparto | $(1-R_r)(1-f) I_0$ | $(1-R_r) f \alpha_c I_0~e^{-\alpha_c(s-x)}$ | si una fracción $f$ del flujo es radiación que penetra |
+
+Para el arco propongo la opción A: con $\alpha_c$ = 5.6 m⁻¹ la absorción en la capa calentada es del orden de 10⁻⁶ (S1.7), así que quitar la fuente no cambia la temperatura de la superficie, y el balance de energía queda cerrado.
+
+*Alcance.* El efecto sobre la temperatura superficial de un pulso es despreciable; lo que se corrige es el balance de energía de la barra completa.
+
+> **Resultado de C4:** el flujo del arco entra solo por la superficie y la Ec. 2.3 queda sin fuente en volumen.
+>
+> **Con este resultado →** en la etapa de cambio de fase (Paso 4, Ecs. 2.7 y 2.10) se aplica el mismo criterio.
+
 ---
 
 ## Referencias
