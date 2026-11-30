@@ -1,4 +1,4 @@
-# CLAUDE.md — Repositorio PPT (Sarah Cabeza)
+# CLAUDE.md: repositorio PPT (Sarah Cabeza)
 
 Trabajo de grado en Ingeniería Física (Universidad del Cauca). Director: Diego Coral. Colaboración con Manuel Saravia (U. Pisa).
 Objetivo: auditar paso a paso el modelo de ablación por arco del PTFE de Wu et al. (2025, cap. 2), identificar sus vacíos y
@@ -9,12 +9,15 @@ acoplarlo al motor APPT de Pisa.
 
 - Todo en español, en primera persona y con la voz de Sarah ("Calculé", "Encontré"). Nada de estilo de asistente.
 - Sin emojis en ningún archivo. Estados con palabras: Correcto, Ambiguo, Error.
+- Sin guiones de puntuación (ni raya ni semirraya): títulos con dos puntos ("## Paso 4: Cambio de fase"), rangos con "a"
+  ("Ecs. 2.6 a 2.10"), celdas vacías con "no aplica". Se conservan la notación química (C–C) y los nombres propios (Beer-Lambert).
+- Redacción: frases completas y cohesionadas, conectores claros, buena puntuación, un párrafo por idea.
 - Commits: autora única `sarahaleja <sarahaleja@users.noreply.github.com>`, mensajes cortos en su voz. Nunca coautor Claude ni enlaces de sesión.
   Usar `git -c user.name="sarahaleja" -c user.email="sarahaleja@users.noreply.github.com" commit`.
 - No mencionar Atlas ni de dónde salió el formato.
 - En `docs/01_modelo_wu.md` y `docs/02_correcciones.md` solo se usa lo que dice Wu (y fuentes de su linaje, como Gatsonis et al. 2007).
   Los datos del análisis del material de Sarah van en `docs/03_fisica_material.md` y `docs/04_acople.md`.
-- Al mencionar un paso, nombrarlo y citar las ecuaciones de Wu: "Paso 4 (cambio de fase, Ecs. 2.6–2.10)". Nunca "Paso 4" solo.
+- Al mencionar un paso, nombrarlo y citar las ecuaciones de Wu: "Paso 4 (cambio de fase, Ecs. 2.6 a 2.10)". Nunca "Paso 4" solo.
 - Citar a Wu textualmente en inglés con página. Separar siempre fuente de inferencia propia ("es una inferencia mía").
   Las lecturas de figuras se marcan como "lectura visual".
 - Antes de afirmar algo del libro, verificarlo en el PDF (pdftotext pierde símbolos: confirmar ecuaciones en la imagen de la página).
@@ -24,7 +27,7 @@ acoplarlo al motor APPT de Pisa.
 Paso (en `docs/01_modelo_wu.md`):
 
 ```
-## Paso N — Título
+## Paso N: Título
 **Pregunta:** ...
 **Viene de:** sección, Ecs., páginas.
 (texto y diagramas generales del paso: van a ancho completo en la página)
@@ -45,7 +48,7 @@ Vacío: tipo A | B | C (desde el Paso 4; ver estrategia abajo)
 
 - Errores: siempre "Dónde está el error, paso a paso" (cuenta explícita hasta la contradicción) y "Cómo se ve el error"
   (diagrama en la columna izquierda, SVG de 520 px de ancho, o en el encabezado del paso si explica varias filas).
-- Corrección (en `docs/02_correcciones.md`): `<a id="cn"></a>`, `## Cn — Título (corrección propuesta si aplica)`, filas con
+- Corrección (en `docs/02_correcciones.md`): `<a id="cn"></a>`, `## Cn: Título (corrección propuesta si aplica)`, filas con
   `#### Planteamiento de Wu` y `#### Corrección`, nota de *Alcance* y bloque de resultado.
 - Matemáticas: no usar `\,` (GitHub lo altera); usar `~`. En tablas usar `\lvert ... \rvert` en vez de `|`.
 - Sin gráficas de matplotlib en los documentos. Solo diagramas explicativos en `animaciones/` (generador .py + SVG fijo para GitHub;

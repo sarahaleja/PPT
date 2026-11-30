@@ -8,7 +8,7 @@ cuál es la forma corregida.
 
 <a id="c1"></a>
 
-## C1 — Densidad de referencia (corrección propuesta)
+## C1: Densidad de referencia (corrección propuesta)
 
 **Viene de:** Paso 1, fila "Densidad de referencia" (Tabla 2.1 y Ec. 2.14).
 
@@ -41,14 +41,14 @@ Así el modelo usa una sola densidad para el sólido.
 
 > **Resultado de C1:** propongo reemplazar $\rho_{ref}$ por $\rho_c(T_0)$ = 2168 kg/m³.
 >
-> **Con este resultado →** la recesión del Paso 6 (flujo másico y recesión, Ecs. 2.14–2.15) se calcula con la densidad corregida.
+> **Con este resultado →** la recesión del Paso 6 (flujo másico y recesión, Ecs. 2.14 a 2.15) se calcula con la densidad corregida.
 
 
 ---
 
 <a id="c2"></a>
 
-## C2 — Flujo de calor a la superficie (corrección propuesta)
+## C2: Flujo de calor a la superficie (corrección propuesta)
 
 **Viene de:** Paso 2, fila "Flujo de calor a la superficie" (p. 30, Fig. 2.8).
 
@@ -78,16 +78,16 @@ Con la corrección el máximo del flujo baja a 5.7×10⁸ W/m² y ocurre en el m
 
 > **Resultado de C2:** propongo $I_0 = 0.05~I^2 R_{eq}/A_g$, que entrega a la superficie exactamente el 5 % de la energía disipada.
 >
-> **Con este resultado →** la etapa de calentamiento (Paso 3, Ecs. 2.1–2.5) y la de cambio de fase (Paso 4, Ecs. 2.6–2.10) se pueden calcular con un flujo de calor consistente con su propia fracción de energía.
+> **Con este resultado →** la etapa de calentamiento (Paso 3, Ecs. 2.1 a 2.5) y la de cambio de fase (Paso 4, Ecs. 2.6 a 2.10) se pueden calcular con un flujo de calor consistente con su propia fracción de energía.
 
 
 ---
 
 <a id="c3"></a>
 
-## C3 — Convención de signos del eje
+## C3: Convención de signos del eje
 
-**Viene de:** Paso 3, filas "Absorción en volumen" y "Condición en la superficie" (Ecs. 2.1 y 2.4). La misma corrección se aplica a las Ecs. 2.10, 2.11–2.12 y 2.18–2.19, que reviso en los pasos siguientes.
+**Viene de:** Paso 3, filas "Absorción en volumen" y "Condición en la superficie" (Ecs. 2.1 y 2.4). La misma corrección se aplica a las Ecs. 2.10, 2.11 a 2.12 y 2.18 a 2.19, que reviso en los pasos siguientes.
 
 ### Una sola convención: x desde la cola
 
@@ -113,13 +113,13 @@ La Ec. 2.2 ya es la solución de la 2.1 corregida, y la Ec. 2.3 no cambia. La Ec
 
 > **Resultado de C3:** todas las ecuaciones se escriben con $x$ desde la cola; en la superficie el calor que entra es $+k~\partial T/\partial x$.
 >
-> **Con este resultado →** las condiciones de frontera de la etapa de cambio de fase (Paso 4, Ec. 2.10) y de la interfaz (Paso 5, Ecs. 2.11–2.12) se revisan con esta misma convención.
+> **Con este resultado →** las condiciones de frontera de la etapa de cambio de fase (Paso 4, Ec. 2.10) y de la interfaz (Paso 5, Ecs. 2.11 a 2.12) se revisan con esta misma convención.
 
 ---
 
 <a id="c4"></a>
 
-## C4 — Energía del arco contada dos veces
+## C4: Energía del arco contada dos veces
 
 **Viene de:** Paso 3, fila "Condición en la superficie" (Ecs. 2.3 y 2.4). Lo mismo ocurre en la etapa de cambio de fase (Ecs. 2.7 y 2.10).
 

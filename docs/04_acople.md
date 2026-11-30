@@ -17,7 +17,7 @@ Cómo se cierran los vacíos que deja la auditoría del modelo de Wu (`01_modelo
 
 | Vacío | Dónde (Wu) | Tipo | Cómo se cierra | Verificación |
 |---|---|---|---|---|
-| Signos de las Ecs. 2.1 y 2.4 | Paso 3 | A | C3 | — |
+| Signos de las Ecs. 2.1 y 2.4 | Paso 3 | A | C3 | no aplica |
 | Energía del arco contada dos veces | Paso 3 | A | C4 | balance de energía |
 | Rango de validez de las propiedades del fundido | Paso 1 (S1.1) | B | bloque del material | sensibilidad de la ablación |
 | Densidad de referencia sin fuente | Paso 1 (S1.5) | B | densidad del material inicial (C1) | recesión |
@@ -26,14 +26,14 @@ Cómo se cierran los vacíos que deja la auditoría del modelo de Wu (`01_modelo
 | Liberación inmediata del monómero | Paso 0 (S0.8), Ec. 2.15 | C | $\tau_{trans}$ y Da | masa por pulso, acumulación |
 | Emisión de partículas | Paso 0 (S0.10) | C | Da, $\tau_{ac}$, $\tau_{visc}$ | masa no vaporizada |
 | Retardo de ablación | Paso 7 (pendiente) | C | $\tau_{quim}(T_s(t))$ frente a $\delta^2/a$ | ablación después del pulso |
-| Conducción no-Fourier | Paso 0 (S0.12) | C, resuelto | $\tau_0$: despreciable para el arco | — |
+| Conducción no-Fourier | Paso 0 (S0.12) | C, resuelto | $\tau_0$: despreciable para el arco | no aplica |
 
 ## 3. Arquitectura del modelo nuevo
 
-1. **Capa 1, Wu corregido:** las ecuaciones de Wu con las correcciones C1–Cn, verificadas contra sus propias figuras.
+1. **Capa 1, Wu corregido:** las ecuaciones de Wu con las correcciones C1 a Cn, verificadas contra sus propias figuras.
 2. **Capa 2, extensiones:** una por cada vacío de tipo C, empezando por el balance de volátiles en el fundido,
    $\partial \rho_v/\partial t + \nabla\cdot J_v = \rho/\tau_{quim}$, con liberación en la superficie controlada por $\tau_{trans}$.
-   El punto de entrada es el flujo másico del Paso 6 (Ecs. 2.14–2.15), donde Wu supone Da → 0.
+   El punto de entrada es el flujo másico del Paso 6 (Ecs. 2.14 a 2.15), donde Wu supone Da → 0.
 3. **Interfaz con la fuente:** una sola entrada, el flujo $q''(t)$ en la superficie. Arco (este trabajo) o láser (trabajo futuro).
 
 ## 4. Validación

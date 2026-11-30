@@ -1,9 +1,9 @@
-# Física del material — el PTFE como sistema físico
+# Física del material: el PTFE como sistema físico
 
 Bloque invariante del material: las propiedades y los tiempos característicos que salen de la estructura del PTFE y no dependen
 del mecanismo del propulsor (arco o láser). La fuente de calor solo decide qué región de este mapa recorre el proceso.
 
-*Documento en construcción. Los valores vienen de mi bloque de cálculos (auditoría de cálculos 01–08) y del marco teórico;
+*Documento en construcción. Los valores vienen de mi bloque de cálculos (auditoría de cálculos 01 a 08) y del marco teórico;
 cada uno se completará con su estado epistémico.*
 
 ## 1. Estabilidad molecular
@@ -22,7 +22,7 @@ cada uno se completará con su estado epistémico.*
 | Densidad del cristal, forma IV | 2302 kg/m³ | geometría helicoidal 15/7 (Clark, 1999) |
 | Densidad del cristal, forma II | 2344 kg/m³ | Clark (1999) |
 | PTFE sinterizado | 2168.9 kg/m³ | Rae y Brown (2016) |
-| Cristalinidad $X_c$ | 0.59–0.63 | por densidad |
+| Cristalinidad $X_c$ | 0.59 a 0.63 | por densidad |
 
 ## 3. Respuesta acústica y térmica
 

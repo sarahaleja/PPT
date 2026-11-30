@@ -88,7 +88,7 @@ for sec in secciones:
     cuerpo = cuerpo.replace("\n---\n", "\n").strip()
     if cuerpo.endswith("---"):
         cuerpo = cuerpo[:-3]
-    ident = slug(titulo.split("—")[0])
+    ident = slug(re.split(r"[—:]", titulo)[0])
 
     if titulo.startswith("Cómo leer"):
         out.append('<section class="leyenda" aria-label="Cómo leer"><div><b>Ecuaciones de partida</b><span>Lo que plantea Wu et al. en ese paso, qué significa cada término y para qué sirve en el paso siguiente.</span></div>'
@@ -104,7 +104,7 @@ for sec in secciones:
         out.append(f'<section class="resumen" id="{ident}"><h2>{html.escape(titulo)}</h2>{envolver_tablas(md2h(cuerpo))}</section>')
         continue
 
-    m = re.match(r"(Paso \d+|C\d+)\s*—\s*(.*)", titulo)
+    m = re.match(r"(Paso \d+|C\d+)\s*[—:]\s*(.*)", titulo)
     if m:
         eyebrow, h2 = m.group(1), m.group(2)
         if eyebrow.startswith("C"):
@@ -145,7 +145,7 @@ for sec in secciones:
 # --- cabecera del documento ---
 cab_lineas = cabecera.strip().splitlines()
 titulo_doc = cab_lineas[0].lstrip("# ").strip()
-nombre_tab = titulo_doc.split("—")[0].strip() + " · PPT"
+nombre_tab = re.split(r"[—:]", titulo_doc)[0].strip() + " · PPT"
 intro_md = "\n".join(l for l in cab_lineas[1:] if not l.startswith("Ecuaciones:") and not l.startswith("**Versión web"))
 
 extra_css = ""

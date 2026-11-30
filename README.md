@@ -1,4 +1,4 @@
-# PPT — Ablación del PTFE en propulsores de plasma pulsado
+# PPT: Ablación del PTFE en propulsores de plasma pulsado
 
 Reconstrucción y auditoría, paso a paso, del modelo de ablación por arco del PTFE de
 Wu et al. (2025), como base para un modelo de ablación anclado en la física del material.
@@ -29,15 +29,15 @@ Trabajo de grado en Ingeniería Física, Universidad del Cauca.
 | 0 | Escenario y supuestos globales | Ambiguo |
 | 1 | Propiedades del PTFE (Tabla 2.1) | Ambiguo (corrección propuesta C1) |
 | 2 | Fuente de calor: circuito RLC y acoplamiento | Ambiguo (corrección propuesta C2) |
-| 3 | Calentamiento sin fusión (Ecs. 2.1–2.5) | Error (correcciones C3 y C4) |
-| 4 | Cambio de fase y despolimerización (Ecs. 2.6–2.10) | Pendiente |
-| 5 | Interfaz sólido-fundido (Ecs. 2.11–2.13) | Pendiente |
-| 6 | Flujo másico y recesión (Ecs. 2.14–2.15) | Pendiente |
-| 7 | Enfriamiento natural (Ecs. 2.16–2.20) | Pendiente |
-| 8 | Transformación de coordenadas (Ecs. 2.21, 2.23–2.26) | Pendiente |
+| 3 | Calentamiento sin fusión (Ecs. 2.1 a 2.5) | Error (correcciones C3 y C4) |
+| 4 | Cambio de fase y despolimerización (Ecs. 2.6 a 2.10) | Pendiente |
+| 5 | Interfaz sólido y fundido (Ecs. 2.11 a 2.13) | Pendiente |
+| 6 | Flujo másico y recesión (Ecs. 2.14 a 2.15) | Pendiente |
+| 7 | Enfriamiento natural (Ecs. 2.16 a 2.20) | Pendiente |
+| 8 | Transformación de coordenadas (Ecs. 2.21, 2.23 a 2.26) | Pendiente |
 | 9 | Malla (Ec. 2.22) | Pendiente |
-| 10 | Validación (Ecs. 2.27–2.29) | Pendiente |
-| 11 | Resultados y consistencia (Figs. 2.8–2.14) | Pendiente |
+| 10 | Validación (Ecs. 2.27 a 2.29) | Pendiente |
+| 11 | Resultados y consistencia (Figs. 2.8 a 2.14) | Pendiente |
 
 ## Regenerar las páginas
 

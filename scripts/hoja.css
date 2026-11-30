@@ -1,6 +1,6 @@
 /* Estilo de las páginas en formato de hoja dividida (generadas con scripts/md_a_html.py). */
 html, body { margin: 0; }
-/* Hoja de cálculo de ingeniería: dos columnas por fila — resolución | suposición y su análisis */
+/* Hoja de dos columnas por fila: ecuaciones de partida y estado */
 :root {
   --papel: #f7f8fa;
   --hoja: #ffffff;
@@ -195,3 +195,11 @@ h3, .res h4, .nota h4 { font-family: var(--font-texto); font-weight: bold; }
 .res ol, .nota ol { padding-left: 1.4em; gap: 8px; }
 .res .tabla, .nota .tabla { margin: 2px 0; }
 .res mjx-container[display="true"], .nota mjx-container[display="true"] { margin: 6px 0; }
+/* ---- Espaciado de ecuaciones ---- */
+.res mjx-container[display="true"], .nota mjx-container[display="true"], .aclara mjx-container[display="true"] { margin: 18px 0 !important; }
+.res p:has(> mjx-container[display="true"]), .nota p:has(> mjx-container[display="true"]) { margin: 6px 0; }
+.res li mjx-container[display="true"], .nota li mjx-container[display="true"] { margin: 8px 0 !important; }
+.res p mjx-container:not([display="true"]), .nota p mjx-container:not([display="true"]) { margin: 0 1px; }
+.res li, .nota li { line-height: 1.75; }
+.res ol, .nota ol, .res ul, .nota ul { gap: 14px; }
+.res li mjx-container, .nota li mjx-container { margin: 4px 2px; }
