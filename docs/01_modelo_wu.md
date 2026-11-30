@@ -26,14 +26,14 @@ El propelente es una barra de PTFE cuya cara expuesta recibe el arco. El modelo 
 | $x$ | posición a lo largo de la barra |
 | $x = 0$ | cola de la barra (extremo opuesto al arco) |
 | $x = s(t)$ | superficie ablacionada (cara expuesta al arco) |
-| $x = s_m(t)$ | interfaz sólido-fundido, a partir del Paso 4 |
+| $x = s_m(t)$ | interfaz sólido-fundido; aparece en la etapa de cambio de fase (Paso 4, Ecs. 2.6–2.10) |
 | $A_g = h w$ | área de la cara expuesta: separación $h$ por ancho $w$ de los electrodos |
 
 ![Dominio unidimensional: barra de PTFE entre x = 0 y x = s, calentada por el arco en la cara](../animaciones/paso0_dominio.svg)
 
 El arco entrega el mismo flujo en toda la cara, así que la temperatura cambia solo a lo largo de $x$: cualquier corte vertical de la barra tiene la misma temperatura en toda su altura. Por eso basta una coordenada.
 
-Para qué sirve: define dónde se aplican las ecuaciones de conducción (Pasos 3, 4 y 7) y las condiciones de frontera.
+Para qué sirve: define dónde se aplican las ecuaciones de conducción del sólido (Ec. 2.3), del fundido (Ec. 2.7) y del enfriamiento (Ecs. 2.16–2.17), y sus condiciones de frontera.
 
 #### Estado y análisis
 
@@ -45,11 +45,11 @@ Reducir el problema a 1D supone que el flujo de calor es **uniforme sobre toda l
 
 **S0.2 · Longitud de la barra**
 
-Wu llama $s$ a la longitud del propelente, pero no reporta su valor. Para el problema térmico no importa mientras la barra sea mucho más larga que la capa calentada (del orden de 1 µm en un pulso), pero sí define la malla del sólido (Paso 9).
+Wu llama $s$ a la longitud del propelente, pero no reporta su valor. Para el problema térmico no importa mientras la barra sea mucho más larga que la capa calentada (del orden de 1 µm en un pulso), pero sí define la malla del sólido (Paso 9, malla, Ec. 2.22).
 
 **S0.3 · Convención del eje**
 
-En las Figs. 2.2–2.4, $x$ crece desde la cola hacia el arco. Reviso en el Paso 3 si las condiciones de frontera usan la misma convención.
+En las Figs. 2.2–2.4, $x$ crece desde la cola hacia el arco. Reviso en el Paso 3 (calentamiento sin fusión) si las condiciones de frontera, Ecs. 2.4 y 2.5, usan la misma convención.
 
 ### El material
 
@@ -68,7 +68,7 @@ Wu describe el PTFE con estos datos:
 
 Supuestos del modelo sobre el material:
 
-- medio continuo y homogéneo, con propiedades que dependen solo de la temperatura (Tabla 2.1, Paso 1);
+- medio continuo y homogéneo, con propiedades que dependen solo de la temperatura (Tabla 2.1, que reviso en el Paso 1, propiedades del PTFE);
 - fusión **nítida** en $T_m$ = 600 K;
 - por debajo de $T_m$ el PTFE es sólido cristalino y por encima es un fundido que conserva su forma por su alta viscosidad.
 
@@ -99,11 +99,11 @@ La fusión real del PTFE ocurre en un intervalo de unos 20 K alrededor de 600 K,
 
 Según la fase del material, Wu divide la ablación en tres etapas:
 
-| Etapa | Condición | Qué ocurre | Paso |
+| Etapa | Condición | Qué ocurre | Ecuaciones de Wu |
 |---|---|---|---|
-| 1. Calentamiento | descarga activa, $T_s < T_m$ | el sólido se calienta sin fundirse | 3 |
-| 2. Cambio de fase | descarga activa, $T_s \ge T_m$ | coexisten sólido y fundido; el fundido se despolimeriza | 4, 5, 6 |
-| 3. Enfriamiento natural | descarga terminada, $I_0 = 0$ | el fundido caliente sigue ablando (retardo de ablación) | 7 |
+| 1. Calentamiento | descarga activa, $T_s < T_m$ | el sólido se calienta sin fundirse | Paso 3: Ecs. 2.1–2.5 |
+| 2. Cambio de fase | descarga activa, $T_s \ge T_m$ | coexisten sólido y fundido; el fundido se despolimeriza | Pasos 4, 5 y 6: Ecs. 2.6–2.15 |
+| 3. Enfriamiento natural | descarga terminada, $I_0 = 0$ | el fundido caliente sigue ablando (retardo de ablación) | Paso 7: Ecs. 2.16–2.20 |
 
 $T_s$ es la temperatura de la superficie ablacionada.
 
@@ -129,9 +129,9 @@ Wu describe así la pérdida de masa:
 - el C₂F₄ tiene una presión de vapor muy alta y, una vez separado de la cadena, **se desprende de inmediato** de la superficie y forma una capa de gas denso frente a ella;
 - el proceso no tiene una temperatura umbral definida.
 
-En el modelo la masa sale solo por despolimerización del fundido (Paso 6). La emisión de partículas se discute de forma cualitativa en los resultados, pero no se modela.
+En el modelo la masa sale solo por despolimerización del fundido: Wu integra la tasa de Arrhenius en la capa fundida (Ec. 2.15). La emisión de partículas se discute de forma cualitativa en los resultados, pero no se modela.
 
-Para qué sirve: justifica que el flujo másico se calcule como la tasa de despolimerización integrada en el fundido (Paso 6).
+Para qué sirve: justifica que el flujo másico se calcule como la tasa de despolimerización integrada en el fundido (Ec. 2.15, Paso 6, flujo másico y recesión).
 
 #### Estado y análisis
 
@@ -139,23 +139,23 @@ Para qué sirve: justifica que el flujo másico se calcule como la tasa de despo
 
 **S0.8 · Liberación inmediata del monómero**
 
-Suponer que el C₂F₄ sale apenas se forma equivale a decir que su transporte hacia la superficie es instantáneo. En mi notación, el número de Damköhler es nulo: $Da = \tau_{trans}/\tau_{quim} \to 0$. Wu no lo plantea como supuesto, aunque decide cuánta masa sale y cuándo. Lo evalúo en el Paso 6.
+Suponer que el C₂F₄ sale apenas se forma equivale a decir que su transporte hacia la superficie es instantáneo. En mi notación, el número de Damköhler es nulo: $Da = \tau_{trans}/\tau_{quim} \to 0$. Wu no lo plantea como supuesto, aunque decide cuánta masa sale y cuándo. Lo evalúo en el Paso 6 (flujo másico y recesión, Ecs. 2.14–2.15).
 
 **S0.9 · 720 K frente a 600 K**
 
-El texto dice que los enlaces C–C se disocian a 720 K, pero el modelo integra la despolimerización desde $T_m$ = 600 K. En la práctica no hay conflicto: con los parámetros cinéticos de Wu (Paso 4), el tiempo de reacción $1/(A_p e^{-B_p/T})$ es de unos $6\times10^{10}$ s a 600 K y de unos $5\times10^{5}$ s a 720 K. Baja a 1 ms en 1100 K y a 3 µs en 1300 K. En la escala del pulso (µs) la ablación solo es apreciable por encima de unos 1300 K.
+El texto dice que los enlaces C–C se disocian a 720 K, pero el modelo integra la despolimerización desde $T_m$ = 600 K. En la práctica no hay conflicto: con los parámetros cinéticos de Wu (Tabla 2.1: $A_p$ = 3.1×10¹⁹ s⁻¹, $B_p$ = 41 769 K, que entran en la Ec. 2.8), el tiempo de reacción $1/(A_p e^{-B_p/T})$ es de unos $6\times10^{10}$ s a 600 K y de unos $5\times10^{5}$ s a 720 K. Baja a 1 ms en 1100 K y a 3 µs en 1300 K. En la escala del pulso (µs) la ablación solo es apreciable por encima de unos 1300 K.
 
 **S0.10 · Partículas**
 
-El capítulo se propone analizar la emisión de partículas, pero el modelo no tiene ningún mecanismo que la produzca. Las conclusiones sobre partículas se infieren del espesor del fundido (Paso 11).
+El capítulo se propone analizar la emisión de partículas, pero el modelo no tiene ningún mecanismo que la produzca. Las conclusiones sobre partículas se infieren del espesor del fundido que muestran las Figs. 2.10 y 2.14 (Paso 11, resultados).
 
 ### Fuente de calor y ley de conducción
 
 #### Ecuaciones de partida
 
-- El arco entrega un flujo de calor $I_0(t)$ a la superficie. Una fracción se refleja (coeficiente $R_r$) y otra puede absorberse en volumen (coeficiente $\alpha$). Se detalla en el Paso 2.
-- La superficie pierde energía por radiación, $\sigma\varepsilon T_s^4$.
-- La cola de la barra es adiabática.
+- El arco entrega un flujo de calor $I_0(t)$ a la superficie. Una fracción se refleja (coeficiente $R_r$) y otra puede absorberse en volumen (coeficiente $\alpha$). Wu lo define en la p. 30 como $I_0 = 0.05 V(t)I(t)/A_g$; lo reviso en el Paso 2 (fuente de calor).
+- La superficie pierde energía por radiación, $\sigma\varepsilon T_s^4$ (término de las Ecs. 2.4 y 2.10).
+- La cola de la barra es adiabática (Ec. 2.5).
 - El acoplamiento es **en un solo sentido**: el circuito fija $I_0(t)$ y la masa ablacionada no modifica el circuito ni el plasma.
 - La conducción sigue la ley de Fourier, $q = -k \partial T/\partial x$.
 
@@ -167,7 +167,7 @@ Para qué sirve: define las entradas de energía de todas las etapas.
 
 **S0.11 · Acoplamiento en un solo sentido**
 
-En un PPT real la masa ablacionada cambia la resistencia y la inductancia del plasma, y con ellas la corriente. Wu desacopla esos efectos. Es razonable para estudiar el material, pero el $I_0(t)$ resultante no es el de un propulsor real. Lo reviso en el Paso 2.
+En un PPT real la masa ablacionada cambia la resistencia y la inductancia del plasma, y con ellas la corriente. Wu desacopla esos efectos. Es razonable para estudiar el material, pero el $I_0(t)$ resultante no es el de un propulsor real. Lo reviso en el Paso 2 (fuente de calor).
 
 **S0.12 · Ley de Fourier**
 
