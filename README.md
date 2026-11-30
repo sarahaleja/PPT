@@ -23,7 +23,7 @@ Trabajo de grado en Ingeniería Física, Universidad del Cauca.
 
 | Paso | Tema | Estado |
 |---|---|---|
-| 0 | Escenario y supuestos globales | Pendiente |
+| 0 | Escenario y supuestos globales | Ambiguo |
 | 1 | Propiedades del PTFE (Tabla 2.1) | Pendiente |
 | 2 | Fuente de calor: circuito RLC y acoplamiento | Pendiente |
 | 3 | Calentamiento sin fusión (Ecs. 2.1–2.5) | Pendiente |
