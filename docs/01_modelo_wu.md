@@ -200,6 +200,8 @@ Wu da cada propiedad como función de la temperatura $T$ en K. El subíndice $c$
 | Calor específico, J/(kg·K) | sólido | $C_c = 514.9 + 1.563T$ |
 | | fundido | $C_a = 904.2 + 0.653T$ |
 
+Las expresiones son ajustes polinomiales a datos medidos, de la forma $c_0 + c_1 T + c_2 T^2$: no salen de una teoría, sino de ajustar una recta o una parábola a mediciones hechas a varias temperaturas. Por eso solo son confiables dentro del rango de temperatura en que se midieron.
+
 En el texto la conductividad se llama $k$ y en la tabla $\lambda$; son la misma propiedad.
 
 Con estas tres propiedades se obtiene la difusividad térmica, que controla qué tan rápido penetra el calor:
