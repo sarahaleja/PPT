@@ -221,7 +221,7 @@ Estas expresiones **no son ecuaciones numeradas** del texto: son filas de la Tab
 
 El rango del sólido va de 298 K a la fusión y el del fundido, de la fusión a la temperatura superficial máxima de la Fig. 2.9.
 
-Wu toma estas expresiones de Arai (1979), referencias [10, 11] del capítulo, sin explicar cómo se obtuvieron. En el modelo del grupo de WPI del que Wu parte (Gatsonis et al., 2007), las mismas propiedades son **rectas** en cada fase, construidas con dos valores medidos por Clark (1971) a dos temperaturas de referencia. Wu usa en cambio **parábolas** para $\lambda_a$ y $\rho_c$; esa forma no viene de Gatsonis et al., y no he podido verificar su origen en Arai. En cualquier caso son ajustes a mediciones, confiables solo en el rango de temperatura medido, y ni Wu ni la tabla indican ese rango.
+Wu cita la tabla con las referencias [10, 11] del capítulo (p. 31), sin explicar cómo se obtuvieron las expresiones. La [10] está impresa como "Aral N." y la [11] como "Arai N."; "Aral" es una errata de "Arai": el mismo artículo (AIAA J. 17(6), 1979) aparece como "Arai N." en la referencia 1 del capítulo 3 del libro y como "Arai, Norio" en Gatsonis et al. (2007). En el modelo del grupo de WPI del que Wu parte (Gatsonis et al., 2007), las mismas propiedades son **rectas** en cada fase, construidas con dos valores medidos por Clark (1971) a dos temperaturas de referencia. Wu usa en cambio **parábolas** para $\lambda_a$ y $\rho_c$; esa forma no viene de Gatsonis et al., y no he podido verificar su origen en los trabajos de Arai. En cualquier caso son ajustes a mediciones, confiables solo en el rango de temperatura medido, y ni Wu ni la tabla indican ese rango.
 
 En el texto la conductividad se llama $k$ y en la tabla $\lambda$; son la misma propiedad.
 
@@ -414,4 +414,5 @@ Para qué sirve: definen la descarga y, con ella, el flujo de calor $I_0(t)$.
 - Wu, J. et al. (2025). *Numerical Simulation of Pulsed Plasma Thruster*, cap. 2. Springer. https://doi.org/10.1007/978-981-97-7958-1_2 (CC BY 4.0).
 - Gatsonis, N. A., Juric, D., Stechmann, D. P. y Byrne, L. (2007). Numerical analysis of Teflon ablation in pulsed plasma thrusters. AIAA 2007-5227, 43rd AIAA/ASME/SAE/ASEE Joint Propulsion Conference.
 - Clark, B. L. (1971). An experimental and analytical investigation of Teflon ablation heat transfer parameters by the method of nonlinear estimation. Cornell University. Citado a través de Gatsonis et al. (2007).
-- Arai, N. (1979). Transient ablation of Teflon in intense radiative and convective environments. AIAA Journal, 17(6), 634–640. Citado por Wu como [10]; no consultado.
+- Arai, N. (1979). Transient ablation of Teflon in intense radiative and convective environments. AIAA Journal, 17(6), 634–640. Referencia [10] de Wu, impresa como "Aral N."; no consultado.
+- Arai, N. (1979). An analytical investigation of the transient ablation of Teflon in convective and radiative environments. Institute of Space and Aeronautical Science, University of Tokyo. Referencia [11] de Wu; no consultado.
