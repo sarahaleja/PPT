@@ -186,6 +186,25 @@ h3, .res h4, .nota h4 { font-family: var(--font-texto); font-weight: bold; }
 /* diagramas en el encabezado de un paso: más anchos que el texto */
 .aclara:has(img) { max-width: none; }
 .aclara img { display: block; width: 100%; max-width: 920px; margin: 4px auto; border: 1px solid var(--linea); border-radius: 6px; background: #fff; }
+
+/* ---- Organización del texto ---- */
+/* columnas del mismo ancho */
+@media (min-width: 781px) { .colcab, .fila, .resultado { grid-template-columns: minmax(0,1fr) minmax(0,1fr); } }
+/* rótulos en cursiva al inicio de un párrafo: etiqueta pequeña encima del texto */
+.res p > em:first-child, .nota p > em:first-child {
+  display: block; font-style: normal; font-size: .72rem; font-weight: 600; letter-spacing: .07em;
+  text-transform: uppercase; color: var(--tenue); margin-bottom: 3px;
+}
+.nota p > em:first-child { color: var(--nota-tinta); opacity: .85; }
+/* cada punto S empieza con una línea divisoria */
+.nota > p:has(> strong:only-child) { margin-top: 10px; padding-top: 14px; border-top: 1px dashed var(--nota-borde); }
+.nota > p.sello + p:has(> strong:only-child) { margin-top: 0; padding-top: 0; border-top: 0; }
+/* ritmo de lectura */
+.res, .nota { gap: 12px; line-height: 1.6; }
+.res p, .nota p, .res li, .nota li { text-wrap: pretty; }
+.res ol, .nota ol { padding-left: 1.4em; gap: 8px; }
+.res .tabla, .nota .tabla { margin: 2px 0; }
+.res mjx-container[display="true"], .nota mjx-container[display="true"] { margin: 6px 0; }
 </style>
 </head>
 <body>
