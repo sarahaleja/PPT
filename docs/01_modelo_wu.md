@@ -200,6 +200,27 @@ Wu da cada propiedad como función de la temperatura $T$ en K. El subíndice $c$
 | Calor específico, J/(kg·K) | sólido | $C_c = 514.9 + 1.563T$ |
 | | fundido | $C_a = 904.2 + 0.653T$ |
 
+Estas expresiones **no son ecuaciones numeradas** del texto: son filas de la Tabla 2.1 ("Calculation parameters", p. 32). Wu las usa como coeficientes dentro de las ecuaciones numeradas:
+
+| Propiedad | Ecuaciones de Wu donde entra |
+|---|---|
+| $\rho_c$, $C_c$, $\lambda_c$ (sólido) | Ec. 2.3 (conducción en el sólido), Ecs. 2.4 y 2.5 (fronteras) y Ec. 2.11 (interfaz) |
+| $\rho_a$, $C_a$, $\lambda_a$ (fundido) | Ec. 2.7 (conducción en el fundido), Ec. 2.10 (frontera), Ec. 2.11 (interfaz) y Ec. 2.15 (flujo másico, solo $\rho_a$) |
+| las seis, con otros subíndices | Ecs. 2.16–2.20 (enfriamiento) y Ecs. 2.25–2.26 (coordenadas transformadas) |
+
+**Forma de cada expresión.** Escritas alrededor del inicio de su rango de uso, cada una se lee como un valor de partida más una variación por kelvin:
+
+| Propiedad | Forma | Valor al inicio | Pendiente al inicio | Cambio en su rango |
+|---|---|---|---|---|
+| $\lambda_c$ | recta | 0.232 W/(m·K) a 298 K | +6.1×10⁻⁴ W/(m·K²) | +79 % hasta 600 K |
+| $\rho_c$ | parábola | 2168 kg/m³ a 298 K | −0.46 kg/(m³·K) | −15 % hasta 600 K |
+| $C_c$ | recta | 981 J/(kg·K) a 298 K | +1.56 J/(kg·K²) | +48 % hasta 600 K |
+| $\lambda_a$ | parábola | 0.245 W/(m·K) a 600 K | −7.0×10⁻⁴ W/(m·K²) | −73 % hasta 1439 K |
+| $\rho_a$ | recta | 1650 kg/m³ a 600 K | −0.70 kg/(m³·K) | −36 % hasta 1439 K |
+| $C_a$ | recta | 1296 J/(kg·K) a 600 K | +0.65 J/(kg·K²) | +42 % hasta 1439 K |
+
+El rango del sólido va de 298 K a la fusión y el del fundido, de la fusión a la temperatura superficial máxima de la Fig. 2.9.
+
 Wu toma estas expresiones de Arai (1979), referencias [10, 11] del capítulo, sin explicar cómo se obtuvieron. En el modelo del grupo de WPI del que Wu parte (Gatsonis et al., 2007), las mismas propiedades son **rectas** en cada fase, construidas con dos valores medidos por Clark (1971) a dos temperaturas de referencia. Wu usa en cambio **parábolas** para $\lambda_a$ y $\rho_c$; esa forma no viene de Gatsonis et al., y no he podido verificar su origen en Arai. En cualquier caso son ajustes a mediciones, confiables solo en el rango de temperatura medido, y ni Wu ni la tabla indican ese rango.
 
 En el texto la conductividad se llama $k$ y en la tabla $\lambda$; son la misma propiedad.
@@ -210,7 +231,7 @@ $$a = \frac{\lambda}{\rho C}$$
 
 ![Propiedades del PTFE según la Tabla 2.1 de Wu et al. entre 300 y 1500 K](../figuras/paso1_propiedades.png)
 
-Para qué sirve: son los coeficientes de las ecuaciones de conducción del sólido (Ec. 2.3) y del fundido (Ec. 2.7).
+Para qué sirve: son los coeficientes de todas las ecuaciones de conducción, de frontera y de interfaz del modelo (tabla de arriba).
 
 #### Estado y análisis
 
@@ -231,7 +252,25 @@ La difusividad del fundido cae unas 7 veces entre 600 y 1200 K. Si esa forma es 
 
 Gatsonis et al. (2007, sec. V.S) advierten que las propiedades del PTFE a alta temperatura están poco caracterizadas y dependen del método de fabricación, y muestran que el flujo másico calculado cambia mucho según el conjunto de propiedades que se use (su Fig. 16).
 
-**S1.2 · Saltos en la fusión**
+**S1.2 · Por la forma de las expresiones, la conducción es no lineal**
+
+Como $\rho$, $C$ y $\lambda$ dependen de $T$, la ecuación de conducción (Ec. 2.3) tiene coeficientes que dependen de la propia incógnita:
+
+$$\rho(T) C(T) \frac{\partial T}{\partial t} = \frac{\partial}{\partial x}\left(\lambda(T) \frac{\partial T}{\partial x}\right)$$
+
+Eso la vuelve no lineal: no tiene solución analítica general y hay que resolverla numéricamente. Por la misma razón, la solución analítica con la que Wu valida su código (Ec. 2.27) usa propiedades constantes; lo reviso en el Paso 10 (validación).
+
+La forma de cada expresión también fija dónde deja de tener sentido:
+
+| Expresión | Punto singular | ¿Cae en el rango del modelo? |
+|---|---|---|
+| $\rho_c$ (parábola) | máximo en 188 K | no, está por debajo de 298 K |
+| $\rho_a$ (recta) | llega a cero en 2957 K | no, está por encima de 1439 K |
+| $\lambda_a$ (parábola) | mínimo en 1203 K | **sí**, dentro de 600–1439 K |
+
+Solo la conductividad del fundido tiene un comportamiento extraño dentro del rango simulado (S1.1).
+
+**S1.3 · Saltos en la fusión**
 
 En $T_m$ = 600 K las propiedades saltan al pasar de sólido a fundido:
 
@@ -243,7 +282,7 @@ En $T_m$ = 600 K las propiedades saltan al pasar de sólido a fundido:
 
 El calor específico **baja** al fundirse. Lo registro como observación: no contradice ninguna ecuación, pero es un rasgo del ajuste que conviene confirmar con su fuente (Arai, 1979).
 
-**S1.3 · La densidad del fundido cambia mucho**
+**S1.4 · La densidad del fundido cambia mucho**
 
 $\rho_a$ baja de 1650 kg/m³ en 600 K a 1063 kg/m³ en 1439 K, un 36 %. El modelo 1D mantiene fija la geometría y no considera la dilatación que ese cambio implica.
 
@@ -267,7 +306,7 @@ Para qué sirve: convierte el flujo másico ablacionado en cuánto retrocede la 
 
 **Estado: Error**
 
-**S1.4 · Dos densidades distintas para el mismo sólido a 298 K**
+**S1.5 · Dos densidades distintas para el mismo sólido a 298 K**
 
 La misma Tabla 2.1 da la densidad del sólido como función de $T$. Evaluada en 298 K:
 
@@ -294,11 +333,11 @@ Para qué sirve: reparten el flujo del arco entre lo que se refleja, lo que se a
 
 **Estado: Ambiguo**
 
-**S1.5 · Falta el coeficiente de reflexión**
+**S1.6 · Falta el coeficiente de reflexión**
 
 $R_r$ aparece en cuatro ecuaciones, pero no está en la Tabla 2.1 ni en el texto del capítulo. Sin él el modelo no se puede reproducir exactamente.
 
-**S1.6 · La absorción en volumen es despreciable**
+**S1.7 · La absorción en volumen es despreciable**
 
 La profundidad de penetración es $1/\alpha$: 18 cm en el sólido y 4.5 cm en el fundido. En la capa que se calienta durante un pulso, del orden de 1 µm, se absorbe una fracción $\alpha \cdot 1\ \mu\text{m}$:
 
@@ -309,7 +348,7 @@ La profundidad de penetración es $1/\alpha$: 18 cm en el sólido y 4.5 cm en el
 
 En la práctica toda la energía del arco entra por la superficie. Esto importa en el Paso 3 (calentamiento sin fusión, Ecs. 2.1–2.5), donde la energía aparece a la vez como flujo superficial y como fuente en volumen.
 
-**S1.7 · Errata en la tabla**
+**S1.8 · Errata en la tabla**
 
 La fila de $\alpha_a$ dice "Absorption system" en lugar de "Absorption coefficient".
 
@@ -335,13 +374,13 @@ Para qué sirve: $H_m$ entra en la interfaz sólido-fundido (Ecs. 2.11 y 2.12) y
 
 **Estado: Correcto**
 
-**S1.8 · Consistencia de la cinética**
+**S1.9 · Consistencia de la cinética**
 
 $$\frac{E_T}{R} = \frac{3.473\times10^{6}}{83.14} = 41 773\ \text{K}$$
 
 Coincide con $B_p$ = 41 769 K con una diferencia de 0.01 %. La constante $R$ = 83.14 J/(kg·K) está por unidad de masa: es la constante universal, 8.314 J/(mol·K), dividida entre la masa molar del C₂F₄, 0.100 kg/mol.
 
-**S1.9 · Energía de despolimerización**
+**S1.10 · Energía de despolimerización**
 
 $H_p$ es positiva en todo el rango del modelo: 1.61×10⁶ J/kg en 600 K y 1.37×10⁶ J/kg en 1439 K.
 
@@ -364,7 +403,7 @@ Para qué sirve: definen la descarga y, con ella, el flujo de calor $I_0(t)$.
 
 *Fila de definiciones: estos valores se revisan en el Paso 2 (fuente de calor).*
 
-> **Resultado del paso 1:** las propiedades están completas salvo $R_r$; la cinética es consistente ($B_p = E_T/R$), pero la densidad de referencia contradice a la propia tabla y las funciones del fundido se usan hasta 1439 K sin rango de validez declarado. Estado global: Error, por la densidad de referencia (S1.4).
+> **Resultado del paso 1:** las propiedades están completas salvo $R_r$; la cinética es consistente ($B_p = E_T/R$), pero la densidad de referencia contradice a la propia tabla y las funciones del fundido se usan hasta 1439 K sin rango de validez declarado. Estado global: Error, por la densidad de referencia (S1.5).
 >
 > **Con este resultado →** tengo los coeficientes de todas las ecuaciones. El siguiente paso es la fuente de calor: cómo el circuito de la Tabla 2.1 se convierte en el flujo $I_0(t)$ que recibe la superficie.
 
