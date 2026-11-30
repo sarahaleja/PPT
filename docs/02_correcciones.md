@@ -43,9 +43,47 @@ Así el modelo usa una sola densidad para el sólido.
 >
 > **Con este resultado →** la recesión del Paso 6 (flujo másico y recesión, Ecs. 2.14–2.15) se calcula con la densidad corregida.
 
+
+---
+
+<a id="c2"></a>
+
+## C2 — Flujo de calor a la superficie (corrección propuesta)
+
+**Viene de:** Paso 2, fila "Flujo de calor a la superficie" (p. 30, Fig. 2.8).
+
+### Energía que recibe la superficie
+
+#### Planteamiento de Wu
+
+$$I_0 = \frac{0.05~V(t)~I(t)}{A_g}$$
+
+$V(t)$ no está definido. La Fig. 2.8 se reproduce con el voltaje del condensador y el valor absoluto, $I_0 = 0.05~|V_C I|/A_g$. Con esa lectura la superficie recibe 1.23 J de los 13.5 J almacenados: el 9.1 %, no el 5 % que Wu declara, porque el valor absoluto cuenta como energía del arco la que vuelve al condensador.
+
+#### Corrección
+
+Para que la superficie reciba el 5 % de la energía que se disipa en la descarga, el flujo tiene que construirse con la potencia disipada, que en el RLC es la de la resistencia:
+
+$$I_0(t) = \frac{0.05~I(t)^2 R_{eq}}{A_g}$$
+
+| Lectura | Energía a la superficie | Fracción de $E_0$ |
+|---|---|---|
+| $0.05~\lvert V_C I\rvert/A_g$ (Wu, reconstruida) | 1.23 J | 9.1 % |
+| $0.05~\max(V_C I, 0)/A_g$ (anular los tramos negativos) | 0.95 J | 7.0 % |
+| $0.05~I^2 R_{eq}/A_g$ (propuesta) | 0.675 J | 5.0 % |
+
+Con la corrección el máximo del flujo baja a 5.7×10⁸ W/m² y ocurre en el máximo de corriente (1.1 µs), en lugar de 1.14×10⁹ W/m² a 0.61 µs.
+
+*Alcance.* La corrección hace consistente el balance de energía con el 5 % que el propio Wu declara, pero no resuelve qué fracción de la energía llega realmente a la superficie: ese 5 % sigue siendo un dato de otro propulsor (Alexeev et al., 2003). Queda como propuesta mientras no se confirme qué voltaje usaron los autores.
+
+> **Resultado de C2:** propongo $I_0 = 0.05~I^2 R_{eq}/A_g$, que entrega a la superficie exactamente el 5 % de la energía disipada.
+>
+> **Con este resultado →** la etapa de calentamiento (Paso 3, Ecs. 2.1–2.5) y la de cambio de fase (Paso 4, Ecs. 2.6–2.10) se pueden calcular con un flujo de calor consistente con su propia fracción de energía.
+
 ---
 
 ## Referencias
 
 - Wu, J. et al. (2025). *Numerical Simulation of Pulsed Plasma Thruster*, cap. 2. Springer. https://doi.org/10.1007/978-981-97-7958-1_2 (CC BY 4.0).
+- Alexeev, Yu. A., Kazeev, M. N. y Kozlov, V. F. (2003). Propellant energy flux measurements in pulsed plasma thruster. IEPC-2003-0039.
 - Gatsonis, N. A., Juric, D., Stechmann, D. P. y Byrne, L. (2007). Numerical analysis of Teflon ablation in pulsed plasma thrusters. AIAA 2007-5227.

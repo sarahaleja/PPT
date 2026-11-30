@@ -458,11 +458,158 @@ Para qué sirve: definen la descarga y, con ella, el flujo de calor $I_0(t)$.
 >
 > **Con este resultado →** tengo los coeficientes de todas las ecuaciones. El siguiente paso es la fuente de calor: cómo el circuito de la Tabla 2.1 se convierte en el flujo $I_0(t)$ que recibe la superficie.
 
+
+---
+
+## Paso 2 — Fuente de calor
+
+**Pregunta:** ¿cómo convierte Wu la descarga del circuito en el flujo de calor $I_0(t)$ que recibe la superficie del PTFE?
+
+**Viene de:** p. 30 (texto debajo de la Ec. 2.29), Tabla 2.1 (parámetros del circuito) y sección 2.3.2 (efecto de la inductancia). $I_0(t)$ entra en las Ecs. 2.2–2.4, 2.7 y 2.10.
+
+### Circuito equivalente
+
+#### Ecuaciones de partida
+
+Wu escribe: "The discharge process of a PPT can be equivalent to that of an RLC circuit" (p. 30). Los parámetros están en la Tabla 2.1:
+
+| Símbolo | Valor | Significado |
+|---|---|---|
+| $C$ | 12 µF | capacitancia del banco |
+| $V_0$ | 1500 V | voltaje de carga |
+| $R_{eq}$ | 25.28 mΩ | resistencia equivalente del circuito |
+| $L_{eq}$ | 51.33 nH | inductancia equivalente del circuito |
+
+Wu no escribe la ecuación del circuito. La que corresponde a un RLC serie con el condensador cargado a $V_0$ es
+
+$$L_{eq}\frac{dI}{dt} + R_{eq} I + \frac{q}{C} = 0, \qquad I = -\frac{dq}{dt}, \qquad q(0) = C V_0,\ \ I(0) = 0$$
+
+y su solución, con $\alpha = R_{eq}/(2L_{eq})$, $\omega_0 = 1/\sqrt{L_{eq}C}$ y $\omega_d = \sqrt{\omega_0^2 - \alpha^2}$, es
+
+$$I(t) = \frac{V_0}{L_{eq}\omega_d} e^{-\alpha t}\sin(\omega_d t), \qquad V_C(t) = V_0 e^{-\alpha t}\left[\cos(\omega_d t) + \frac{\alpha}{\omega_d}\sin(\omega_d t)\right]$$
+
+![Descarga del circuito de la Tabla 2.1 y flujo de calor según dos lecturas de la fórmula de Wu](../figuras/paso2_fuente.png)
+
+Para qué sirve: da la corriente $I(t)$ y el voltaje $V(t)$ con los que Wu calcula el flujo de calor.
+
+#### Estado y análisis
+
+**Estado: Ambiguo**
+
+**S2.1 · Las ecuaciones del circuito no están escritas**
+
+Wu dice que la descarga equivale a un RLC, pero no escribe la ecuación, la solución ni las condiciones iniciales. Uso el RLC serie estándar con el condensador cargado a $V_0$; con él reproduzco la forma del flujo de la Fig. 2.8 (fila siguiente), así que es probable que sea el mismo.
+
+**S2.2 · Qué tipo de descarga da el circuito**
+
+| Magnitud | Valor |
+|---|---|
+| energía almacenada $E_0 = \tfrac{1}{2}CV_0^2$ | 13.5 J |
+| amortiguamiento $\zeta = \alpha/\omega_0$ | 0.19 (subamortiguado: la corriente oscila) |
+| período de oscilación | 5.0 µs |
+| corriente máxima | 17.5 kA a 1.1 µs |
+
+*La idea.* Con $\zeta < 1$ la corriente no se apaga de una vez: cambia de signo varias veces mientras se amortigua. Por eso el flujo de la Fig. 2.8 tiene varios lóbulos y la descarga dura unos 15 µs.
+
+**S2.3 · Resistencia e inductancia constantes**
+
+En un PPT real la lámina de plasma se mueve y la masa ablacionada cambia su resistencia y su inductancia. Wu las mantiene constantes, que es el acoplamiento en un solo sentido del Paso 0 (S0.11).
+
+### Flujo de calor a la superficie
+
+#### Ecuaciones de partida
+
+Wu escribe (p. 30): "According to the study results of Alexeev et al. [9], 5% of the input PPT discharge channel energy $E_{tr}$ is taken as the interaction energy between the PPT discharge arc and the propellant surface, and the ablated end surface of the propellant has an area $A_g = hw$. Then,"
+
+$$I_0 = \frac{0.05~V(t)~I(t)}{A_g}$$
+
+| Símbolo | Valor | Significado |
+|---|---|---|
+| $V(t)$ | no se define | voltaje |
+| $I(t)$ | del circuito | corriente de descarga |
+| $A_g = hw$ | 45 mm × 15 mm = 6.75 cm² | área de la cara expuesta |
+| 0.05 | Alexeev et al. (2003), ref. [9] | fracción de la energía que llega a la superficie |
+
+Para qué sirve: es el flujo de calor que entra por la superficie en las condiciones de frontera de la etapa de calentamiento (Ec. 2.4) y de cambio de fase (Ec. 2.10).
+
+#### Estado y análisis
+
+**Estado: Ambiguo**
+
+**S2.4 · ¿Qué voltaje es $V(t)$?**
+
+Wu no lo define. Hay dos lecturas posibles: el voltaje del condensador $V_C(t)$, que sale directamente del RLC, o el voltaje del arco entre los electrodos, que el modelo no calcula.
+
+**S2.5 · El producto $V_C I$ cambia de signo**
+
+*La idea.* $V_C I$ es la potencia que entrega el condensador. Cuando es negativa, la energía vuelve al condensador desde la inductancia; no es energía que llegue al arco. Con los datos de la Tabla 2.1, $V_C I$ es negativo el 44 % del tiempo. Un flujo de calor negativo no tiene sentido físico, así que para usarlo hay que tomar su valor absoluto o anularlo.
+
+**S2.6 · La Fig. 2.8 corresponde a $0.05~|V_C I|/A_g$**
+
+Calculé el flujo de las dos formas y comparé los máximos de cada lóbulo con la Fig. 2.8:
+
+| Lóbulo | Fig. 2.8 (lectura visual) | $0.05~\lvert V_C I\rvert/A_g$ | $0.05~I^2R_{eq}/A_g$ |
+|---|---|---|---|
+| 1 | ~1.1×10⁹ W/m², ~0.7 µs | 1.14×10⁹ W/m², 0.61 µs | 0.57×10⁹ W/m², 1.10 µs |
+| 2 | ~0.38×10⁹ | 0.41×10⁹ | 0.17×10⁹ |
+| 3 | ~0.30×10⁹ | 0.33×10⁹ | 0.05×10⁹ |
+| 4 | ~0.10×10⁹ | 0.12×10⁹ | 0.01×10⁹ |
+| 5 | ~0.09×10⁹ | 0.10×10⁹ | — |
+
+Con $|V_C I|$ coinciden el máximo, el instante del máximo y el patrón de lóbulos de a pares con alturas parecidas. Con $I^2R_{eq}$ el máximo sale a la mitad y los lóbulos son la mitad de frecuentes. Concluyo que Wu usó el voltaje del condensador y el valor absoluto, aunque no lo diga.
+
+**S2.7 · Con esa lectura, la fracción real no es 5 %**
+
+| Integral sobre la descarga | Valor |
+|---|---|
+| $\int V_C I~dt$ (energía que sale del condensador) | 13.5 J $= E_0$ |
+| $\int \lvert V_C I\rvert~dt$ | 24.5 J |
+| energía que recibe la superficie con $0.05~\lvert V_C I\rvert$ | 1.23 J, es decir **9.1 % de $E_0$** |
+| energía que recibe la superficie con $0.05~I^2R_{eq}$ | 0.675 J, es decir 5 % de $E_0$ |
+
+Al tomar el valor absoluto, la energía que vuelve al condensador se cuenta como si llegara al arco. El resultado es que la superficie recibe el 9.1 % de la energía almacenada, no el 5 % que Wu declara. La lectura $I^2R_{eq}$, la potencia que se disipa en la resistencia del circuito, conserva exactamente el 5 %.
+
+**S2.8 · De dónde sale el 5 %**
+
+El valor viene de mediciones de Alexeev et al. (2003) en otro propulsor. Wu lo aplica sin discutir si vale para su geometría y su circuito.
+
+[Ver simulación del Paso 2](https://colab.research.google.com/github/sarahaleja/PPT/blob/main/simulaciones/paso2_fuente.ipynb)
+
+[Ver corrección propuesta C2](02_correcciones.md#c2)
+
+### Efecto de la inductancia
+
+#### Ecuaciones de partida
+
+En la sección 2.3.2 Wu repite el cálculo con $L_{eq}$ = 4, 24 y 44 nH, con los demás parámetros iguales, y afirma que "as the circuit inductance decreases, the damping of the discharge circuit increases, the peak heat flux increases, the oscillation decreases, and the energy is released rapidly" (Fig. 2.11).
+
+Para qué sirve: muestra cómo cambia la ablación con la forma de la descarga (Paso 11, resultados).
+
+#### Estado y análisis
+
+**Estado: Correcto**
+
+**S2.9 · Las tendencias son las del RLC**
+
+| $L_{eq}$ | $\zeta$ | Período | Máximo de $0.05\lvert V_C I\rvert/A_g$ |
+|---|---|---|---|
+| 4 nH | 0.69 | 1.9 µs | 3.1×10⁹ W/m² |
+| 24 nH | 0.28 | 3.5 µs | 1.6×10⁹ W/m² |
+| 44 nH | 0.21 | 4.7 µs | 1.2×10⁹ W/m² |
+| 51.33 nH | 0.19 | 5.0 µs | 1.1×10⁹ W/m² |
+
+Como $\zeta = (R_{eq}/2)\sqrt{C/L_{eq}}$, al bajar la inductancia sube el amortiguamiento y el máximo del flujo. El valor de 3.1×10⁹ W/m² para 4 nH coincide con la Fig. 2.11 (unos 3×10⁹ W/m²). Con $C$ y $V_0$ fijos, la energía almacenada es la misma en los cuatro casos, como dice Wu.
+
+> **Resultado del paso 2:** el circuito es un RLC subamortiguado ($\zeta$ = 0.19, 13.5 J). El flujo de la Fig. 2.8 corresponde a $0.05~|V_C I|/A_g$, que entrega a la superficie el 9.1 % de la energía almacenada en lugar del 5 % declarado. Estado global: Ambiguo, porque Wu no define $V(t)$ ni escribe las ecuaciones del circuito (S2.1 y S2.4).
+>
+> **Con este resultado →** tengo el flujo $I_0(t)$ que entra por la superficie. El siguiente paso es la primera etapa: cómo se calienta el sólido antes de fundirse (Ecs. 2.1–2.5).
+
 ---
 
 ## Referencias
 
 - Wu, J. et al. (2025). *Numerical Simulation of Pulsed Plasma Thruster*, cap. 2. Springer. https://doi.org/10.1007/978-981-97-7958-1_2 (CC BY 4.0).
+- Alexeev, Yu. A., Kazeev, M. N. y Kozlov, V. F. (2003). Propellant energy flux measurements in pulsed plasma thruster. IEPC-2003-0039. Referencia [9] de Wu; no consultado.
 - Gatsonis, N. A., Juric, D., Stechmann, D. P. y Byrne, L. (2007). Numerical analysis of Teflon ablation in pulsed plasma thrusters. AIAA 2007-5227, 43rd AIAA/ASME/SAE/ASEE Joint Propulsion Conference.
 - Clark, B. L. (1971). An experimental and analytical investigation of Teflon ablation heat transfer parameters by the method of nonlinear estimation. Cornell University. Citado a través de Gatsonis et al. (2007).
 - Arai, N. (1979). Transient ablation of Teflon in intense radiative and convective environments. AIAA Journal, 17(6), 634–640. Referencia [10] de Wu, impresa como "Aral N."; no consultado.
