@@ -82,16 +82,15 @@ Los supuestos son coherentes entre sí y están declarados. Registro sus límite
 
 **S0.4 · Medio homogéneo**
 
-El PTFE real es semicristalino (cristalinidad de 0.59 a 0.63, con zonas amorfas y poros). El modelo usa propiedades promedio y no distingue esas fases. Para la ablación por arco, donde el calor entra por la superficie, es una simplificación aceptable. Pesaría más en ablación láser, donde la microestructura decide dónde se deposita la energía.
+El PTFE real es semicristalino, con zonas cristalinas y amorfas. El modelo usa propiedades promedio y no distingue esas fases. Para la ablación por arco, donde el calor entra por la superficie, es una simplificación aceptable.
 
 **S0.5 · Fusión nítida**
 
-La fusión real del PTFE ocurre en un intervalo de unos 20 K alrededor de 600 K, y además hay transiciones cristalinas a 292 y 303 K que el modelo ignora. Su efecto sobre la ablación es pequeño, porque la superficie supera los 1000 K.
+En un polímero semicristalino la fusión ocurre en un intervalo de temperatura, no en un punto. El modelo la trata como nítida en 600 K. Su efecto sobre la ablación es pequeño, porque la superficie supera ampliamente esa temperatura.
 
-**S0.6 · Datos descriptivos que no entran en las ecuaciones**
+**S0.6 · Datos descriptivos**
 
-- **C–F = 466 kJ/mol:** mi cálculo por la ley de Hess con C₂F₆ da 530.5 ± 5.7 kJ/mol. Wu no indica de dónde sale su valor. No afecta el modelo porque ninguna ecuación lo usa.
-- **Viscosidad de 10¹¹–10¹² Pa·s:** otras fuentes dan del orden de 10¹⁰ Pa·s en la fusión. Tampoco entra en las ecuaciones.
+La energía del enlace C–F, la viscosidad del fundido y la temperatura de disociación describen el material, pero no entran en ninguna ecuación del modelo.
 
 ### Las tres etapas
 
@@ -139,7 +138,7 @@ Para qué sirve: justifica que el flujo másico se calcule como la tasa de despo
 
 **S0.8 · Liberación inmediata del monómero**
 
-Suponer que el C₂F₄ sale apenas se forma equivale a decir que su transporte hacia la superficie es instantáneo. En mi notación, el número de Damköhler es nulo: $Da = \tau_{trans}/\tau_{quim} \to 0$. Wu no lo plantea como supuesto, aunque decide cuánta masa sale y cuándo. Lo evalúo en el Paso 6 (flujo másico y recesión, Ecs. 2.14–2.15).
+Suponer que el C₂F₄ sale apenas se forma equivale a suponer que su transporte hasta la superficie es instantáneo. Wu no lo plantea como supuesto, aunque decide cuánta masa sale y cuándo. Lo evalúo en el Paso 6 (flujo másico y recesión, Ecs. 2.14–2.15).
 
 **S0.9 · 720 K frente a 600 K**
 
@@ -171,7 +170,7 @@ En un PPT real la masa ablacionada cambia la resistencia y la inductancia del pl
 
 **S0.12 · Ley de Fourier**
 
-La corrección no-Fourier depende de la longitud $\sqrt{a \tau_0}$. Con $a \approx 10^{-7}$ m²/s y $\tau_0 \approx 10^{-12}$ s, esa longitud es de unos 0.3 nm, mientras que la capa calentada en un pulso de arco mide de 0.3 a 1 µm. Para la ablación por arco, Fourier es adecuada. En el capítulo 3 los autores sí usan conducción no-Fourier para pulsos láser.
+En este capítulo Wu usa la ley de Fourier sin discutirla. En el capítulo 3, para pulsos láser, los mismos autores usan conducción no-Fourier. Queda registrado como supuesto del modelo de arco.
 
 
 > **Resultado del paso 0:** modelo 1D de una cara promedio, PTFE homogéneo con fusión nítida en 600 K, tres etapas, masa que sale solo como monómero liberado de inmediato, fuente de calor impuesta desde el circuito y conducción de Fourier. Estado global: Ambiguo, por tres supuestos implícitos que reviso más adelante (S0.1, S0.8 y S0.11).
