@@ -1,6 +1,6 @@
 ---
 name: trazabilidad
-description: Localiza observaciones S, correcciones C, ecuaciones de Wu, diagramas y simulaciones del repositorio PPT y sus dependencias sin abrir documentos completos. Úsala antes de leer cualquier documento científico.
+description: "Localiza observaciones S, correcciones C, ecuaciones de Wu, diagramas y simulaciones del repositorio PPT y sus dependencias sin abrir documentos completos. Úsala antes de leer cualquier documento científico."
 ---
 
 # trazabilidad

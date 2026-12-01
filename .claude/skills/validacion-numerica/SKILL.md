@@ -1,6 +1,6 @@
 ---
 name: validacion-numerica
-description: Validación de resultados numéricos: malla, paso de tiempo, balance y comparación con figuras.
+description: "Validación de resultados numéricos: malla, paso de tiempo, balance y comparación con figuras."
 disable-model-invocation: true
 ---
 

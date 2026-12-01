@@ -1,6 +1,6 @@
 ---
 name: auditoria-bibliografica
-description: Recuperación bibliográfica selectiva mediante fichas; citas con página.
+description: "Recuperación bibliográfica selectiva mediante fichas; citas con página."
 disable-model-invocation: true
 ---
 

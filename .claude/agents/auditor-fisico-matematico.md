@@ -1,6 +1,6 @@
 ---
 name: auditor-fisico-matematico
-description: Audita ecuaciones, unidades, signos, balances y demostraciones de un paso, una corrección o un modelo nuevo del PTFE. Úsalo cuando haya que verificar una fila completa con cuentas reproducibles; no para preguntas puntuales.
+description: "Audita ecuaciones, unidades, signos, balances y demostraciones de un paso, una corrección o un modelo nuevo del PTFE. Úsalo cuando haya que verificar una fila completa con cuentas reproducibles; no para preguntas puntuales."
 tools: Read, Grep, Glob, Bash
 model: opus
 ---

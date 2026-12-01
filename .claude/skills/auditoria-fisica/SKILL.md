@@ -1,6 +1,6 @@
 ---
 name: auditoria-fisica
-description: Metodología de auditoría física por niveles R, F, C y M.
+description: "Metodología de auditoría física por niveles R, F, C y M."
 disable-model-invocation: true
 ---
 

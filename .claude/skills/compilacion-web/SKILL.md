@@ -1,6 +1,6 @@
 ---
 name: compilacion-web
-description: Compilación del sitio y verificación determinista.
+description: "Compilación del sitio y verificación determinista."
 disable-model-invocation: true
 ---
 

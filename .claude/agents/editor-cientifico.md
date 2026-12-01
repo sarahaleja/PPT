@@ -1,6 +1,6 @@
 ---
 name: editor-cientifico
-description: Redacta o corrige texto científico en la voz de Sarah dentro de docs/, aplicando las reglas de escritura. Úsalo para secciones nuevas o revisiones de estilo de una sección completa; las correcciones de una línea se hacen sin delegar.
+description: "Redacta o corrige texto científico en la voz de Sarah dentro de docs/, aplicando las reglas de escritura. Úsalo para secciones nuevas o revisiones de estilo de una sección completa; las correcciones de una línea se hacen sin delegar."
 tools: Read, Grep, Glob, Edit
 model: sonnet
 hooks:

@@ -1,6 +1,6 @@
 ---
 name: analisis-calculos
-description: Reproducción detallada de cada número de una fila o tabla.
+description: "Reproducción detallada de cada número de una fila o tabla."
 disable-model-invocation: true
 ---
 

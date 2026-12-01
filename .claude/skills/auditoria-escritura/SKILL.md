@@ -1,6 +1,6 @@
 ---
 name: auditoria-escritura
-description: Comprobación de las reglas de escritura científica de Sarah en un archivo o rango.
+description: "Comprobación de las reglas de escritura científica de Sarah en un archivo o rango."
 disable-model-invocation: true
 ---
 

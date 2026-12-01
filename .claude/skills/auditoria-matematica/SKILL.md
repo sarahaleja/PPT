@@ -1,6 +1,6 @@
 ---
 name: auditoria-matematica
-description: Verificación matemática: dimensiones, regla de la cadena, soluciones analíticas y cálculo simbólico.
+description: "Verificación matemática: dimensiones, regla de la cadena, soluciones analíticas y cálculo simbólico."
 disable-model-invocation: true
 ---
 

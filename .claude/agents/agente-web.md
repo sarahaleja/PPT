@@ -1,6 +1,6 @@
 ---
 name: agente-web
-description: Mantiene el conversor, los generadores de diagramas, el índice, el workflow y la verificación del sitio. Úsalo para cambios de infraestructura web que requieran varias iteraciones de compilación y captura.
+description: "Mantiene el conversor, los generadores de diagramas, el índice, el workflow y la verificación del sitio. Úsalo para cambios de infraestructura web que requieran varias iteraciones de compilación y captura."
 tools: Read, Grep, Glob, Bash, Edit, Write
 model: haiku
 hooks:

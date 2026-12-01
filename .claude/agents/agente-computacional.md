@@ -1,6 +1,6 @@
 ---
 name: agente-computacional
-description: Ejecuta y modifica simulaciones y notebooks en simulaciones/ y entrega cifras reproducibles. Úsalo para corridas largas o barridos de parámetros cuyo detalle no debe ocupar la sesión principal.
+description: "Ejecuta y modifica simulaciones y notebooks en simulaciones/ y entrega cifras reproducibles. Úsalo para corridas largas o barridos de parámetros cuyo detalle no debe ocupar la sesión principal."
 tools: Read, Grep, Glob, Bash, Edit, Write
 model: sonnet
 hooks:

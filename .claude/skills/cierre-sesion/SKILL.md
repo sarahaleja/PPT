@@ -1,6 +1,6 @@
 ---
 name: cierre-sesion
-description: Registro de avances y cierre de sesión.
+description: "Registro de avances y cierre de sesión."
 disable-model-invocation: true
 ---
 
