@@ -167,6 +167,18 @@ nombre_tab = re.split(r"[—:]", titulo_doc)[0].strip() + " · PPT"
 intro_md = "\n".join(l for l in cab_lineas[1:] if not l.startswith("Ecuaciones:") and not l.startswith("**Versión web"))
 
 extra_css = ""
+if "fisica_material" in sys.argv[2]:
+    # física del material: columna de ecuaciones (blanca) más ancha y bloques más holgados
+    extra_css = """
+@media (min-width: 781px) {
+  .colcab, .fila, .resultado { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
+}
+.res { padding: 26px 32px; font-size: 1.05rem; gap: 14px; }
+.nota { padding: 26px 28px; font-size: .97rem; gap: 12px; }
+.nota table { font-size: .86rem; }
+.colcab div { padding: 10px 32px; }
+.resultado > div { padding: 24px 32px; }
+"""
 
 pagina = f"""<!doctype html>
 <html lang="es">

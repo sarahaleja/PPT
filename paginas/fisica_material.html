@@ -224,6 +224,15 @@ h3, .res h4, .nota h4 { font-family: var(--font-texto); font-weight: bold; }
 /* clasificación: supuestos y limitaciones en tono neutro */
 .sello-supuesto { color: var(--acento); }
 .sello { text-transform: none; letter-spacing: .02em; font-size: .8rem; }
+
+@media (min-width: 781px) {
+  .colcab, .fila, .resultado { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
+}
+.res { padding: 26px 32px; font-size: 1.05rem; gap: 14px; }
+.nota { padding: 26px 28px; font-size: .97rem; gap: 12px; }
+.nota table { font-size: .86rem; }
+.colcab div { padding: 10px 32px; }
+.resultado > div { padding: 24px 32px; }
 </style>
 </head>
 <body>
