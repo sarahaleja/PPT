@@ -1390,14 +1390,19 @@ las fronteras y el estado de la verificación.</p>
 <p><img alt="La Ec. 2.2 da un flujo que se debilita; la Ec. 2.1 resuelta como está escrita da un flujo que crece" src="../animaciones/paso3_error_absorcion.svg" /></p>
 <p>Para qué sirve: da la energía absorbida por unidad de volumen, que entra como fuente en la conducción (Ec. 2.3).</p></div><div class="nota"><p class="sello sello-error">Estado: Error</p>
 <p><strong>S3.1 · La Ec. 2.2 no es la solución de la Ec. 2.1</strong></p>
-<p><em>Dónde está el error, paso a paso.</em> Si la Ec. 2.2 fuera la solución de la Ec. 2.1, al derivarla tendría que salir la Ec. 2.1.</p>
-<ol>
-<li>Escribo la Ec. 2.2 separando el exponente: $I(x) = (1-R_r) I_0~e^{u}$, con $u = -\alpha_c (s-x)$.</li>
-<li>Derivo el exponente respecto a $x$: $\dfrac{du}{dx} = -\alpha_c \cdot \dfrac{d(s-x)}{dx} = -\alpha_c \cdot (-1) = +\alpha_c$.</li>
-<li>Por la regla de la cadena: $\dfrac{dI}{dx} = (1-R_r) I_0~e^{u} \cdot \dfrac{du}{dx} = +\alpha_c I(x)$.</li>
-<li>La Ec. 2.1 dice $\dfrac{dI}{dx} = -\alpha_c I(x)$. <strong>Los signos no coinciden</strong>: el error está en el paso 2, donde $s - x$ aporta un signo menos que la Ec. 2.1 no tiene.</li>
-</ol>
-<p><em>Qué da la Ec. 2.1 si se resuelve tal como está.</em> Separando variables, $dI/I = -\alpha_c~dx$, e integrando desde la superficie, $I(x) = (1-R_r) I_0~e^{+\alpha_c (s-x)}$. Entonces:</p>
+<p><em>Dónde está el error, paso a paso.</em> Si la Ec. 2.2 fuera la solución de la Ec. 2.1, al derivarla tendría que salir la Ec. 2.1. Lo compruebo en cuatro pasos.</p>
+<p><em>Paso 1.</em> Escribo la Ec. 2.2 separando el exponente:</p>
+<p>$$I(x) = (1-R_r) I_0~e^{u}, \qquad u = -\alpha_c (s-x)$$</p>
+<p><em>Paso 2.</em> Derivo el exponente respecto a $x$. Como $s$ es constante, la derivada de $(s-x)$ es $-1$:</p>
+<p>$$\frac{du}{dx} = -\alpha_c \cdot (-1) = +\alpha_c$$</p>
+<p><em>Paso 3.</em> Aplico la regla de la cadena:</p>
+<p>$$\frac{dI}{dx} = (1-R_r) I_0~e^{u} \cdot \frac{du}{dx} = +\alpha_c~I(x)$$</p>
+<p><em>Paso 4.</em> Comparo con la Ec. 2.1, que dice:</p>
+<p>$$\frac{dI}{dx} = -\alpha_c~I(x)$$</p>
+<p>Los signos no coinciden. El error aparece en el paso 2: el término $(s-x)$ aporta un signo menos que la Ec. 2.1 no tiene en cuenta.</p>
+<p><em>Qué da la Ec. 2.1 si se resuelve tal como está.</em> Separo variables e integro desde la superficie:</p>
+<p>$$\frac{dI}{I} = -\alpha_c~dx \quad\Rightarrow\quad I(x) = (1-R_r) I_0~e^{+\alpha_c (s-x)}$$</p>
+<p>Con cada solución, el flujo a dos profundidades es:</p>
 <div class="tabla"><table>
 <thead>
 <tr>
@@ -1508,15 +1513,42 @@ las fronteras y el estado de la verificación.</p>
 <p>Es el mismo número con el signo cambiado: la ecuación correcta es la que tiene $+k_c~\partial T/\partial x$.</p>
 <p><em>Por qué pasa.</em> Por la ley de Fourier, $q = -k~\partial T/\partial x$ es el flujo en la dirección $+x$, hacia la superficie. El calor que entra va hacia la cola, en la dirección $-x$, así que su valor es $+k~\partial T/\partial x$. Con la profundidad $z$ que crece hacia adentro, el calor que entra sí es $-k~\partial T/\partial z$: la Ec. 2.4 está escrita para esa coordenada. Gatsonis et al. (2007, p. 6), de donde viene esta condición, lo aclaran con una convención explícita: el flujo aplicado es "negative when directed into the Teflon domain". Wu copia la ecuación sin esa aclaración y con el eje de su Fig. 2.2.</p>
 <p><strong>S3.5 · La energía del arco entra dos veces</strong></p>
-<p><em>Dónde está el error, paso a paso.</em> Integro la Ec. 2.3 sobre toda la barra, de $x = 0$ a $x = s$, para ver cuánta energía gana por unidad de área:</p>
+<p><em>Dónde está el error, paso a paso.</em> Integro la Ec. 2.3 sobre toda la barra, de $x = 0$ a $x = s$, para ver cuánta energía gana por unidad de área. El balance queda:</p>
 <p>$$\frac{dE}{dt} = Q_{ext} + Q_{vol}$$</p>
-<p>donde $E = \int_0^s \rho_c C_c T~dx$ es la energía de la barra, $Q_{ext} = \big[k_c~\partial T/\partial x\big]_0^s$ lo que entra por los extremos y $Q_{vol} = \int_0^s (1-R_r)\alpha_c I_0~e^{-\alpha_c (s-x)}~dx$ lo que aporta la fuente en volumen.</p>
-<ol>
-<li><strong>$Q_{ext}$</strong>, lo que entra por los extremos. En la cola es cero (Ec. 2.5) y en la superficie es lo que fija la Ec. 2.4 (corregida con C3): $(1-R_r) I_0 - \sigma\varepsilon T_s^4$.</li>
-<li><strong>$Q_{vol}$</strong>, la fuente en volumen. La integral vale $(1-R_r) I_0~(1 - e^{-\alpha_c s})$.</li>
-<li><strong>Total</strong> (sin radiación): $(1-R_r) I_0~\big[1 + (1 - e^{-\alpha_c s})\big]$.</li>
-<li>Pero del arco llega solo $(1-R_r) I_0$. <strong>El término $(1 - e^{-\alpha_c s})$ es energía que no existe</strong>: es la parte del flujo que ya entró por la superficie y se vuelve a sumar en volumen.</li>
-</ol>
+<p>Cada término significa:</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Término</th>
+<th>Expresión</th>
+<th>Qué es</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$E$</td>
+<td>$\int_0^s \rho_c C_c T~dx$</td>
+<td>energía de la barra</td>
+</tr>
+<tr>
+<td>$Q_{ext}$</td>
+<td>$\big[k_c~\partial T/\partial x\big]_0^s$</td>
+<td>lo que entra por los extremos</td>
+</tr>
+<tr>
+<td>$Q_{vol}$</td>
+<td>$\int_0^s (1-R_r)\alpha_c I_0~e^{-\alpha_c (s-x)}~dx$</td>
+<td>lo que aporta la fuente en volumen</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>Paso 1.</em> Por los extremos: en la cola no entra nada (Ec. 2.5), y en la superficie entra lo que fija la Ec. 2.4 corregida (C3):</p>
+<p>$$Q_{ext} = (1-R_r) I_0 - \sigma\varepsilon T_s^4$$</p>
+<p><em>Paso 2.</em> La fuente en volumen se integra directamente:</p>
+<p>$$Q_{vol} = (1-R_r) I_0~\left(1 - e^{-\alpha_c s}\right)$$</p>
+<p><em>Paso 3.</em> Sumo los dos términos, sin la radiación, que es despreciable (S3.6):</p>
+<p>$$\frac{dE}{dt} = (1-R_r) I_0~\left[1 + \left(1 - e^{-\alpha_c s}\right)\right]$$</p>
+<p><em>Paso 4.</em> Del arco solo llega $(1-R_r) I_0$. Por lo tanto, el término $\left(1 - e^{-\alpha_c s}\right)$ es energía que no existe: es la parte del flujo que ya entró por la superficie y se vuelve a sumar en volumen.</p>
 <p><em>Cuánto.</em> Wu no da el largo de la barra (S0.2):</p>
 <div class="tabla"><table>
 <thead>

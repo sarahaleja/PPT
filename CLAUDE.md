@@ -12,6 +12,8 @@ acoplarlo al motor APPT de Pisa.
 - Sin guiones de puntuación (ni raya ni semirraya): títulos con dos puntos ("## Paso 4: Cambio de fase"), rangos con "a"
   ("Ecs. 2.6 a 2.10"), celdas vacías con "no aplica". Se conservan la notación química (C–C) y los nombres propios (Beer-Lambert).
 - Redacción: frases completas y cohesionadas, conectores claros, buena puntuación, un párrafo por idea.
+- Cuentas: nunca varias ecuaciones dentro de un párrafo o de un punto de lista. Definiciones en tabla (término, expresión, qué es);
+  cada paso como "*Paso k.* texto que explica qué se hace" (en cursiva, se ve como etiqueta) y debajo su ecuación en línea aparte con $$ ... $$ (ver S3.1 y S3.5).
 - Commits: autora única `sarahaleja <sarahaleja@users.noreply.github.com>`, mensajes cortos en su voz. Nunca coautor Claude ni enlaces de sesión.
   Usar `git -c user.name="sarahaleja" -c user.email="sarahaleja@users.noreply.github.com" commit`.
 - No mencionar Atlas ni de dónde salió el formato.

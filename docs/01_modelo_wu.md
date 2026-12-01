@@ -647,14 +647,31 @@ Para qué sirve: da la energía absorbida por unidad de volumen, que entra como 
 
 **S3.1 · La Ec. 2.2 no es la solución de la Ec. 2.1**
 
-*Dónde está el error, paso a paso.* Si la Ec. 2.2 fuera la solución de la Ec. 2.1, al derivarla tendría que salir la Ec. 2.1.
+*Dónde está el error, paso a paso.* Si la Ec. 2.2 fuera la solución de la Ec. 2.1, al derivarla tendría que salir la Ec. 2.1. Lo compruebo en cuatro pasos.
 
-1. Escribo la Ec. 2.2 separando el exponente: $I(x) = (1-R_r) I_0~e^{u}$, con $u = -\alpha_c (s-x)$.
-2. Derivo el exponente respecto a $x$: $\dfrac{du}{dx} = -\alpha_c \cdot \dfrac{d(s-x)}{dx} = -\alpha_c \cdot (-1) = +\alpha_c$.
-3. Por la regla de la cadena: $\dfrac{dI}{dx} = (1-R_r) I_0~e^{u} \cdot \dfrac{du}{dx} = +\alpha_c I(x)$.
-4. La Ec. 2.1 dice $\dfrac{dI}{dx} = -\alpha_c I(x)$. **Los signos no coinciden**: el error está en el paso 2, donde $s - x$ aporta un signo menos que la Ec. 2.1 no tiene.
+*Paso 1.* Escribo la Ec. 2.2 separando el exponente:
 
-*Qué da la Ec. 2.1 si se resuelve tal como está.* Separando variables, $dI/I = -\alpha_c~dx$, e integrando desde la superficie, $I(x) = (1-R_r) I_0~e^{+\alpha_c (s-x)}$. Entonces:
+$$I(x) = (1-R_r) I_0~e^{u}, \qquad u = -\alpha_c (s-x)$$
+
+*Paso 2.* Derivo el exponente respecto a $x$. Como $s$ es constante, la derivada de $(s-x)$ es $-1$:
+
+$$\frac{du}{dx} = -\alpha_c \cdot (-1) = +\alpha_c$$
+
+*Paso 3.* Aplico la regla de la cadena:
+
+$$\frac{dI}{dx} = (1-R_r) I_0~e^{u} \cdot \frac{du}{dx} = +\alpha_c~I(x)$$
+
+*Paso 4.* Comparo con la Ec. 2.1, que dice:
+
+$$\frac{dI}{dx} = -\alpha_c~I(x)$$
+
+Los signos no coinciden. El error aparece en el paso 2: el término $(s-x)$ aporta un signo menos que la Ec. 2.1 no tiene en cuenta.
+
+*Qué da la Ec. 2.1 si se resuelve tal como está.* Separo variables e integro desde la superficie:
+
+$$\frac{dI}{I} = -\alpha_c~dx \quad\Rightarrow\quad I(x) = (1-R_r) I_0~e^{+\alpha_c (s-x)}$$
+
+Con cada solución, el flujo a dos profundidades es:
 
 | Posición | Ec. 2.2 (correcta) | Ec. 2.1 tal como está |
 |---|---|---|
@@ -742,16 +759,31 @@ Es el mismo número con el signo cambiado: la ecuación correcta es la que tiene
 
 **S3.5 · La energía del arco entra dos veces**
 
-*Dónde está el error, paso a paso.* Integro la Ec. 2.3 sobre toda la barra, de $x = 0$ a $x = s$, para ver cuánta energía gana por unidad de área:
+*Dónde está el error, paso a paso.* Integro la Ec. 2.3 sobre toda la barra, de $x = 0$ a $x = s$, para ver cuánta energía gana por unidad de área. El balance queda:
 
 $$\frac{dE}{dt} = Q_{ext} + Q_{vol}$$
 
-donde $E = \int_0^s \rho_c C_c T~dx$ es la energía de la barra, $Q_{ext} = \big[k_c~\partial T/\partial x\big]_0^s$ lo que entra por los extremos y $Q_{vol} = \int_0^s (1-R_r)\alpha_c I_0~e^{-\alpha_c (s-x)}~dx$ lo que aporta la fuente en volumen.
+Cada término significa:
 
-1. **$Q_{ext}$**, lo que entra por los extremos. En la cola es cero (Ec. 2.5) y en la superficie es lo que fija la Ec. 2.4 (corregida con C3): $(1-R_r) I_0 - \sigma\varepsilon T_s^4$.
-2. **$Q_{vol}$**, la fuente en volumen. La integral vale $(1-R_r) I_0~(1 - e^{-\alpha_c s})$.
-3. **Total** (sin radiación): $(1-R_r) I_0~\big[1 + (1 - e^{-\alpha_c s})\big]$.
-4. Pero del arco llega solo $(1-R_r) I_0$. **El término $(1 - e^{-\alpha_c s})$ es energía que no existe**: es la parte del flujo que ya entró por la superficie y se vuelve a sumar en volumen.
+| Término | Expresión | Qué es |
+|---|---|---|
+| $E$ | $\int_0^s \rho_c C_c T~dx$ | energía de la barra |
+| $Q_{ext}$ | $\big[k_c~\partial T/\partial x\big]_0^s$ | lo que entra por los extremos |
+| $Q_{vol}$ | $\int_0^s (1-R_r)\alpha_c I_0~e^{-\alpha_c (s-x)}~dx$ | lo que aporta la fuente en volumen |
+
+*Paso 1.* Por los extremos: en la cola no entra nada (Ec. 2.5), y en la superficie entra lo que fija la Ec. 2.4 corregida (C3):
+
+$$Q_{ext} = (1-R_r) I_0 - \sigma\varepsilon T_s^4$$
+
+*Paso 2.* La fuente en volumen se integra directamente:
+
+$$Q_{vol} = (1-R_r) I_0~\left(1 - e^{-\alpha_c s}\right)$$
+
+*Paso 3.* Sumo los dos términos, sin la radiación, que es despreciable (S3.6):
+
+$$\frac{dE}{dt} = (1-R_r) I_0~\left[1 + \left(1 - e^{-\alpha_c s}\right)\right]$$
+
+*Paso 4.* Del arco solo llega $(1-R_r) I_0$. Por lo tanto, el término $\left(1 - e^{-\alpha_c s}\right)$ es energía que no existe: es la parte del flujo que ya entró por la superficie y se vuelve a sumar en volumen.
 
 *Cuánto.* Wu no da el largo de la barra (S0.2):
 
