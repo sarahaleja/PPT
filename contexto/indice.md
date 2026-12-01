@@ -38,11 +38,11 @@ Leer por rango: `sed -n 'A,Bp' archivo` o Read con offset. Las líneas son las d
 | `docs/03_fisica_material.md` | 532 | 585 | 6. Mapa de regímenes |
 | `docs/03_fisica_material.md` | 562 | 585 | Resumen de pendientes del bloque |
 | `docs/03_fisica_material.md` | 576 | 585 | Referencias |
-| `docs/04_acople.md` | 8 | 256 | 1. Tipos de vacío |
-| `docs/04_acople.md` | 16 | 256 | 2. Vacíos identificados |
-| `docs/04_acople.md` | 47 | 256 | 3. Arquitectura del modelo nuevo |
-| `docs/04_acople.md` | 55 | 256 | 4. Acople por separación de variables: dos caminos para combinar los τ |
-| `docs/04_acople.md` | 253 | 256 | 5. Validación |
+| `docs/04_acople.md` | 8 | 272 | 1. Tipos de vacío |
+| `docs/04_acople.md` | 16 | 272 | 2. Vacíos identificados |
+| `docs/04_acople.md` | 47 | 272 | 3. Arquitectura del modelo nuevo |
+| `docs/04_acople.md` | 55 | 272 | 4. Acople por separación de variables: dos caminos para combinar los τ |
+| `docs/04_acople.md` | 269 | 272 | 5. Validación |
 
 ## Observaciones
 
@@ -223,5 +223,5 @@ Leer por rango: `sed -n 'A,Bp' archivo` o Read con offset. Las líneas son las d
 | `fisica_regimenes` | `docs/03_fisica_material.md:544` |
 | `acople_tau.ipynb` | `docs/04_acople.md:59` |
 | `acople_caminos` | `docs/04_acople.md:131` |
-| `acople_flujo` | `docs/04_acople.md:204` |
-| `acople_tau.ipynb` | `docs/04_acople.md:247` |
+| `acople_flujo` | `docs/04_acople.md:220` |
+| `acople_tau.ipynb` | `docs/04_acople.md:263` |

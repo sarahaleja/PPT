@@ -130,6 +130,22 @@ El Paso 5 es la parte nueva del acople: el decaimiento exponencial después del 
 
 ![Los dos caminos para combinar tiempos característicos](../animaciones/acople_caminos.svg)
 
+*Cómo leer la animación.* Cada punto es una molécula, y cada espera es aleatoria, con distribución exponencial de media τ: dura en promedio τ, pero a veces mucho menos y a veces mucho más. Los tiempos son de la animación, en segundos, y no del PTFE.
+
+*En serie.* Una molécula del polímero solo se pierde como gas si pasa por las dos etapas, una después de la otra. El punto rojo en el polímero representa una cadena que todavía no se ha roto y espera la reacción, en promedio $\tau_{quim}$ = 1.2 s; el punto naranja en el monómero representa el C₂F₄ ya formado y disuelto en el fundido, que espera a difundir hasta la superficie, en promedio $\tau_{trans}$ = 1.8 s; el punto azul es el monómero que sale, la masa que de verdad abandona el material. Como las dos esperas ocurren una tras otra, los tiempos se suman, y la espera media es 3.0 s.
+
+Los puntos se acumulan en la caja del monómero porque el transporte es más lento que la reacción: las moléculas se amontonan antes del paso más lento. Es lo que ocurre en el PTFE cuando $Da = \tau_{trans}/\tau_{quim} > 1$: el monómero se genera más rápido de lo que puede salir y queda disuelto en la piel de reacción. En la animación, Da = 1.8/1.2 = 1.5, el régimen mixto.
+
+*En paralelo.* La molécula ya es monómero disuelto y tiene dos formas alternativas de salir: difundir, con $\tau_{dif}$ = 2.4 s, o escapar en una burbuja, con $\tau_{burb}$ = 1.2 s. Los dos relojes corren a la vez y la molécula sale por la vía cuyo reloj termina primero. Se suman las frecuencias, no los tiempos, y la espera media, 0.8 s, es más corta que la de cualquiera de las dos vías por separado: tener dos salidas siempre acelera la salida. La vía más rápida gana con más frecuencia; la fracción que sale por difusión es
+
+$$\frac{1/\tau_{dif}}{1/\tau_{dif} + 1/\tau_{burb}} = \frac{1}{3}$$
+
+por eso aparecen más puntos rojos, de burbujas, que azules, de difusión.
+
+*Medición frente a teoría.* Las cifras bajo la figura son promedios de pocas moléculas con esperas aleatorias. Con unas 60 moléculas, la incertidumbre esperada es de ±0.3 s en serie, de ±0.1 s en paralelo y de ±6 puntos porcentuales en la fracción por difusión; al dejar correr la animación, los promedios se acercan a la teoría.
+
+*Qué significa para el acople.* La regla en serie corresponde a pasos sucesivos, romper el enlace y después liberar el monómero, y da $k_{ef} = k/(1+Da)$: controla el paso más lento. La regla en paralelo corresponde a vías alternativas del mismo paso, como la escisión C–C o C–F dentro de $A$, o la liberación por difusión o por burbujas: ahí sí se aplica $1/\tau = 1/\tau_1 + 1/\tau_2$. Los dos caminos conviven: en paralelo dentro de cada etapa, en serie entre etapas. La pregunta para el profesor Coral es si su τ cinético es una etapa posterior a la reacción, y entonces corresponde la regla en serie, o una vía alternativa, y entonces corresponde la regla en paralelo.
+
 Un elemento de polímero pierde su masa solo si primero reacciona y después el monómero sale. Los dos pasos son sucesivos, y el tiempo medio total es la suma de los tiempos:
 
 $$\tau = \tau_{quim} + \tau_{trans}$$
