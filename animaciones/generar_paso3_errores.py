@@ -118,3 +118,59 @@ def energia():
 for nombre, f in [("paso3_error_absorcion", absorcion), ("paso3_error_signo", signo), ("paso3_error_energia", energia)]:
     open(os.path.join(AQUI, nombre + ".svg"), "w", encoding="utf-8").write(f())
 print("ok")
+
+
+# ---- Versión animada de la absorción (la página la usa en lugar del SVG fijo) ----
+def absorcion_animada():
+    base = absorcion().replace('<svg viewBox', '<svg class="e1-svg" viewBox', 1)
+    estilo = ('<style>.e1{display:flex;flex-direction:column;gap:8px;margin:4px 0}'
+              '.e1-svg{width:100%;height:auto;border:1px solid var(--linea,#dde2ea);border-radius:6px}'
+              '.e1 figcaption{font-size:.85rem;color:var(--tenue,#5b6575)}'
+              '.e1-ctrl button{font:inherit;font-size:.85rem;color:var(--acento,#1f4f9a);background:var(--hoja,#fff);'
+              'border:1px solid var(--acento,#1f4f9a);border-radius:4px;padding:4px 12px;cursor:pointer}</style>')
+    js = r'''<script>
+(function () {
+  const svg = document.querySelector(".e1-svg"); if (!svg) return;
+  const NS = "http://www.w3.org/2000/svg", X0 = 24, X1 = 380, ALTO = 74;
+  // [centro vertical de la barra, ancho de la banda en la cola relativo a la superficie, color]
+  const casos = [[14 + 30 + ALTO / 2, 0.35, "#c8442a"], [186 + 30 + ALTO / 2, 1.95, "#b3261e"]];
+  const capa = document.createElementNS(NS, "g"); svg.appendChild(capa);
+  let paquetes = [], corriendo = !window.matchMedia("(prefers-reduced-motion: reduce)").matches, previo = null, reloj = 0;
+  const boton = document.getElementById("e1-play");
+  function nuevo() {
+    casos.forEach(([ym, f, color]) => {
+      const c = document.createElementNS(NS, "circle");
+      c.setAttribute("fill", "#ffffff"); c.setAttribute("stroke", color); c.setAttribute("stroke-width", "1.5"); capa.appendChild(c);
+      paquetes.push({ c, ym, f, x: X1, dy: (Math.random() - .5) });
+    });
+  }
+  function paso(ts) {
+    if (previo !== null && corriendo) {
+      const dt = (ts - previo) / 1000; reloj += dt;
+      if (reloj > .35) { reloj = 0; nuevo(); }
+      paquetes = paquetes.filter(p => {
+        p.x -= 90 * dt;
+        const u = (X1 - p.x) / (X1 - X0);            // 0 en la superficie, 1 en la cola
+        const g = 1 + (p.f - 1) * u;                  // intensidad relativa (igual que la banda)
+        p.c.setAttribute("cx", p.x); p.c.setAttribute("cy", p.ym + p.dy * 30 * g);
+        p.c.setAttribute("r", (5 * g).toFixed(2)); p.c.setAttribute("opacity", Math.min(1, .35 + .65 * g / 1.95).toFixed(2));
+        if (p.x <= X0) { p.c.remove(); return false; }
+        return true;
+      });
+    }
+    previo = ts; requestAnimationFrame(paso);
+  }
+  boton.addEventListener("click", () => { corriendo = !corriendo; boton.textContent = corriendo ? "Pausar" : "Reproducir"; });
+  boton.textContent = corriendo ? "Pausar" : "Reproducir";
+  if (!corriendo) for (let k = 0; k < 10; k++) { nuevo(); paquetes.slice(-2).forEach(p => p.x = X1 - k * 34); }
+  requestAnimationFrame(paso);
+})();
+</script>'''
+    pie = ('<figcaption>Paquetes de energía que entran por la superficie y avanzan hacia la cola. Con la Ec. 2.2 se achican: '
+           'el material absorbe energía en el camino. Con la Ec. 2.1 tal como está escrita crecen: aparecería energía que no entró.</figcaption>')
+    return (estilo + '<figure class="e1">' + base + '<div class="e1-ctrl"><button id="e1-play" type="button">Pausar</button></div>'
+            + pie + '</figure>' + js)
+
+
+open(os.path.join(AQUI, "paso3_error_absorcion.html"), "w", encoding="utf-8").write(absorcion_animada())
+print("animación ok")

@@ -1,0 +1,38 @@
+<style>.e1{display:flex;flex-direction:column;gap:8px;margin:4px 0}.e1-svg{width:100%;height:auto;border:1px solid var(--linea,#dde2ea);border-radius:6px}.e1 figcaption{font-size:.85rem;color:var(--tenue,#5b6575)}.e1-ctrl button{font:inherit;font-size:.85rem;color:var(--acento,#1f4f9a);background:var(--hoja,#fff);border:1px solid var(--acento,#1f4f9a);border-radius:4px;padding:4px 12px;cursor:pointer}</style><figure class="e1"><svg class="e1-svg" viewBox="0 0 520 360" role="img" xmlns="http://www.w3.org/2000/svg" aria-label="La Ec. 2.2 da un flujo que se debilita al entrar en la barra; la Ec. 2.1 resuelta tal como está escrita da un flujo que crece hacia la cola, lo que es imposible."><defs><marker id="m-c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c8442a"/></marker><marker id="m-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#b3261e"/></marker><marker id="m-t" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1b2330"/></marker><linearGradient id="gr" x1="0" x2="1"><stop offset="0" stop-color="#e8ecf2"/><stop offset=".7" stop-color="#f0c478"/><stop offset="1" stop-color="#c8442a"/></linearGradient></defs><style>.t{font:13px sans-serif;fill:#1b2330}.c{font-size:12px}.n{font-weight:bold}.g{fill:#5b6575}.r{fill:#b3261e}.v{fill:#2c7a4b}.borde{fill:none;stroke:#1b2330;stroke-width:1.5}.eje{stroke:#1b2330;stroke-width:1.3;fill:none}.sep{stroke:#dde2ea}</style><rect width="100%" height="100%" fill="#ffffff"/><text x="24" y="30" class="t n" style="font-size:15px">Ec. 2.2: el flujo se debilita al entrar</text><text x="508" y="30" class="t n v" text-anchor="end" style="font-size:15px">Correcto</text><rect x="24" y="44" width="356" height="74" fill="#e8ecf2"/><polygon points="380,64.0 24,75.05 24,86.95 380,98.0" fill="#c8442a" opacity=".75"/><rect x="24" y="44" width="356" height="74" class="borde"/><line x1="438" y1="81.0" x2="386" y2="81.0" stroke="#c8442a" stroke-width="5" marker-end="url(#m-c)"/><text x="410" y="69.0" class="t" text-anchor="middle" style="font-size:14px">I(s)</text><text x="24" y="138" class="t c g" style="font-size:13px">cola</text><text x="380" y="138" class="t c g" text-anchor="end" style="font-size:13px">superficie</text><text x="202.0" y="158" class="t n v" text-anchor="middle" style="font-size:15px">I(0) &lt; I(s)</text><text x="24" y="202" class="t n" style="font-size:15px">Ec. 2.1 resuelta tal como está escrita</text><text x="508" y="202" class="t n r" text-anchor="end" style="font-size:15px">Imposible</text><rect x="24" y="216" width="356" height="74" fill="#e8ecf2"/><polygon points="380,236.0 24,219.85 24,286.15 380,270.0" fill="#b3261e" opacity=".75"/><rect x="24" y="216" width="356" height="74" class="borde"/><line x1="438" y1="253.0" x2="386" y2="253.0" stroke="#c8442a" stroke-width="5" marker-end="url(#m-c)"/><text x="410" y="241.0" class="t" text-anchor="middle" style="font-size:14px">I(s)</text><text x="24" y="310" class="t c g" style="font-size:13px">cola</text><text x="380" y="310" class="t c g" text-anchor="end" style="font-size:13px">superficie</text><text x="202.0" y="330" class="t n r" text-anchor="middle" style="font-size:15px">I(0) &gt; I(s)</text><text x="260.0" y="352" class="t c g" text-anchor="middle" style="font-size:13px">ancho de la banda = intensidad del flujo (escala exagerada)</text></svg><div class="e1-ctrl"><button id="e1-play" type="button">Pausar</button></div><figcaption>Paquetes de energía que entran por la superficie y avanzan hacia la cola. Con la Ec. 2.2 se achican: el material absorbe energía en el camino. Con la Ec. 2.1 tal como está escrita crecen: aparecería energía que no entró.</figcaption></figure><script>
+(function () {
+  const svg = document.querySelector(".e1-svg"); if (!svg) return;
+  const NS = "http://www.w3.org/2000/svg", X0 = 24, X1 = 380, ALTO = 74;
+  // [centro vertical de la barra, ancho de la banda en la cola relativo a la superficie, color]
+  const casos = [[14 + 30 + ALTO / 2, 0.35, "#c8442a"], [186 + 30 + ALTO / 2, 1.95, "#b3261e"]];
+  const capa = document.createElementNS(NS, "g"); svg.appendChild(capa);
+  let paquetes = [], corriendo = !window.matchMedia("(prefers-reduced-motion: reduce)").matches, previo = null, reloj = 0;
+  const boton = document.getElementById("e1-play");
+  function nuevo() {
+    casos.forEach(([ym, f, color]) => {
+      const c = document.createElementNS(NS, "circle");
+      c.setAttribute("fill", "#ffffff"); c.setAttribute("stroke", color); c.setAttribute("stroke-width", "1.5"); capa.appendChild(c);
+      paquetes.push({ c, ym, f, x: X1, dy: (Math.random() - .5) });
+    });
+  }
+  function paso(ts) {
+    if (previo !== null && corriendo) {
+      const dt = (ts - previo) / 1000; reloj += dt;
+      if (reloj > .35) { reloj = 0; nuevo(); }
+      paquetes = paquetes.filter(p => {
+        p.x -= 90 * dt;
+        const u = (X1 - p.x) / (X1 - X0);            // 0 en la superficie, 1 en la cola
+        const g = 1 + (p.f - 1) * u;                  // intensidad relativa (igual que la banda)
+        p.c.setAttribute("cx", p.x); p.c.setAttribute("cy", p.ym + p.dy * 30 * g);
+        p.c.setAttribute("r", (5 * g).toFixed(2)); p.c.setAttribute("opacity", Math.min(1, .35 + .65 * g / 1.95).toFixed(2));
+        if (p.x <= X0) { p.c.remove(); return false; }
+        return true;
+      });
+    }
+    previo = ts; requestAnimationFrame(paso);
+  }
+  boton.addEventListener("click", () => { corriendo = !corriendo; boton.textContent = corriendo ? "Pausar" : "Reproducir"; });
+  boton.textContent = corriendo ? "Pausar" : "Reproducir";
+  if (!corriendo) for (let k = 0; k < 10; k++) { nuevo(); paquetes.slice(-2).forEach(p => p.x = X1 - k * 34); }
+  requestAnimationFrame(paso);
+})();
+</script>
