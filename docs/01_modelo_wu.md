@@ -1528,7 +1528,7 @@ La malla debe resolver la escala espacial más pequeña del problema. En el sól
 
 Wu et al. indican que "a geometric progression technique is used to mesh the solid PTFE region, and a uniform step size is used to mesh the molten region near the ablated surface where there is a large temperature gradient", con $n_1$ celdas en el fundido, $n_2$ en el sólido y razón $q$ = 1.05 (p. 28):
 
-$$\begin{aligned} & n_1 \Delta\eta = 1 \\ & \Delta\xi_m + q\Delta\xi_m + q^2\Delta\xi_m + \cdots + q^{n_2-1}\Delta\xi_m = 1 \qquad \text{(Ec. 2.22)} \end{aligned}$$
+$$\begin{aligned} & n_1 \Delta\eta = 1 \qquad \qquad \text{(Ec. 2.22)} \\ & \Delta\xi_m + q\Delta\xi_m + \cdots + q^{n_2-1}\Delta\xi_m = 1 \end{aligned}$$
 
 donde $\Delta\eta$ es el paso del fundido y $\Delta\xi_m = (1-q)/(1-q^{n_2})$ "is the minimum mesh step size for the solid region" (p. 28).
 
