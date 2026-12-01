@@ -4,18 +4,16 @@ Cada pendiente con identificador P-n y su dependencia.
 
 ## P-1. Desarrollar `docs/03_fisica_material.md`
 
+Desarrollado en la rama `fisica-material` (1 dic 2026), secciones 1 a 6 con mapa de regímenes; decisiones en D-5, cuentas en V-6.
+Quedan los pendientes de la tabla "Resumen de pendientes del bloque" del propio documento; el crítico es P-5.
+Sin fusionar a `main` hasta la autorización de Sarah. `04_acople.md` no se actualizó: su columna "Cómo se cierra" puede citar
+ahora las secciones de `03`.
 
-- Fuente principal: Drive, "Sarah Cabeza/versiones/marco_teoricoult.docx" (id 1Az8Ozm2smm-_DBtqbXBtuR7AVz20cF5l,
-  la versión más reciente, 16 nov 2026). Leerlo con `read_file_content` antes de escribir; contrastar cada valor del borrador actual.
-- Mismo registro que `01`: secciones con tabla (magnitud, valor, origen, estado epistémico: medido, calculado, inferido, pendiente),
-  párrafos argumentativos y cuentas como "*Paso k.*" con ecuación aparte. Aquí sí van los datos del material de Sarah.
-- Contenido: (1) estabilidad molecular y relación con H_p y E_T de Wu; (2) estructura, cristalinidad y densidad (cierra C1: ρ = 2169);
-  (3) propiedades térmicas y su rango de validez en el fundido (cierra S1.1); (4) relojes τ_0, τ_quim, τ_th, τ_trans, τ_ac, τ_visc
-  evaluados en el pulso (µs, nm) con los números de la auditoría; (5) Da en la piel de reacción y el umbral de D_v; (6) mapa de
-  regímenes (diagrama SVG). Cada sección termina indicando qué vacío B o C de `04_acople.md` cierra.
-- La pestaña ya existe: `paginas/fisica_material.html`, enlazada desde `index.html` (tarjeta "En construcción"; cambiar el estado al terminar).
-- Pendiente crítico: D_v(T) del C₂F₄ en PTFE fundido (sin dato: declarar rango y sensibilidad de Da).
+## P-5. Coeficiente de difusión $D_v(T)$ del C₂F₄ en PTFE fundido
 
+Decide el régimen de la piel de reacción: umbral $D_v^*$ ≈ 0.4 a 1×10⁻⁹ m²/s a 1440 K, en el centro del intervalo inferido
+de 10⁻¹¹ a 10⁻⁸ m²/s (`03`, sección 5). Falta una fuente o una estimación con incertidumbre menor que un orden de magnitud.
+Depende de una búsqueda bibliográfica (difusión de moléculas pequeñas en fluoropolímeros fundidos).
 
 ## P-2. Relación de la validación de Wu con los escenarios de Gatsonis et al. (2007)
 

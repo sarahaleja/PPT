@@ -28,3 +28,14 @@ No existe un campo de rutas por agente. Lo efectivo es: (a) `tools`, que decide 
 (probado de forma aislada: código 0 dentro, 2 fuera). Bash no queda restringido por rutas: en los agentes que lo tienen, la
 restricción es solo por instrucciones y se comprueba después con `python3 scripts/verificar.py --rutas PATRON...`, que incluye
 archivos nuevos y no rastreados. Fuente: documentación de subagentes consultada el 1 dic 2026.
+
+## D-5. Valores y formato de `docs/03_fisica_material.md` (autorizados por Sarah, 1 dic 2026)
+
+- τ0 sólido = 3a/C_L² = 1.90×10⁻¹³ s (calculado); τ0 fundido ≈ 7.6×10⁻¹³ s (inferido: a del sólido y C_s,f = C_L/2, que equivale
+  a conservar el 19 % del módulo longitudinal). El 7.5×10⁻¹³ s del borrador correspondía al fundido, no al sólido.
+- Cinética de Wu (A_p = 3.1e19 s⁻¹, B_p = 41 769 K) en todo el documento; Siegle y Madorsky quedan como pendientes (R·40 511 ≠ 347.3).
+- D_v declarado de 10⁻¹¹ a 10⁻⁸ m²/s (inferido), con la caída de régimen explicada; Da se escribe con ρ_a y la velocidad local.
+- D°_CC, D°_CF y ρ_c de la forma IV, del bloque de cálculos (PDF del bloque invariante), pasan a calculados; X_c y la difusividad
+  del fundido de 1.06e-7 m²/s quedan pendientes porque no existen los cálculos 04 a 06.
+- Formato: el documento explica el material con ecuaciones; cada sección tiene columnas "Ecuaciones" y "Valores, estado e
+  interpretación", y cierra con "Síntesis" y "Vacío que cierra" (rótulo agregado a `scripts/md_a_html.py`).

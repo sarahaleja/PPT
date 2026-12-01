@@ -37,3 +37,9 @@ Kemp con raíz correcta; Δh de la Fig. 2.7 ≈ 2e4–6e4 J/kg (≪ H_p); a/v² 
 tendencias reproducidas; masa por pulso no crece al bajar L (109, 120, 143 µg). Siguiente: `docs/03_fisica_material.md` y `docs/04_acople.md`.
 No verifiqué la relación con los escenarios de Gatsonis et al. (2007).
 
+## Física del material (`docs/03_fisica_material.md`): primera versión completa
+
+Rama `fisica-material`. Secciones: estabilidad molecular (D_CC 409.2, D_CF 530.5 kJ/mol por Hess con C₂F₆), estructura y densidad
+(ρ_c IV = 2302, sinterizado 2168.9 medido: cierra S1.5), propiedades térmicas (a_a de 1.6e-8 a 1.14e-7 m²/s: cierre parcial de S1.1),
+relojes (τ0 sólido 1.90e-13 s; fundido 7.6e-13 s estimado, entre 1e-13 y 2e-12: Fourier basta; S7.5 reducido a volátiles atrapados),
+Da = (a_a/D_v) ε con ε = 0.029 (umbral D_v* ≈ 0.4 a 1e-9 m²/s, cierra el criterio de S6.2) y mapa de regímenes. Pendiente crítico: P-5.
