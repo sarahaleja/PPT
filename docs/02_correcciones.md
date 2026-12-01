@@ -296,6 +296,69 @@ La interfaz sigue la Ec. 2.11 corregida (C6) y la cola, la Ec. 2.5. Para $T_\inf
 
 ---
 
+<a id="c9"></a>
+
+## C9: Ecuación transformada del fundido
+
+**Viene de:** Paso 8 (transformación de coordenadas, Ecs. 2.21 y 2.23 a 2.26), fila "Ecuaciones de conducción transformadas" (S8.4 y S8.5).
+
+### Factor difusivo y fuentes
+
+#### Planteamiento de Wu
+
+$$\begin{aligned} \rho_m C_m \frac{\partial T_m}{\partial \tau} = {} & \left(\frac{1}{s-\theta}\right)\frac{\partial}{\partial \eta}\left(k_m \frac{\partial T_m}{\partial \eta}\right) \\ & + \rho_m C_m \frac{(1-\eta)\dot\theta + \eta\dot s}{s-\theta}\frac{\partial T_m}{\partial \eta} + Q(\eta,\tau) \qquad (2.26) \end{aligned}$$
+
+El factor difusivo carece del cuadrado, $Q$ no se define y las Ecs. 2.25 y 2.26 omiten la generación volumétrica de las Ecs. 2.3 y 2.7.
+
+#### Corrección
+
+Con la notación de C8:
+
+$$\begin{aligned} \rho_a C_a \frac{\partial T_a}{\partial \tau} = {} & \frac{1}{(s-\theta)^2}\frac{\partial}{\partial \eta}\left(k_a \frac{\partial T_a}{\partial \eta}\right) \\ & + \rho_a C_a \frac{(1-\eta)\dot\theta + \eta\dot s}{s-\theta}\frac{\partial T_a}{\partial \eta} + Q_p \qquad (2.26~\text{corregida}) \end{aligned}$$
+
+La omisión de la generación volumétrica en las Ecs. 2.25 y 2.26 es coherente con la opción A de C4; la corrección consiste en eliminarla también de las Ecs. 2.3 y 2.7, de modo que las ecuaciones en coordenadas físicas y transformadas coincidan.
+
+*Alcance.* Es una corrección de escritura. Para iniciar la etapa de fusión, la transformación requiere un espesor fundido inicial finito, que el texto no especifica (S8.2); propongo iniciarla cuando la isoterma de $T_m$ haya penetrado una celda del sólido.
+
+> **Resultado de C9:** la ecuación del fundido transformada es dimensionalmente homogénea y es la transformada exacta de la Ec. 2.7 corregida.
+>
+> **Con este resultado →** la malla del Paso 9 (Ec. 2.22) se aplica sobre ecuaciones consistentes.
+
+---
+
+<a id="c10"></a>
+
+## C10: Orientación y resolución de la malla (corrección propuesta)
+
+**Viene de:** Paso 9 (malla, Ec. 2.22), fila "Discretización de los dominios transformados" (S9.2 y S9.3).
+
+### Celda mínima junto a la interfaz y resolución de la capa de reacción
+
+#### Planteamiento de Wu
+
+La Ec. 2.22 fija la suma de la serie geométrica del sólido y el paso uniforme del fundido, sin indicar el extremo en que se encuentra la celda mínima ni los valores de $n_1$ y $n_2$.
+
+#### Corrección
+
+Ordeno la progresión desde la interfaz hacia la cola, de modo que la celda $j$ del sólido, contada desde $\xi = 1$, mida
+
+$$\Delta\xi_j = \Delta\xi_m~q^{~j-1}, \qquad j = 1, \dots, n_2$$
+
+y fijo el número de celdas por la escala física que debe resolverse:
+
+| Región | Criterio | Valor para una barra de 1 cm y un fundido de 2 µm |
+|---|---|---|
+| sólido | celda mínima del orden de la del fundido | $n_2 \approx$ 250 con $q$ = 1.05 |
+| fundido | celda de algunos nanómetros, menor que $\delta_r \approx$ 3 nm para $T_s$ y de unos 10 nm para el flujo másico | $n_1$ entre 200 y 1000 |
+
+*Alcance.* Es una propuesta: el texto no permite saber qué malla se empleó. Con celdas de 8 nm el flujo másico y el espesor fundido están convergidos y la temperatura superficial máxima queda unos 20 K por debajo de su valor con 2 nm (S9.3).
+
+> **Resultado de C10:** la malla queda definida por su orientación y por la escala de la capa de reacción, y la temperatura superficial deja de depender de un parámetro no reportado.
+>
+> **Con este resultado →** la validación del Paso 10 (Ecs. 2.27 a 2.29) se examina sabiendo qué magnitudes son sensibles a la malla.
+
+---
+
 ## Referencias
 
 - Wu, J. et al. (2025). *Numerical Simulation of Pulsed Plasma Thruster*, cap. 2. Springer. https://doi.org/10.1007/978-981-97-7958-1_2 (CC BY 4.0).

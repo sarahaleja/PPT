@@ -32,6 +32,9 @@ Cómo se cierran los vacíos que deja la auditoría del modelo de Wu (`01_modelo
 | Masa por pulso dependiente de $R_r$ y de la densidad de flujo | Paso 6 (S6.6) | B | escenario con sensibilidad (C2) | masa por pulso |
 | Subíndices de la etapa de enfriamiento y $Q_m$ sin definir | Paso 7 (S7.1 y S7.2) | A | C8 | no aplica |
 | $T_\infty$ no reportada | Paso 7 (S7.3) | B | $T_0$ = 300 K (C8) | no aplica |
+| Factor difusivo de la Ec. 2.26 sin el cuadrado | Paso 8 (S8.5) | A | C9 | no aplica |
+| Transformación indefinida con espesor fundido nulo | Paso 8 (S8.2) | B | espesor inicial de una celda (C9) | no aplica |
+| Malla sin $n_1$, $n_2$ ni orientación; $T_s$ sensible a la celda | Paso 9 (S9.2 y S9.3) | B | C10 | $T_s$ máxima frente a la malla |
 | Liberación inmediata del monómero | Pasos 0 y 6 (S0.8 y S6.2), Ec. 2.15 | C | $\tau_{trans}$ y Da | masa por pulso, acumulación |
 | Emisión de partículas | Paso 0 (S0.10) | C | Da, $\tau_{ac}$, $\tau_{visc}$ | masa no vaporizada |
 | Retardo de ablación | Paso 7 (S7.5) | C | $\tau_{quim}(T_s(t))$ frente a $\delta^2/a$ | ablación después del pulso |

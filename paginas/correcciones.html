@@ -402,7 +402,37 @@ cuál es la forma corregida.</p>
 <p>$$k_a \left.\frac{\partial T_a}{\partial x}\right|_{x=s} = -\sigma\varepsilon\left(T_s^4 - T_\infty^4\right) - \dot m~C_a(T_s)~T_s \qquad (2.18~\text{corregida})$$</p>
 <p>$$k_c \left.\frac{\partial T_c}{\partial x}\right|_{x=s} = -\sigma\varepsilon\left(T_s^4 - T_\infty^4\right) \qquad (2.19~\text{corregida})$$</p>
 <p>La interfaz sigue la Ec. 2.11 corregida (C6) y la cola, la Ec. 2.5. Para $T_\infty$ adopto $T_0$ = 300 K; su efecto es despreciable (S7.3).</p>
-<p><em>Alcance.</em> Es una corrección de escritura sin efecto numérico; elimina la ambigüedad de $C_s$ en la Ec. 2.10 a favor de $C_a$, que es el calor específico que la propia Ec. 2.18 emplea.</p></div></div><div class="resultado"><div><b class="etq">Síntesis</b><div class="valor"><p>las tres etapas se escriben con una sola notación y un solo conjunto de condiciones, que difieren solo en la presencia del flujo del arco.</p></div></div><div class="sig"><b class="etq">Implicación para el paso siguiente</b><p>la transformación de coordenadas del Paso 8 (Ecs. 2.21 y 2.23 a 2.26) se examina sobre ecuaciones con notación única.</p></div></div></article><section class="resumen" id="referencias"><h2>Referencias</h2><ul>
+<p><em>Alcance.</em> Es una corrección de escritura sin efecto numérico; elimina la ambigüedad de $C_s$ en la Ec. 2.10 a favor de $C_a$, que es el calor específico que la propia Ec. 2.18 emplea.</p></div></div><div class="resultado"><div><b class="etq">Síntesis</b><div class="valor"><p>las tres etapas se escriben con una sola notación y un solo conjunto de condiciones, que difieren solo en la presencia del flujo del arco.</p></div></div><div class="sig"><b class="etq">Implicación para el paso siguiente</b><p>la transformación de coordenadas del Paso 8 (Ecs. 2.21 y 2.23 a 2.26) se examina sobre ecuaciones con notación única.</p></div></div></article><article class="paso" id="c9"><div class="paso-cab"><div class="eyebrow">Corrección C9</div><h2>Ecuación transformada del fundido</h2><p class="viene"><strong>Viene de:</strong> Paso 8 (transformación de coordenadas, Ecs. 2.21 y 2.23 a 2.26), fila "Ecuaciones de conducción transformadas" (S8.4 y S8.5).</p></div><div class="colcab"><div>Planteamiento de Wu</div><div>Corrección</div></div><div class="fila"><div class="res"><p><strong>Factor difusivo y fuentes</strong></p>
+<p>$$\begin{aligned} \rho_m C_m \frac{\partial T_m}{\partial \tau} = {} &amp; \left(\frac{1}{s-\theta}\right)\frac{\partial}{\partial \eta}\left(k_m \frac{\partial T_m}{\partial \eta}\right) \\ &amp; + \rho_m C_m \frac{(1-\eta)\dot\theta + \eta\dot s}{s-\theta}\frac{\partial T_m}{\partial \eta} + Q(\eta,\tau) \qquad (2.26) \end{aligned}$$</p>
+<p>El factor difusivo carece del cuadrado, $Q$ no se define y las Ecs. 2.25 y 2.26 omiten la generación volumétrica de las Ecs. 2.3 y 2.7.</p></div><div class="nota"><p>Con la notación de C8:</p>
+<p>$$\begin{aligned} \rho_a C_a \frac{\partial T_a}{\partial \tau} = {} &amp; \frac{1}{(s-\theta)^2}\frac{\partial}{\partial \eta}\left(k_a \frac{\partial T_a}{\partial \eta}\right) \\ &amp; + \rho_a C_a \frac{(1-\eta)\dot\theta + \eta\dot s}{s-\theta}\frac{\partial T_a}{\partial \eta} + Q_p \qquad (2.26~\text{corregida}) \end{aligned}$$</p>
+<p>La omisión de la generación volumétrica en las Ecs. 2.25 y 2.26 es coherente con la opción A de C4; la corrección consiste en eliminarla también de las Ecs. 2.3 y 2.7, de modo que las ecuaciones en coordenadas físicas y transformadas coincidan.</p>
+<p><em>Alcance.</em> Es una corrección de escritura. Para iniciar la etapa de fusión, la transformación requiere un espesor fundido inicial finito, que el texto no especifica (S8.2); propongo iniciarla cuando la isoterma de $T_m$ haya penetrado una celda del sólido.</p></div></div><div class="resultado"><div><b class="etq">Síntesis</b><div class="valor"><p>la ecuación del fundido transformada es dimensionalmente homogénea y es la transformada exacta de la Ec. 2.7 corregida.</p></div></div><div class="sig"><b class="etq">Implicación para el paso siguiente</b><p>la malla del Paso 9 (Ec. 2.22) se aplica sobre ecuaciones consistentes.</p></div></div></article><article class="paso" id="c10"><div class="paso-cab"><div class="eyebrow">Corrección C10</div><h2>Orientación y resolución de la malla (corrección propuesta)</h2><p class="viene"><strong>Viene de:</strong> Paso 9 (malla, Ec. 2.22), fila "Discretización de los dominios transformados" (S9.2 y S9.3).</p></div><div class="colcab"><div>Planteamiento de Wu</div><div>Corrección</div></div><div class="fila"><div class="res"><p><strong>Celda mínima junto a la interfaz y resolución de la capa de reacción</strong></p>
+<p>La Ec. 2.22 fija la suma de la serie geométrica del sólido y el paso uniforme del fundido, sin indicar el extremo en que se encuentra la celda mínima ni los valores de $n_1$ y $n_2$.</p></div><div class="nota"><p>Ordeno la progresión desde la interfaz hacia la cola, de modo que la celda $j$ del sólido, contada desde $\xi = 1$, mida</p>
+<p>$$\Delta\xi_j = \Delta\xi_m~q^{~j-1}, \qquad j = 1, \dots, n_2$$</p>
+<p>y fijo el número de celdas por la escala física que debe resolverse:</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Región</th>
+<th>Criterio</th>
+<th>Valor para una barra de 1 cm y un fundido de 2 µm</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>sólido</td>
+<td>celda mínima del orden de la del fundido</td>
+<td>$n_2 \approx$ 250 con $q$ = 1.05</td>
+</tr>
+<tr>
+<td>fundido</td>
+<td>celda de algunos nanómetros, menor que $\delta_r \approx$ 3 nm para $T_s$ y de unos 10 nm para el flujo másico</td>
+<td>$n_1$ entre 200 y 1000</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>Alcance.</em> Es una propuesta: el texto no permite saber qué malla se empleó. Con celdas de 8 nm el flujo másico y el espesor fundido están convergidos y la temperatura superficial máxima queda unos 20 K por debajo de su valor con 2 nm (S9.3).</p></div></div><div class="resultado"><div><b class="etq">Síntesis</b><div class="valor"><p>la malla queda definida por su orientación y por la escala de la capa de reacción, y la temperatura superficial deja de depender de un parámetro no reportado.</p></div></div><div class="sig"><b class="etq">Implicación para el paso siguiente</b><p>la validación del Paso 10 (Ecs. 2.27 a 2.29) se examina sabiendo qué magnitudes son sensibles a la malla.</p></div></div></article><section class="resumen" id="referencias"><h2>Referencias</h2><ul>
 <li>Wu, J. et al. (2025). <em>Numerical Simulation of Pulsed Plasma Thruster</em>, cap. 2. Springer. https://doi.org/10.1007/978-981-97-7958-1_2 (CC BY 4.0).</li>
 <li>Alexeev, Yu. A., Kazeev, M. N. y Kozlov, V. F. (2003). Propellant energy flux measurements in pulsed plasma thruster. IEPC-2003-0039.</li>
 <li>Gatsonis, N. A., Juric, D., Stechmann, D. P. y Byrne, L. (2007). Numerical analysis of Teflon ablation in pulsed plasma thrusters. AIAA 2007-5227.</li>
