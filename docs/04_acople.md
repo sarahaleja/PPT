@@ -29,9 +29,12 @@ Cómo se cierran los vacíos que deja la auditoría del modelo de Wu (`01_modelo
 | Flujo del arco sumado en la interfaz | Paso 5 (S5.3) | A | C6 | espesor fundido frente a la Fig. 2.10 |
 | $\rho_m$, $k_{mc}$ y $k_{ma}$ sin valor | Paso 5 (S5.2) | B | Tabla 2.1 evaluada en $T_m$ (C6) | no aplica |
 | Recesión contada dos veces en la Ec. 2.13 | Paso 5 (S5.5) | A | C7 | espesor fundido |
-| Liberación inmediata del monómero | Paso 0 (S0.8), Ec. 2.15 | C | $\tau_{trans}$ y Da | masa por pulso, acumulación |
+| Masa por pulso dependiente de $R_r$ y de la densidad de flujo | Paso 6 (S6.6) | B | escenario con sensibilidad (C2) | masa por pulso |
+| Subíndices de la etapa de enfriamiento y $Q_m$ sin definir | Paso 7 (S7.1 y S7.2) | A | C8 | no aplica |
+| $T_\infty$ no reportada | Paso 7 (S7.3) | B | $T_0$ = 300 K (C8) | no aplica |
+| Liberación inmediata del monómero | Pasos 0 y 6 (S0.8 y S6.2), Ec. 2.15 | C | $\tau_{trans}$ y Da | masa por pulso, acumulación |
 | Emisión de partículas | Paso 0 (S0.10) | C | Da, $\tau_{ac}$, $\tau_{visc}$ | masa no vaporizada |
-| Retardo de ablación | Paso 7 (pendiente) | C | $\tau_{quim}(T_s(t))$ frente a $\delta^2/a$ | ablación después del pulso |
+| Retardo de ablación | Paso 7 (S7.5) | C | $\tau_{quim}(T_s(t))$ frente a $\delta^2/a$ | ablación después del pulso |
 | Conducción no-Fourier | Paso 0 (S0.12) | C, resuelto | $\tau_0$: despreciable para el arco | no aplica |
 
 ## 3. Arquitectura del modelo nuevo
