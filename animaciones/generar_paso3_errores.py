@@ -42,22 +42,26 @@ def barra(p, y, h=56, x0=20, x1=380, relleno="#e8ecf2"):
 
 
 def absorcion():
-    H = 330
+    H = 360
     p = [inicio(H, "La Ec. 2.2 da un flujo que se debilita al entrar en la barra; la Ec. 2.1 resuelta tal como está escrita da un flujo que crece hacia la cola, lo que es imposible.")]
-    casos = [(20, "Ec. 2.2 (correcta): el flujo se debilita al entrar", -1, CALOR, "m-c", "I(0) < I(s)", "v"),
-             (175, "Ec. 2.1 resuelta como está escrita: el flujo crece", +1, ROJO, "m-r", "I(0) > I(s): imposible", "r")]
-    for y, titulo, signo, color, marca, etiqueta, clase in casos:
-        p.append(T(20, y + 14, titulo, "t n"))
-        barra(p, y + 26)
-        for k in range(6):
-            grosor = max(.6, 4.0 * (1 + signo * 0.17 * k))      # escala exagerada para que se vea
-            x_fin = 340 - 58 * k
-            p.append(f'<line x1="{x_fin + 40}" y1="{y + 54}" x2="{x_fin}" y2="{y + 54}" stroke="{color}" stroke-width="{grosor:.2f}" marker-end="url(#{marca})"/>')
-        p.append(f'<line x1="440" y1="{y + 54}" x2="388" y2="{y + 54}" stroke="{CALOR}" stroke-width="4" marker-end="url(#m-c)"/>')
-        p.append(T(446, y + 50, "I(s) =", "t c"))
-        p.append(T(446, y + 66, "(1−R_{r}) I_{0}", "t c"))
-        p.append(T(20, y + 118, etiqueta, f"t n {clase}"))
-    p.append(T(20, H - 8, "grosor de la flecha = intensidad del flujo (escala exagerada)", "t c g"))
+    x0, x1, alto = 24, 380, 74
+    casos = [(14, "Ec. 2.2: el flujo se debilita al entrar", "Correcto", "v", 0.45, CALOR, "I(0) < I(s)"),
+             (186, "Ec. 2.1 resuelta tal como está escrita", "Imposible", "r", 1.0, ROJO, "I(0) > I(s)")]
+    for y, titulo, veredicto, clase, factor, color, rel in casos:
+        p.append(f'<text x="{x0}" y="{y + 16}" class="t n" style="font-size:15px">{esc(titulo)}</text>')
+        p.append(f'<text x="{W - 12}" y="{y + 16}" class="t n {clase}" text-anchor="end" style="font-size:15px">{veredicto}</text>')
+        yb = y + 30; ym = yb + alto / 2
+        p.append(f'<rect x="{x0}" y="{yb}" width="{x1 - x0}" height="{alto}" fill="#e8ecf2"/>')
+        hs = 34                                   # ancho de la banda en la superficie
+        ht = hs * (0.35 if factor < 1 else 1.95)  # ancho en la cola (exagerado)
+        p.append(f'<polygon points="{x1},{ym - hs / 2} {x0},{ym - ht / 2} {x0},{ym + ht / 2} {x1},{ym + hs / 2}" fill="{color}" opacity=".75"/>')
+        p.append(f'<rect x="{x0}" y="{yb}" width="{x1 - x0}" height="{alto}" class="borde"/>')
+        p.append(f'<line x1="{x1 + 58}" y1="{ym}" x2="{x1 + 6}" y2="{ym}" stroke="{CALOR}" stroke-width="5" marker-end="url(#m-c)"/>')
+        p.append(f'<text x="{x1 + 30}" y="{ym - 12}" class="t" text-anchor="middle" style="font-size:14px">I(s)</text>')
+        p.append(f'<text x="{x0}" y="{yb + alto + 20}" class="t c g" style="font-size:13px">cola</text>')
+        p.append(f'<text x="{x1}" y="{yb + alto + 20}" class="t c g" text-anchor="end" style="font-size:13px">superficie</text>')
+        p.append(f'<text x="{(x0 + x1) / 2}" y="{yb + alto + 40}" class="t n {clase}" text-anchor="middle" style="font-size:15px">{esc(rel)}</text>')
+    p.append(f'<text x="{W / 2}" y="{H - 8}" class="t c g" text-anchor="middle" style="font-size:13px">ancho de la banda = intensidad del flujo (escala exagerada)</text>')
     p.append('</svg>')
     return "".join(p)
 
