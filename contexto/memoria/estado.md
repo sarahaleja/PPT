@@ -50,3 +50,6 @@ Rama `acople-tau`. Separación de variables en la piel, integral de memoria (Duh
 numérica (V-7): en serie la masa (80.3 µg) se retrasa y con D_v = 1e-11 quedan 31 µg atrapados; la forma compacta A/(1+Da) libera
 de 2 a 73 µg de gas sin conservar la masa; en paralelo la masa llega a 1160 µg con D_v = 1e-9 (no física para pasos sucesivos).
 Página nueva `paginas/acople.html`. Pendiente: decisiones de la reunión con Coral (D-6) y P-6.
+Animación interactiva del acople (`animaciones/acople_flujo.html`, generada por `generar_acople.py` con los datos de `acople_tau.csv`):
+camino y D_v seleccionables, control de tiempo, piel de reacción, monómero disuelto y gas. Botones de Colab en `03` (secciones 1, 2,
+4 y 5) y en `04` (sección 4).
