@@ -27,8 +27,10 @@ jobs:
           python3 scripts/md_a_html.py docs/correcciones paginas/correcciones.html
           python3 scripts/md_a_html.py docs/03_fisica_material.md paginas/fisica_material.html
       - name: Índice científico
-        run: python3 scripts/indice.py
+        run: |
+          python3 scripts/indice.py
+          python3 scripts/indice_bibliografia.py
       - name: Lo versionado está al día
-        run: git diff --exit-code -- paginas animaciones contexto/indice.md
+        run: git diff --exit-code -- paginas animaciones contexto/indice.md bibliografia/indice.md
       - name: Contenido y enlaces
         run: python3 scripts/verificar.py
