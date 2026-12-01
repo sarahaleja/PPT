@@ -1,0 +1,22 @@
+# Decisiones metodológicas
+
+Cada decisión con identificador D-n; los demás archivos la citan por identificador.
+
+## D-1. Tipos de vacío y arquitectura de dos capas
+
+
+Cada hallazgo es de un tipo: A error de escritura (se corrige), B dato sin anclar (lo cierra el bloque del material),
+C física ausente (lo cierra el modelo nuevo de τ). Desde el Paso 4 cada fila lleva "Vacío: tipo ...", sin datos del material.
+- `docs/03_fisica_material.md`: el bloque invariante del material y los relojes τ.
+- `docs/04_acople.md`: tabla de vacíos → τ → dato del bloque → verificación, y el modelo de dos capas: (1) Wu corregido (C1–Cn)
+  verificado contra sus figuras; (2) extensiones tipo C: balance de volátiles con τ_trans y Da, retardo de ablación, partículas.
+  Prueba final con el APPT de Pisa (~22 µg por pulso). No subir datos de Pisa ni de Agüero sin permiso.
+
+
+## D-2. Convenciones de simulación (Pasos 3 a 11)
+
+Densidad de flujo 0.05|V_C I|/A_g (compatible con la Fig. 2.8, ver C2), R_r = 0, T_0 = 300 K, celdas de 8 nm, término convectivo con C_s = C_a(T_s) (C5). Motivo: Wu no reporta R_r ni la malla; son las elecciones documentadas en los Pasos 3, 4 y 9.
+
+## D-3. Reorganización del repositorio
+
+Ver `contexto/plan_reorganizacion.md`. Los documentos se parten por sección con `scripts/partir_docs.py` (bytes idénticos) y el HTML se verifica con `scripts/verificar.py`.
