@@ -116,6 +116,85 @@ def flujo():
     return "".join(p)
 
 
+def caminos_animado():
+    """Fragmento que reemplaza acople_caminos.svg: partículas que recorren los dos caminos con esperas exponenciales."""
+    svg = caminos().replace('<svg viewBox', '<svg class="ac2-svg" viewBox', 1).replace('id="fl"', 'id="ac2-fl"').replace('url(#fl)', 'url(#ac2-fl)')
+    svg = svg.replace('</svg>', '<g id="ac2-capa"></g></svg>')
+    css = ('<style>.ac2{display:flex;flex-direction:column;gap:8px;margin:4px 0}.ac2-svg{width:100%;height:auto;border:1px solid var(--linea,#dde2ea);'
+           'border-radius:6px}.ac2 figcaption,.ac2-med{font-size:.85rem;color:var(--tenue,#5b6575)}.ac2-med b{color:var(--tinta,#1b2330)}'
+           '.ac2-ctrl button{font:inherit;font-size:.85rem;color:var(--acento,#1f4f9a);background:var(--hoja,#fff);border:1px solid var(--acento,#1f4f9a);'
+           'border-radius:4px;padding:4px 12px;cursor:pointer}</style>')
+    med = ('<div class="ac2-med" id="ac2-serie"></div><div class="ac2-med" id="ac2-par"></div>'
+           '<div class="ac2-ctrl"><button id="ac2-play">Pausar</button></div>')
+    cap = ('<figcaption>Cada punto es una molécula. Las esperas son aleatorias, con distribución exponencial de media τ; los tiempos son de la '
+           'animación, en segundos, no del PTFE. En serie, la espera total es la suma de las dos; en paralelo, la molécula sale por la vía '
+           'que termina primero.</figcaption>')
+    js = """<script>
+(function () {
+  const svg = document.querySelector(".ac2-svg"); if (!svg) return;
+  const NS = "http://www.w3.org/2000/svg", capa = document.getElementById("ac2-capa");
+  const TQ = 1.2, TT = 1.8, TD = 2.4, TB = 1.2;          // medias de las esperas, s de animación
+  const VEL = 140;                                       // px/s en los tramos de viaje
+  const expo = m => -m * Math.log(1 - Math.random());
+  const bez = (p, u) => { const v = 1 - u; return [v*v*v*p[0] + 3*v*v*u*p[2] + 3*v*u*u*p[4] + u*u*u*p[6], v*v*v*p[1] + 3*v*v*u*p[3] + 3*v*u*u*p[5] + u*u*u*p[7]]; };
+  const ARR = [136, 252, 200, 205, 320, 205, 382, 252], ABA = [136, 270, 200, 317, 320, 317, 382, 270];
+  let mol = [], corriendo = !window.matchMedia("(prefers-reduced-motion: reduce)").matches, previo = null, reloj = 0;
+  const est = { s: [], p: [], dif: 0, n: 0 };
+  function circulo(col) { const c = document.createElementNS(NS, "circle"); c.setAttribute("r", 4); c.setAttribute("fill", col);
+    c.setAttribute("stroke", "#fff"); c.setAttribute("stroke-width", "1"); capa.appendChild(c); return c; }
+  function nueva() {
+    // serie: espera en el polímero, viaja, espera en el monómero, viaja al gas
+    const a = expo(TQ), b = expo(TT);
+    mol.push({ tipo: "s", c: circulo("#c8442a"), t: 0, a, b, y: 52 + Math.random() * 22, x0: 30 + Math.random() * 90, x1: 212 + Math.random() * 90 });
+    // paralelo: dos relojes compiten; gana el menor
+    const d = expo(TD), u = expo(TB), via = d < u ? "dif" : "burb";
+    mol.push({ tipo: "p", c: circulo(via === "dif" ? "#1f4f9a" : "#b3261e"), t: 0, w: Math.min(d, u), via, y: 250 + Math.random() * 24, x0: 30 + Math.random() * 90 });
+  }
+  const T1 = 70 / VEL, T2 = 70 / VEL, TC = 260 / VEL;  // duración de los viajes
+  function mover(m, dt) {
+    m.t += dt; let x, y;
+    if (m.tipo === "s") {
+      const f1 = m.a, f2 = f1 + T1, f3 = f2 + m.b, f4 = f3 + T2;
+      if (m.t < f1) { x = m.x0; y = m.y; m.c.setAttribute("opacity", .9); }
+      else if (m.t < f2) { const u = (m.t - f1) / T1; x = 136 + 66 * u; y = 63; m.c.setAttribute("fill", "#d08a1a"); }
+      else if (m.t < f3) { x = m.x1; y = m.y; }
+      else if (m.t < f4) { const u = (m.t - f3) / T2; x = 318 + 66 * u; y = 63; m.c.setAttribute("fill", "#1f4f9a"); }
+      else { est.s.push(m.a + m.b); return false; }
+    } else {
+      if (m.t < m.w) { x = m.x0; y = m.y; }
+      else if (m.t < m.w + TC) { [x, y] = bez(m.via === "dif" ? ARR : ABA, (m.t - m.w) / TC); }
+      else { est.p.push(m.w); est.n++; if (m.via === "dif") est.dif++; return false; }
+    }
+    m.c.setAttribute("cx", x.toFixed(1)); m.c.setAttribute("cy", y.toFixed(1)); return true;
+  }
+  const prom = v => v.length ? v.reduce((a, b) => a + b, 0) / v.length : 0;
+  function lecturas() {
+    if (est.s.length > 400) est.s = est.s.slice(-400); if (est.p.length > 400) est.p = est.p.slice(-400);
+    document.getElementById("ac2-serie").innerHTML = "<b>Serie:</b> espera media medida " + prom(est.s).toFixed(2) +
+      " s; teoría τ<sub>quim</sub> + τ<sub>trans</sub> = " + (TQ + TT).toFixed(2) + " s (" + est.s.length + " moléculas).";
+    document.getElementById("ac2-par").innerHTML = "<b>Paralelo:</b> espera media medida " + prom(est.p).toFixed(2) +
+      " s; teoría 1/(1/τ<sub>dif</sub> + 1/τ<sub>burb</sub>) = " + (1 / (1 / TD + 1 / TB)).toFixed(2) + " s; por difusión " +
+      (est.n ? Math.round(100 * est.dif / est.n) : 0) + " % (teoría " + Math.round(100 * TB / (TD + TB)) + " %).";
+  }
+  function paso(ts) {
+    const dt = previo === null ? 0 : Math.min(0.05, (ts - previo) / 1000); previo = ts;
+    if (corriendo) {
+      reloj += dt; if (reloj > 0.45) { reloj = 0; nueva(); }
+      mol = mol.filter(m => { const vivo = mover(m, dt); if (!vivo) m.c.remove(); return vivo; });
+      lecturas();
+    }
+    requestAnimationFrame(paso);
+  }
+  const boton = document.getElementById("ac2-play");
+  boton.addEventListener("click", () => { corriendo = !corriendo; boton.textContent = corriendo ? "Pausar" : "Reproducir"; });
+  boton.textContent = corriendo ? "Pausar" : "Reproducir";
+  if (!corriendo) { for (let k = 0; k < 14; k++) { nueva(); } mol.forEach(m => mover(m, Math.random() * 3)); }
+  lecturas(); requestAnimationFrame(paso);
+})();
+</script>"""
+    return css + '<figure class="ac2">' + svg + med + cap + "</figure>" + js
+
+
 if __name__ == "__main__":
     for nombre, f in (("acople_caminos.svg", caminos), ("acople_flujo.svg", flujo)):
         with open(os.path.join(AQUI, nombre), "w", encoding="utf-8") as fh:
@@ -276,6 +355,7 @@ def flujo_animado():
 
 
 if __name__ == "__main__":
-    with open(os.path.join(AQUI, "acople_flujo.html"), "w", encoding="utf-8") as fh:
-        fh.write(flujo_animado())
-    print("escrito acople_flujo.html")
+    for nombre, f in (("acople_flujo.html", flujo_animado), ("acople_caminos.html", caminos_animado)):
+        with open(os.path.join(AQUI, nombre), "w", encoding="utf-8") as fh:
+            fh.write(f())
+        print("escrito", nombre)
