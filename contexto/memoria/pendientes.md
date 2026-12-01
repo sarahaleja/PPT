@@ -15,6 +15,12 @@ Decide el régimen de la piel de reacción: umbral $D_v^*$ ≈ 0.4 a 1×10⁻⁹
 de 10⁻¹¹ a 10⁻⁸ m²/s (`03`, sección 5). Falta una fuente o una estimación con incertidumbre menor que un orden de magnitud.
 Depende de una búsqueda bibliográfica (difusión de moléculas pequeñas en fluoropolímeros fundidos).
 
+## P-6. Espesor de la piel de reacción en `03`
+
+En `04`, sección 4, el espesor efectivo que da mi simulación es 9 a 12 nm (10.7 nm en el máximo), no los 3 nm de S9.3 y de `03`,
+sección 5, estimados con el flujo total del arco; con él, Da = 1 en $D_v$ = 1.6×10⁻⁹ m²/s en lugar de 0.4 a 1×10⁻⁹. Revisar `03`
+con autorización de Sarah. Depende de la reunión con Coral (D-6).
+
 ## P-2. Relación de la validación de Wu con los escenarios de Gatsonis et al. (2007)
 
 No verificada (Paso 10). Depende de leer Gatsonis como imagen (ver `contexto/fuentes.md`).

@@ -39,3 +39,11 @@ archivos nuevos y no rastreados. Fuente: documentación de subagentes consultada
   del fundido de 1.06e-7 m²/s quedan pendientes porque no existen los cálculos 04 a 06.
 - Formato: el documento explica el material con ecuaciones; cada sección tiene columnas "Ecuaciones" y "Valores, estado e
   interpretación", y cierra con "Síntesis" y "Vacío que cierra" (rótulo agregado a `scripts/md_a_html.py`).
+
+## D-6. Planteamiento del profesor Coral para el acople (1 dic 2026, a discutir en la reunión del mismo día)
+
+El acople debe terminar en $y(x,t) = X(x)~\Theta(t)$; la parte temporal contiene los dos regímenes a través de los τ, escrita como
+una integral "de 0 a τ"; los τ entran en $A_p$ (es una frecuencia) y $Q_p$ (W/m³) es la puerta de la física del material.
+Desarrollado en `docs/04_acople.md`, sección 4, con los dos caminos: en serie ($k_{ef} = k/(1+Da)$, pasos sucesivos) y en paralelo
+(se suman frecuencias: canales C–C y C–F, o difusión y burbujas). Preguntas abiertas en la tabla final de esa sección; registrar
+aquí lo que se decida en la reunión.

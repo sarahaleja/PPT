@@ -43,3 +43,10 @@ Rama `fisica-material`. Secciones: estabilidad molecular (D_CC 409.2, D_CF 530.5
 (ρ_c IV = 2302, sinterizado 2168.9 medido: cierra S1.5), propiedades térmicas (a_a de 1.6e-8 a 1.14e-7 m²/s: cierre parcial de S1.1),
 relojes (τ0 sólido 1.90e-13 s; fundido 7.6e-13 s estimado, entre 1e-13 y 2e-12: Fourier basta; S7.5 reducido a volátiles atrapados),
 Da = (a_a/D_v) ε con ε = 0.029 (umbral D_v* ≈ 0.4 a 1e-9 m²/s, cierra el criterio de S6.2) y mapa de regímenes. Pendiente crítico: P-5.
+
+## Acople (`docs/04_acople.md`): sección 4 en borrador para discusión
+
+Rama `acople-tau`. Separación de variables en la piel, integral de memoria (Duhamel), camino en serie y en paralelo, comparación
+numérica (V-7): en serie la masa (80.3 µg) se retrasa y con D_v = 1e-11 quedan 31 µg atrapados; la forma compacta A/(1+Da) libera
+de 2 a 73 µg de gas sin conservar la masa; en paralelo la masa llega a 1160 µg con D_v = 1e-9 (no física para pasos sucesivos).
+Página nueva `paginas/acople.html`. Pendiente: decisiones de la reunión con Coral (D-6) y P-6.
