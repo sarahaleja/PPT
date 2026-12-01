@@ -73,8 +73,8 @@ python3 scripts/md_a_html.py docs/01_modelo_wu.md paginas/modelo_wu.html
 python3 scripts/md_a_html.py docs/02_correcciones.md paginas/correcciones.html
 ```
 
-- Una sola verificación por bloque: generar, revisar errores de JS y una captura con Playwright. El CDN de MathJax está bloqueado
-  en el contenedor: instalar `mathjax@3.2.2` con npm en el scratchpad y servirlo con `page.route('**/tex-svg.min.js', ...)`.
+- Una sola verificación por bloque: generar, revisar errores de JS y una captura con Playwright. MathJax está incluido en
+  `vendor/mathjax/tex-svg.js` (las páginas lo cargan de ahí y solo usan el CDN como respaldo), así que las capturas locales funcionan sin red.
 - Notebooks de Colab autocontenidos (sin importar archivos del repo); ejecutar su código antes de subir.
 - Simulación reutilizable: `simulaciones/propiedades_wu.py`, `circuito_wu.py`, `etapa1_wu.py`. Para los pasos 4–7 escribir un único
   simulador de las tres etapas y reusarlo.
