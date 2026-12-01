@@ -72,6 +72,20 @@ def enlaces():
     return errores
 
 
+def duplicados_memoria():
+    """Condición C-3: ninguna línea de más de 60 caracteres aparece en dos archivos de contexto/memoria/."""
+    vistos, dup = {}, []
+    d = ruta("contexto/memoria")
+    for f in sorted(os.listdir(d)):
+        for l in open(os.path.join(d, f), encoding="utf-8"):
+            l = l.strip()
+            if len(l) > 60:
+                if l in vistos and vistos[l] != f:
+                    dup.append(f"línea duplicada en {vistos[l]} y {f}: {l[:50]}...")
+                vistos.setdefault(l, f)
+    return dup
+
+
 def cambios_fuera(patrones):
     out = subprocess.check_output(["git", "status", "--porcelain", "--untracked-files=all"], cwd=RAIZ).decode()
     malos = []
@@ -94,7 +108,7 @@ if __name__ == "__main__":
         for k, v in ref[grupo].items():
             if act[grupo].get(k) != v:
                 fallos.append(f"{grupo}/{k}: {v} != {act[grupo].get(k)}")
-    fallos += enlaces()
+    fallos += enlaces() + duplicados_memoria()
     for k, v in act["conteos"].items():
         print(f"{k:16s} " + "  ".join(f"{a}={b}" for a, b in v.items() if a != "huella"))
     print("\n".join(fallos) if fallos else "verificación: sin diferencias; enlaces internos: ok")
