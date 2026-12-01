@@ -1,0 +1,722 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Acople · PPT</title>
+<script>
+window.MathJax = { tex: { inlineMath: [['$', '$']], displayMath: [['$$', '$$']] }, svg: { fontCache: 'global' }, options: { enableMenu: false } };
+</script>
+<script src="../vendor/mathjax/tex-svg.js" onerror="var s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js';document.head.appendChild(s);"></script>
+<style>/* Estilo de las páginas en formato de hoja dividida (generadas con scripts/md_a_html.py). */
+html, body { margin: 0; }
+/* Hoja de dos columnas por fila: ecuaciones de partida y estado */
+:root {
+  --papel: #f7f8fa;
+  --hoja: #ffffff;
+  --tinta: #1b2330;
+  --tenue: #5b6575;
+  --linea: #dde2ea;
+  --acento: #1f4f9a;
+  --acento-suave: #e8eef8;
+  --nota: #fbf6ea;
+  --nota-borde: #d9b45a;
+  --nota-tinta: #6b4e0e;
+  --ok: #2c7a4b;
+  --font-display: 'Linux Libertine', 'Georgia', 'Times', serif;
+  --font-texto: sans-serif;
+  --font-dato: 'Menlo', 'Consolas', 'Liberation Mono', 'Courier New', monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --papel: #11151c; --hoja: #171c25; --tinta: #e3e8f0; --tenue: #9aa5b6; --linea: #2b3340;
+    --acento: #8db4f2; --acento-suave: #1c2a42; --nota: #221d12; --nota-borde: #a8853a; --nota-tinta: #e6c983; --ok: #6fcf97;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --papel: #11151c; --hoja: #171c25; --tinta: #e3e8f0; --tenue: #9aa5b6; --linea: #2b3340;
+  --acento: #8db4f2; --acento-suave: #1c2a42; --nota: #221d12; --nota-borde: #a8853a; --nota-tinta: #e6c983; --ok: #6fcf97;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--papel); color: var(--tinta);
+  font-family: var(--font-texto); font-size: 16px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 32px 64px;
+}
+.doc { max-width: 1180px; margin: 0 auto; display: flex; flex-direction: column; gap: 40px; }
+h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; line-height: 1.2; margin: 0; }
+h1 { font-size: 2rem; }
+h2 { font-size: 1.55rem; }
+h3 { font-size: 1.05rem; color: var(--acento); }
+p { margin: 0; }
+.eyebrow { font-family: var(--font-dato); font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; color: var(--tenue); }
+.intro { display: flex; flex-direction: column; gap: 12px; max-width: 70ch; }
+.intro p { color: var(--tenue); }
+
+/* leyenda y flujo */
+.leyenda { display: grid; grid-template-columns: minmax(0,1.5fr) minmax(0,1fr); border: 1px solid var(--linea); border-radius: 6px; overflow: hidden; background: var(--hoja); }
+.leyenda > div { padding: 14px 18px; display: flex; flex-direction: column; gap: 4px; }
+.leyenda .l-nota { background: var(--nota); border-left: 3px solid var(--nota-borde); color: var(--nota-tinta); }
+.leyenda b { font-family: var(--font-display); }
+.flujo { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-family: var(--font-dato); font-size: .85rem; }
+.flujo span { padding: 4px 10px; border: 1px solid var(--linea); border-radius: 4px; background: var(--hoja); }
+.flujo .actual { border-color: var(--acento); color: var(--acento); background: var(--acento-suave); }
+.flujo i { color: var(--tenue); font-style: normal; }
+
+/* paso */
+.paso { background: var(--hoja); border: 1px solid var(--linea); border-radius: 8px; overflow: hidden; }
+.paso-cab { padding: 22px 24px 18px; border-bottom: 1px solid var(--linea); display: flex; flex-direction: column; gap: 10px; }
+.pregunta { font-size: 1.05rem; max-width: 75ch; }
+.pregunta b { color: var(--acento); }
+.viene { font-size: .92rem; color: var(--tenue); }
+.viene b { color: var(--tinta); font-weight: 600; }
+.colcab { display: grid; grid-template-columns: minmax(0,1.5fr) minmax(0,1fr); border-bottom: 1px solid var(--linea); }
+.colcab div { padding: 8px 24px; font-family: var(--font-dato); font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; color: var(--tenue); }
+.colcab div + div { background: var(--nota); color: var(--nota-tinta); border-left: 3px solid var(--nota-borde); padding-left: 21px; }
+.fila { display: grid; grid-template-columns: minmax(0,1.5fr) minmax(0,1fr); border-bottom: 1px solid var(--linea); }
+.fila:last-child { border-bottom: 0; }
+.res { padding: 20px 24px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.nota { padding: 20px 21px; background: var(--nota); border-left: 3px solid var(--nota-borde); display: flex; flex-direction: column; gap: 10px; min-width: 0; font-size: .93rem; }
+.nota h4 { margin: 0; font-family: var(--font-display); font-size: .95rem; color: var(--nota-tinta); }
+.nota .vacia { color: var(--tenue); font-style: italic; }
+.efecto { font-family: var(--font-dato); font-size: .82rem; padding: 6px 10px; border-radius: 4px; background: var(--hoja); border: 1px solid var(--linea); color: var(--tinta); }
+
+.eq { overflow-x: auto; padding: 4px 0; }
+.terminos { display: grid; grid-template-columns: max-content minmax(0,1fr); gap: 6px 14px; font-size: .95rem; }
+.terminos dt { font-family: var(--font-dato); color: var(--acento); white-space: nowrap; }
+.terminos dd { margin: 0; }
+.tabla { overflow-x: auto; }
+table { border-collapse: collapse; font-size: .9rem; width: 100%; }
+th, td { text-align: left; padding: 6px 10px; border-bottom: 1px solid var(--linea); vertical-align: top; }
+th { font-family: var(--font-dato); font-size: .75rem; text-transform: uppercase; letter-spacing: .06em; color: var(--tenue); font-weight: 500; }
+td.num, th.num { text-align: right; font-family: var(--font-dato); font-variant-numeric: tabular-nums; white-space: nowrap; }
+tr.sel td { background: var(--acento-suave); font-weight: 600; }
+.nota table { font-size: .82rem; background: var(--hoja); }
+
+.resultado { display: grid; grid-template-columns: minmax(0,1.5fr) minmax(0,1fr); background: var(--acento-suave); border-top: 2px solid var(--acento); }
+.resultado > div { padding: 18px 24px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.resultado .sig { border-left: 1px dashed var(--acento); }
+.resultado b.etq { font-family: var(--font-dato); font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; color: var(--acento); font-weight: 500; }
+.valor { font-family: var(--font-display); font-size: 1.35rem; font-weight: 600; }
+.valor small { font-family: var(--font-texto); font-size: .9rem; font-weight: 400; color: var(--tenue); }
+
+.resumen { background: var(--hoja); border: 1px solid var(--linea); border-radius: 8px; padding: 22px 24px; display: flex; flex-direction: column; gap: 14px; }
+.cadena { font-family: var(--font-dato); font-size: .88rem; overflow-x: auto; white-space: pre; margin: 0; padding: 14px; background: var(--papel); border-radius: 4px; border: 1px solid var(--linea); }
+
+@media (max-width: 780px) {
+  .leyenda, .colcab, .fila, .resultado { grid-template-columns: minmax(0,1fr); }
+  .colcab { display: none; }
+  .nota { border-left: 0; border-top: 3px solid var(--nota-borde); }
+  .nota::before { content: "Evaluación"; font-family: var(--font-dato); font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: var(--nota-tinta); }
+  .nota.sin::before { content: none; }
+  .resultado .sig { border-left: 0; border-top: 1px dashed var(--acento); }
+  .res, .paso-cab, .resultado > div { padding-left: 16px; padding-right: 16px; }
+  h1 { font-size: 1.6rem; }
+}
+
+.aclara { color: var(--tenue); font-size: .95rem; max-width: 75ch; }
+.res p, .nota p { margin: 0; }
+.res ul, .res ol, .nota ul { margin: 0; padding-left: 1.2em; display: flex; flex-direction: column; gap: 4px; }
+.nota blockquote, .res blockquote { margin: 0; font-family: var(--font-dato); font-size: .82rem; padding: 8px 12px; border-radius: 4px; background: var(--hoja); border: 1px solid var(--linea); color: var(--tinta); }
+.nota blockquote p, .res blockquote p { margin: 0; }
+.res h3, .res p > strong:only-child { color: var(--acento); }
+.res > p:first-child > strong:only-child, .nota > p > strong:only-child { font-family: var(--font-display); font-size: 1rem; }
+.nota > p > strong:only-child { color: var(--nota-tinta); font-size: .95rem; }
+.res table td:first-child, .nota table td:first-child { white-space: nowrap; }
+.res mjx-container[display="true"], .nota mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; max-width: 100%; padding: 4px 0; }
+.valor { font-family: var(--font-texto); font-size: 1.05rem; font-weight: 400; }
+.valor p, .sig p { margin: 0; }
+.valor strong { font-family: var(--font-display); font-size: 1.25rem; }
+.flujo a { padding: 4px 10px; border: 1px solid var(--linea); border-radius: 4px; background: var(--hoja); color: var(--tinta); text-decoration: none; }
+.flujo a:hover, .flujo a:focus-visible { border-color: var(--acento); color: var(--acento); outline: none; }
+.resumen h2 { font-size: 1.3rem; }
+.paso { scroll-margin-top: 16px; }
+th { text-transform: none; letter-spacing: 0; font-family: var(--font-texto); font-size: .8rem; font-weight: 600; }
+.nota > p > em:only-child { color: var(--tenue); }
+
+/* ---- Redacción organizada: títulos, espaciado, tablas y recuadros ---- */
+.res, .nota { gap: 14px; line-height: 1.65; }
+.res h4, .nota h4 { margin: 0; font-family: var(--font-display); font-size: 1.02rem; line-height: 1.3; }
+.res h4 { color: var(--acento); }
+.nota h4 { color: var(--nota-tinta); font-size: .98rem; }
+.res h4:not(:first-child), .nota h4:not(:first-child) { margin-top: 10px; padding-top: 14px; border-top: 1px dashed var(--linea); }
+.nota h4:not(:first-child) { border-top-color: var(--nota-borde); }
+.res h5, .nota h5 { margin: 4px 0 -6px; font-family: var(--font-dato); font-size: .72rem; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--tenue); }
+.res ul, .res ol, .nota ul, .nota ol { gap: 6px; }
+.res li > p, .nota li > p { margin: 0; }
+.res strong, .nota strong { font-weight: 600; }
+.tabla { border: 1px solid var(--linea); border-radius: 6px; }
+.tabla table { margin: 0; }
+th { background: var(--papel); border-bottom: 1px solid var(--linea); padding: 8px 10px; }
+td { padding: 7px 10px; }
+tbody tr:nth-child(even) td { background: color-mix(in srgb, var(--papel) 55%, transparent); }
+tbody tr:last-child td { border-bottom: 0; }
+td strong { color: var(--acento); }
+.nota .tabla { background: var(--hoja); border-color: var(--nota-borde); }
+.nota th { background: color-mix(in srgb, var(--nota) 60%, var(--hoja)); }
+.nota blockquote, .res blockquote { font-family: var(--font-texto); font-size: .9rem; line-height: 1.5; padding: 10px 14px; border-left: 3px solid var(--acento); border-radius: 0 6px 6px 0; }
+.nota blockquote { border-left-color: var(--nota-borde); }
+.nota blockquote strong, .res blockquote strong { color: var(--tinta); }
+.paso-cab .aclara { color: var(--tinta); }
+.paso-cab .aclara p { margin: 0; }
+
+/* ---- Sello de estado y botones (PPT) ---- */
+:root { --correcto: #2c7a4b; --ambiguo: #9a6a00; --error: #b3261e; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --correcto: #6fcf97; --ambiguo: #e6c983; --error: #f2a29b; } }
+:root[data-theme="dark"] { --correcto: #6fcf97; --ambiguo: #e6c983; --error: #f2a29b; }
+.sello { align-self: flex-start; font-family: var(--font-dato); font-size: .78rem; letter-spacing: .06em; text-transform: uppercase; padding: 3px 10px; border-radius: 4px; border: 1.5px solid currentColor; background: var(--hoja); }
+.sello-correcto { color: var(--correcto); }
+.sello-ambiguo { color: var(--ambiguo); }
+.sello-error { color: var(--error); }
+a.boton { display: inline-block; align-self: flex-start; font-family: var(--font-dato); font-size: .82rem; padding: 6px 12px; border-radius: 4px; border: 1px solid var(--acento); color: var(--acento); background: var(--hoja); text-decoration: none; }
+a.boton:hover, a.boton:focus-visible { background: var(--acento-suave); outline: none; }
+
+/* ---- Tipografía estilo Wikipedia: títulos serif de peso normal ---- */
+h1, h2 { font-weight: normal; }
+h1 { font-size: 2.1rem; }
+h2 { font-size: 1.7rem; padding-bottom: 4px; border-bottom: 1px solid var(--linea); }
+h3, .res h4, .nota h4 { font-family: var(--font-texto); font-weight: bold; }
+.res > p:first-child > strong:only-child, .nota > p > strong:only-child { font-family: var(--font-texto); font-weight: bold; }
+.res img, .nota img { max-width: 100%; height: auto; display: block; border: 1px solid var(--linea); border-radius: 6px; background: #fff; }
+
+/* diagramas en el encabezado de un paso: más anchos que el texto */
+.aclara:has(img) { max-width: none; }
+.aclara img { display: block; width: 100%; max-width: 920px; margin: 4px auto; border: 1px solid var(--linea); border-radius: 6px; background: #fff; }
+
+/* ---- Organización del texto ---- */
+/* columnas del mismo ancho */
+@media (min-width: 781px) { .colcab, .fila, .resultado { grid-template-columns: minmax(0,1fr) minmax(0,1fr); } }
+/* rótulos en cursiva al inicio de un párrafo: etiqueta pequeña encima del texto */
+.res p > em:first-child, .nota p > em:first-child {
+  display: block; font-style: normal; font-size: .72rem; font-weight: 600; letter-spacing: .07em;
+  text-transform: uppercase; color: var(--tenue); margin-bottom: 3px;
+}
+.nota p > em:first-child { color: var(--nota-tinta); opacity: .85; }
+/* cada punto S empieza con una línea divisoria */
+.nota > p:has(> strong:only-child) { margin-top: 10px; padding-top: 14px; border-top: 1px dashed var(--nota-borde); }
+.nota > p.sello + p:has(> strong:only-child) { margin-top: 0; padding-top: 0; border-top: 0; }
+/* ritmo de lectura */
+.res, .nota { gap: 12px; line-height: 1.6; }
+.res p, .nota p, .res li, .nota li { text-wrap: pretty; }
+.res ol, .nota ol { padding-left: 1.4em; gap: 8px; }
+.res .tabla, .nota .tabla { margin: 2px 0; }
+.res mjx-container[display="true"], .nota mjx-container[display="true"] { margin: 6px 0; }
+/* ---- Espaciado de ecuaciones ---- */
+.res mjx-container[display="true"], .nota mjx-container[display="true"], .aclara mjx-container[display="true"] { margin: 18px 0 !important; }
+.res p:has(> mjx-container[display="true"]), .nota p:has(> mjx-container[display="true"]) { margin: 6px 0; }
+.res li mjx-container[display="true"], .nota li mjx-container[display="true"] { margin: 8px 0 !important; }
+.res p mjx-container:not([display="true"]), .nota p mjx-container:not([display="true"]) { margin: 0 1px; }
+.res li, .nota li { line-height: 1.75; }
+.res ol, .nota ol, .res ul, .nota ul { gap: 14px; }
+.res li mjx-container, .nota li mjx-container { margin: 4px 2px; }
+/* ---- Equilibrio de columnas en toda la página ---- */
+@media (min-width: 781px) {
+  .colcab, .fila, .resultado { grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); }
+  .fila { align-items: start; }
+  .fila > .res { position: sticky; top: 12px; }
+  .fila > .nota { align-self: stretch; }
+}
+
+/* clasificación: supuestos y limitaciones en tono neutro */
+.sello-supuesto { color: var(--acento); }
+.sello { text-transform: none; letter-spacing: .02em; font-size: .8rem; }
+
+@media (min-width: 781px) {
+  .colcab, .fila, .resultado { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
+}
+.res { padding: 26px 32px; font-size: 1.05rem; gap: 14px; }
+.nota { padding: 26px 28px; font-size: .97rem; gap: 12px; }
+.nota table { font-size: .86rem; }
+.colcab div { padding: 10px 32px; }
+.resultado > div { padding: 24px 32px; }
+.aclara:has(table) { max-width: none; }
+</style>
+</head>
+<body>
+<main class="doc">
+<header class="intro">
+  <div class="eyebrow">PPT · Acople del modelo de Wu con el material</div>
+  <h1>Acople: del modelo de Wu a un modelo anclado en el material</h1>
+  <p>Cómo se cierran los vacíos que deja la auditoría del modelo de Wu (<code>01_modelo_wu.md</code>) con la física del material
+(<code>03_fisica_material.md</code>).</p>
+<p><em>Documento en construcción: la tabla de vacíos crece con cada paso auditado.</em></p>
+</header>
+<article class="paso" id="1-tipos-de-vacio"><div class="paso-cab"><div class="eyebrow">Sección</div><h2>1. Tipos de vacío</h2><div class="aclara"><table>
+<thead>
+<tr>
+<th>Tipo</th>
+<th>Qué es</th>
+<th>Cómo se cierra</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>error de escritura: la física es correcta pero la ecuación está mal escrita</td>
+<td>una corrección en <code>02_correcciones.md</code></td>
+</tr>
+<tr>
+<td>B</td>
+<td>dato sin anclar: el parámetro existe pero sin fuente o sin rango</td>
+<td>el bloque del material</td>
+</tr>
+<tr>
+<td>C</td>
+<td>física ausente: el modelo no tiene el mecanismo</td>
+<td>el modelo nuevo de tiempos característicos</td>
+</tr>
+</tbody>
+</table></div></div></article><article class="paso" id="2-vacios-identificados"><div class="paso-cab"><div class="eyebrow">Sección</div><h2>2. Vacíos identificados</h2><div class="aclara"><table>
+<thead>
+<tr>
+<th>Vacío</th>
+<th>Dónde (Wu)</th>
+<th>Tipo</th>
+<th>Cómo se cierra</th>
+<th>Verificación</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Signos de las Ecs. 2.1 y 2.4</td>
+<td>Paso 3</td>
+<td>A</td>
+<td>C3</td>
+<td>no aplica</td>
+</tr>
+<tr>
+<td>Energía del arco contada dos veces</td>
+<td>Paso 3</td>
+<td>A</td>
+<td>C4</td>
+<td>balance de energía</td>
+</tr>
+<tr>
+<td>Rango de validez de las propiedades del fundido</td>
+<td>Paso 1 (S1.1)</td>
+<td>B</td>
+<td>bloque del material</td>
+<td>sensibilidad de la ablación</td>
+</tr>
+<tr>
+<td>Densidad de referencia sin fuente</td>
+<td>Paso 1 (S1.5)</td>
+<td>B</td>
+<td>densidad del material inicial (C1)</td>
+<td>recesión</td>
+</tr>
+<tr>
+<td>Coeficiente de reflexión no reportado</td>
+<td>Paso 1 (S1.6)</td>
+<td>B</td>
+<td>escenario con sensibilidad</td>
+<td>tiempo hasta 600 K</td>
+</tr>
+<tr>
+<td>Fracción de energía al arco (5 %)</td>
+<td>Paso 2 (S2.8)</td>
+<td>B</td>
+<td>inferencia con datos del motor</td>
+<td>masa por pulso</td>
+</tr>
+<tr>
+<td>Signo igual omitido en la Ec. 2.6</td>
+<td>Paso 4 (S4.1)</td>
+<td>A</td>
+<td>C5</td>
+<td>no aplica</td>
+</tr>
+<tr>
+<td>Término convectivo de la Ec. 2.10: signo y dimensiones</td>
+<td>Paso 4 (S4.7 y S4.8)</td>
+<td>A</td>
+<td>C3 y C5</td>
+<td>no aplica</td>
+</tr>
+<tr>
+<td>Calor específico $C_s$ y referencia de temperatura</td>
+<td>Paso 4 (S4.9 y S4.10)</td>
+<td>B</td>
+<td>propuesta de C5; energía sensible del fundido en el bloque del material</td>
+<td>$T_s$ máxima y flujo másico</td>
+</tr>
+<tr>
+<td>Flujo del arco sumado en la interfaz</td>
+<td>Paso 5 (S5.3)</td>
+<td>A</td>
+<td>C6</td>
+<td>espesor fundido frente a la Fig. 2.10</td>
+</tr>
+<tr>
+<td>$\rho_m$, $k_{mc}$ y $k_{ma}$ sin valor</td>
+<td>Paso 5 (S5.2)</td>
+<td>B</td>
+<td>Tabla 2.1 evaluada en $T_m$ (C6)</td>
+<td>no aplica</td>
+</tr>
+<tr>
+<td>Recesión contada dos veces en la Ec. 2.13</td>
+<td>Paso 5 (S5.5)</td>
+<td>A</td>
+<td>C7</td>
+<td>espesor fundido</td>
+</tr>
+<tr>
+<td>Masa por pulso dependiente de $R_r$ y de la densidad de flujo</td>
+<td>Paso 6 (S6.6)</td>
+<td>B</td>
+<td>escenario con sensibilidad (C2)</td>
+<td>masa por pulso</td>
+</tr>
+<tr>
+<td>Subíndices de la etapa de enfriamiento y $Q_m$ sin definir</td>
+<td>Paso 7 (S7.1 y S7.2)</td>
+<td>A</td>
+<td>C8</td>
+<td>no aplica</td>
+</tr>
+<tr>
+<td>$T_\infty$ no reportada</td>
+<td>Paso 7 (S7.3)</td>
+<td>B</td>
+<td>$T_0$ = 300 K (C8)</td>
+<td>no aplica</td>
+</tr>
+<tr>
+<td>Factor difusivo de la Ec. 2.26 sin el cuadrado</td>
+<td>Paso 8 (S8.5)</td>
+<td>A</td>
+<td>C9</td>
+<td>no aplica</td>
+</tr>
+<tr>
+<td>Transformación indefinida con espesor fundido nulo</td>
+<td>Paso 8 (S8.2)</td>
+<td>B</td>
+<td>espesor inicial de una celda (C9)</td>
+<td>no aplica</td>
+</tr>
+<tr>
+<td>Malla sin $n_1$, $n_2$ ni orientación; $T_s$ sensible a la celda</td>
+<td>Paso 9 (S9.2 y S9.3)</td>
+<td>B</td>
+<td>C10</td>
+<td>$T_s$ máxima frente a la malla</td>
+</tr>
+<tr>
+<td>Validación sin fusión, fronteras móviles ni escala nanométrica</td>
+<td>Paso 10 (S10.2 y S10.3)</td>
+<td>B</td>
+<td>validación propia contra las Figs. 2.9 y 2.10 (capa 1)</td>
+<td>espesor fundido, $T_s$</td>
+</tr>
+<tr>
+<td>Diferencia de entalpía de Kemp no reportada</td>
+<td>Paso 10 (S10.5)</td>
+<td>B</td>
+<td>entalpía del bloque del material</td>
+<td>Fig. 2.7</td>
+</tr>
+<tr>
+<td>Inductancias del estudio paramétrico: totales, no externas</td>
+<td>Paso 11 (S11.2)</td>
+<td>B</td>
+<td>lectura de la Fig. 2.11</td>
+<td>no aplica</td>
+</tr>
+<tr>
+<td>Masa por pulso no reportada frente a la inductancia</td>
+<td>Paso 11 (S11.4)</td>
+<td>B</td>
+<td>integración del flujo másico</td>
+<td>masa por pulso del APPT de Pisa</td>
+</tr>
+<tr>
+<td>Liberación inmediata del monómero</td>
+<td>Pasos 0 y 6 (S0.8 y S6.2), Ec. 2.15</td>
+<td>C</td>
+<td>$\tau_{trans}$ y Da</td>
+<td>masa por pulso, acumulación</td>
+</tr>
+<tr>
+<td>Emisión de partículas</td>
+<td>Paso 0 (S0.10)</td>
+<td>C</td>
+<td>Da, $\tau_{ac}$, $\tau_{visc}$</td>
+<td>masa no vaporizada</td>
+</tr>
+<tr>
+<td>Retardo de ablación</td>
+<td>Paso 7 (S7.5)</td>
+<td>C</td>
+<td>$\tau_{quim}(T_s(t))$ frente a $\delta^2/a$</td>
+<td>ablación después del pulso</td>
+</tr>
+<tr>
+<td>Conducción no-Fourier</td>
+<td>Paso 0 (S0.12)</td>
+<td>C, resuelto</td>
+<td>$\tau_0$: despreciable para el arco</td>
+<td>no aplica</td>
+</tr>
+</tbody>
+</table></div></div></article><article class="paso" id="3-arquitectura-del-modelo-nuevo"><div class="paso-cab"><div class="eyebrow">Sección</div><h2>3. Arquitectura del modelo nuevo</h2><div class="aclara"><ol>
+<li><strong>Capa 1, Wu corregido:</strong> las ecuaciones de Wu con las correcciones C1 a Cn, verificadas contra sus propias figuras.</li>
+<li><strong>Capa 2, extensiones:</strong> una por cada vacío de tipo C, empezando por el balance de volátiles en el fundido,
+   $\partial \rho_v/\partial t + \nabla\cdot J_v = \rho/\tau_{quim}$, con liberación en la superficie controlada por $\tau_{trans}$.
+   El punto de entrada es el flujo másico del Paso 6 (Ecs. 2.14 a 2.15), donde Wu supone Da → 0.</li>
+<li><strong>Interfaz con la fuente:</strong> una sola entrada, el flujo $q''(t)$ en la superficie. Arco (este trabajo) o láser (trabajo futuro).</li>
+</ol></div></div></article><article class="paso" id="4-acople-por-separacion-de-variables"><div class="paso-cab"><div class="eyebrow">Sección</div><h2>4. Acople por separación de variables: dos caminos para combinar los τ</h2><div class="aclara"><p>El profesor Coral propone que el acople termine en una función de la forma $y(x,t) = X(x)~\Theta(t)$, cuya parte temporal contenga los dos regímenes del material a través de los tiempos característicos, escrita como una integral sobre una ventana de ancho τ. Propone además que los τ entren en el factor $A_p$ de $Q_p$: como $A_p$ es una frecuencia, puede reemplazarse por una frecuencia efectiva sin cambiar las unidades de $Q_p$ (W/m³), y ese término es la puerta por la que entra la física del material del PTFE (<code>03_fisica_material.md</code>).</p></div><div class="aclara"><p>Esta sección desarrolla esa propuesta para discutirla. Hay dos maneras de combinar dos tiempos característicos: en serie, cuando un proceso debe ocurrir después del otro, y en paralelo, cuando son dos vías para el mismo paso. Escribo las dos, con su significado físico, su efecto numérico sobre mi reproducción del modelo de Wu y el dominio donde cada una es correcta. Las cuentas están en <code>simulaciones/acople_tau.py</code>.</p></div></div><div class="colcab"><div>Ecuaciones</div><div>Valores, estado e interpretación</div></div><div class="fila"><div class="res"><p><strong>Separación de variables en la piel de reacción</strong></p>
+<p>Mido $x$ hacia el interior desde la superficie. Cerca de ella la temperatura cae linealmente, $T \approx T_s(t) - G~x$, y la exponencial de Arrhenius se puede linealizar alrededor de $T_s$:</p>
+<p>$$e^{-B_p/T(x,t)} \approx e^{-B_p/T_s(t)}~e^{-x/\delta_r}, \qquad \delta_r = \frac{T_s^2}{B_p~G}$$</p>
+<p>La generación de monómero queda, entonces, como el producto de una función de la posición por una función del tiempo:</p>
+<p>$$\dot\omega_v(x,t) \approx \underbrace{e^{-x/\delta_r}}_{X(x)} \cdot \underbrace{\rho_a~k\big(T_s(t)\big)}_{\text{parte temporal}}$$</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Término</th>
+<th>Expresión</th>
+<th>Qué es</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$X(x)$</td>
+<td>$e^{-x/\delta_r}$</td>
+<td>forma espacial: la piel de reacción</td>
+</tr>
+<tr>
+<td>$k(T_s)$</td>
+<td>$A_p~e^{-B_p/T_s(t)}$</td>
+<td>frecuencia de reacción en la superficie, s⁻¹</td>
+</tr>
+<tr>
+<td>$\Theta(t)$</td>
+<td>amplitud de los volátiles disueltos</td>
+<td>parte temporal de $\rho_v$, adimensional</td>
+</tr>
+<tr>
+<td>$\rho_v(x,t)$</td>
+<td>$\rho_a~X(x)~\Theta(t)$</td>
+<td>volátiles disueltos en la piel, kg/m³</td>
+</tr>
+</tbody>
+</table></div>
+<p>La separación no es exacta para la ecuación de calor completa, que es no lineal por las propiedades de la Tabla 2.1 y por la fuente de Arrhenius. Es una aproximación para el balance de volátiles dentro de la piel, y vale mientras $\delta_r$ cambie despacio frente al tiempo de transporte.</p></div><div class="nota"><p>En el modelo de Wu, la masa generada por unidad de área es la integral de la generación sobre el fundido; con la forma separable, esa integral es $\rho_a~k(T_s)~\delta_r$. Invertida, da el espesor efectivo de la piel a partir de mi simulación:</p>
+<p>$$\delta_{ef} = \frac{\dot m_{Wu}}{\rho_a(T_s)~k(T_s)}$$</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Instante</th>
+<th>$T_s$</th>
+<th>$\dot m_{Wu}$</th>
+<th>$\delta_{ef}$</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.5 µs</td>
+<td>1454 K</td>
+<td>97 kg/(m²·s)</td>
+<td>9.0 nm</td>
+</tr>
+<tr>
+<td>0.72 µs (máximo)</td>
+<td>1470 K</td>
+<td>156 kg/(m²·s)</td>
+<td>10.7 nm</td>
+</tr>
+<tr>
+<td>1.0 µs</td>
+<td>1441 K</td>
+<td>101 kg/(m²·s)</td>
+<td>11.9 nm</td>
+</tr>
+<tr>
+<td>2.0 µs</td>
+<td>1388 K</td>
+<td>36 kg/(m²·s)</td>
+<td>12.3 nm</td>
+</tr>
+</tbody>
+</table></div>
+<p>El espesor efectivo cambia poco durante el pulso, de 9 a 12 nm, lo que respalda la separación. Es, sin embargo, tres o cuatro veces mayor que los 3 nm que estimé en S9.3 y en <code>03</code>, sección 5, con el gradiente que impone el flujo total del arco. Como Da es proporcional a $\delta_r$, el umbral de Da = 1 sube de 0.4 a 1×10⁻⁹ m²/s a 1.6×10⁻⁹ m²/s. Es un hallazgo de esta sección; no he modificado <code>03</code> y lo dejo para revisarlo.</p></div></div><div class="fila"><div class="res"><p><strong>La función temporal: una integral de memoria</strong></p>
+<p><em>Paso 1.</em> Si los volátiles disueltos conservan la forma $X(x)$, el balance de la sección 4 de <code>03</code> integrado sobre la piel da una ecuación para la amplitud: se genera a la frecuencia $k$ y se pierde por transporte con el tiempo $\tau_{trans} = \delta_r^2/D_v$:</p>
+<p>$$\frac{d\Theta}{dt} = k\big(T_s(t)\big) - \frac{\Theta}{\tau_{trans}}$$</p>
+<p><em>Paso 2.</em> Con $\Theta(0) = 0$, su solución es la integral de Duhamel:</p>
+<p>$$\Theta(t) = \int_0^t k\big(T_s(t')\big)~e^{-(t-t')/\tau_{trans}}~dt'$$</p>
+<p><em>Paso 3.</em> El flujo másico que sale es la masa disuelta en la piel dividida por el tiempo de transporte:</p>
+<p>$$j_m(t) = \frac{\rho_a~\delta_r}{\tau_{trans}}~\Theta(t)$$</p>
+<p><em>Paso 4.</em> Si el transporte es instantáneo, $\tau_{trans} \to 0$, el núcleo de la integral se concentra en $t' = t$ y se recupera la Ec. 2.15 de Wu integrada sobre la piel:</p>
+<p>$$j_m(t) \to \rho_a~\delta_r~k\big(T_s(t)\big) = \dot m_{Wu}(t)$$</p>
+<p><em>Paso 5.</em> Si el transporte es lento frente al pulso, la exponencial vale casi uno y el flujo es proporcional a toda la masa generada hasta ese instante; al apagarse la reacción, decae como</p>
+<p>$$j_m(t) \propto e^{-t/\tau_{trans}}$$</p></div><div class="nota"><p>La integral contiene los dos regímenes sin imponerlos: el material los elige según el cociente entre $\tau_{trans}$ y la duración de la generación, que es el número de Damköhler de <code>03</code>. Esta es mi lectura de la "función de forma integral de cero a τ": el núcleo $e^{-(t-t')/\tau_{trans}}$ solo da peso a la historia de un intervalo de ancho $\tau_{trans}$ antes de cada instante, de modo que la integral actúa como una ventana de memoria de ese ancho. Si el profesor Coral piensa en otra forma, por ejemplo un promedio de $0$ a $\tau$ con límite superior fijo, la estructura cambia y conviene precisarlo.</p>
+<p>El Paso 5 es la parte nueva del acople: el decaimiento exponencial después del pulso es una ablación tardía que la cinética de Wu no produce, porque a 700 K $\tau_{quim}$ vale 2.6×10⁶ s (S7.5). En este modelo, la masa tardía no se genera tarde: se generó durante el pulso y sale tarde.</p></div></div><div class="fila"><div class="res"><p><strong>Camino A: tiempos en serie</strong></p>
+<p><img alt="Los dos caminos para combinar tiempos característicos" src="../animaciones/acople_caminos.svg" /></p>
+<p>Un elemento de polímero pierde su masa solo si primero reacciona y después el monómero sale. Los dos pasos son sucesivos, y el tiempo medio total es la suma de los tiempos:</p>
+<p>$$\tau = \tau_{quim} + \tau_{trans}$$</p>
+<p><em>Paso 6.</em> La frecuencia efectiva con que el polímero se convierte en gas liberado es</p>
+<p>$$k_{ef} = \frac{1}{\tau_{quim} + \tau_{trans}} = \frac{k}{1 + Da}, \qquad Da = \frac{\tau_{trans}}{\tau_{quim}}$$</p>
+<p><em>Paso 7.</em> En la forma de Coral, el factor preexponencial efectivo es</p>
+<p>$$A_{ef} = \frac{A_p}{1 + Da}$$</p>
+<p>El lugar donde entra importa. El calor de despolimerización se absorbe cuando el enlace se rompe, no cuando el monómero sale; en la ecuación de energía, el sumidero conserva la frecuencia química, y la frecuencia efectiva entra en el flujo másico:</p>
+<p>$$Q_p = -H_p~A_p~\rho_a~e^{-B_p/T} \quad \text{(W/m}^3\text{)}, \qquad \dot m = \int \frac{A_p}{1+Da}~\rho_a~e^{-B_p/T}~dx$$</p></div><div class="nota"><p>Los dos límites de $k_{ef}$ son los dos regímenes de <code>03</code>: con Da ≪ 1, $k_{ef} = k$ y la ablación la controla la química (Wu); con Da ≫ 1, $k_{ef} = 1/\tau_{trans}$ y la controla el transporte. La regla en serie tiene, además, una propiedad que funciona como prueba de consistencia: $k_{ef}$ nunca es mayor que la menor de las dos frecuencias.</p>
+<p>$k_{ef}$ no es, sin embargo, el límite estacionario de la integral de memoria. Con generación constante, la integral tiende a $j_m = \dot m_{Wu}$: en estado estacionario todo lo generado termina saliendo, y el transporte solo introduce un retraso. $k_{ef}$ describe otra cosa, la frecuencia con que un elemento recorre las dos etapas. Por eso las dos formas del camino en serie no son equivalentes, y la diferencia está en qué le ocurre al monómero en tránsito:</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Forma</th>
+<th>Supuesto sobre el monómero en tránsito</th>
+<th>Masa liberada como gas por pulso</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>integral de memoria (Pasos 1 a 3)</td>
+<td>permanece disuelto y sale después por difusión</td>
+<td>80.3 µg para todo $D_v$ mientras exista fundido</td>
+</tr>
+<tr>
+<td>compacta, $A_{ef} = A_p/(1+Da)$</td>
+<td>la fracción $Da/(1+Da)$ no sale como gas en ese paso</td>
+<td>73, 45, 13 y 2 µg para $D_v$ = 10⁻⁸, 10⁻⁹, 10⁻¹⁰ y 10⁻¹¹ m²/s</td>
+</tr>
+</tbody>
+</table></div>
+<p>La forma compacta no conserva la masa por sí sola: lo que no sale como gas debe contabilizarse en otra parte, como masa atrapada que sale después o como fragmentos. Si se adopta, hay que cerrar ese balance. La integral de memoria lo conserva por construcción y es la que uso en la comparación numérica.</p>
+<p>Si $Da$ se escribiera dentro de $Q_p$, el modelo dejaría de retirar el calor de los enlaces que se rompen sin liberar masa de inmediato, y el balance de energía de la Ec. 2.10 dejaría de cerrar. Por eso propongo separar la frecuencia química, que va en la energía, de la efectiva, que va en la masa.</p></div></div><div class="fila"><div class="res"><p><strong>Camino B: frecuencias en paralelo</strong></p>
+<p>Cuando dos procesos son vías alternativas para el mismo paso, cada uno basta por sí solo y las frecuencias se suman:</p>
+<p>$$\frac{1}{\tau} = \frac{1}{\tau_1} + \frac{1}{\tau_2}$$</p>
+<p><em>Paso 8.</em> Aplicada a la reacción y al transporte, esta regla da</p>
+<p>$$k_{ef} = k + \frac{1}{\tau_{trans}}, \qquad A_{ef} = A_p + \frac{e^{B_p/T}}{\tau_{trans}}$$</p>
+<p><em>Paso 9.</em> El flujo másico resulta</p>
+<p>$$j_m = \dot m_{Wu}(t) + \frac{\rho_a~\delta_r}{\tau_{trans}}$$</p>
+<p>El segundo término retira masa aunque la reacción esté apagada.</p>
+<p>En el PTFE hay dos lugares donde la regla en paralelo sí es la correcta. El primero es la generación con dos canales de escisión: el C–C, dominante, y el C–F, que el marco teórico señala como activo a alta intensidad. Cualquiera de los dos inicia la degradación, y sus frecuencias se suman dentro de $A$:</p>
+<p>$$k = A_{CC}~e^{-B_{CC}/T} + A_{CF}~e^{-B_{CF}/T}$$</p>
+<p>El segundo es la liberación con dos vías: la difusión del monómero disuelto y el estallido de burbujas cuando el fundido se sobresatura.</p>
+<p>$$\frac{1}{\tau_{lib}} = \frac{1}{\tau_{dif}} + \frac{1}{\tau_{burb}}$$</p></div><div class="nota"><p>Aplicada a la secuencia generación y salida, la regla en paralelo no es física: el término $\rho_a \delta_r/\tau_{trans}$ no depende de la temperatura ni de la reacción, y retira polímero que nunca se despolimerizó. Con $D_v$ = 10⁻⁹ m²/s, la masa por pulso pasa de 80 µg a 1160 µg, y el flujo no se anula mientras haya fundido.</p>
+<p>La regla en paralelo es, en cambio, la que corresponde a la idea de incorporar la física de los enlaces en $A$. La sección 1 de <code>03</code> da $D^\circ_{CC}$ = 409.2 kJ/mol y $D^\circ_{CF}$ = 530.5 kJ/mol; si las energías de activación de los dos canales guardaran una diferencia del orden de la de las entalpías de enlace, 121 kJ/mol, el canal C–F sería unas 10⁴ veces más lento a 1440 K y solo pesaría a temperaturas mayores. Esa diferencia es una inferencia mía, porque $D^\circ \neq E_a$; el canal C–F, además, no produce monómero sino radicales y flúor atómico, de modo que su masa y su entalpía son distintas.</p>
+<p>Las dos vías de liberación conectan con el límite del modelo separable: con Da ≫ 1, la masa disuelta supera la que la piel puede contener ($\rho_v/\rho_a$ llega a 5 y a 8 en la tabla de la comparación numérica). Ese exceso indica que la difusión sola ya no basta y que se activa la vía de las burbujas, en paralelo con la difusión.</p></div></div><div class="fila"><div class="res"><p><strong>Comparación numérica</strong></p>
+<p>Comparo los dos caminos con la historia de mi reproducción del modelo de Wu: convenciones D-2, correcciones C5 y C6, celdas de 8 nm y $R_r$ = 0. Con ella, $T_s$ máxima es 1470 K, el flujo másico máximo es 156 kg/(m²·s) a 0.72 µs y la masa por pulso es 80.3 µg sobre 6.75 cm². Uso $\delta_{ef}$ = 10.7 nm y los cuatro valores del intervalo de $D_v$ de <code>03</code>. El camino en serie se integra de forma exacta por tramos (Pasos 1 a 3); el camino en paralelo, con el Paso 9 mientras existe fundido, hasta 12.26 µs.</p>
+<p><img alt="Flujo másico que sale frente al tiempo: Wu frente a los dos caminos" src="../animaciones/acople_flujo.svg" /></p></div><div class="nota"><div class="tabla"><table>
+<thead>
+<tr>
+<th>$D_v$ [m²/s]</th>
+<th>$\tau_{trans}$</th>
+<th>Da</th>
+<th>$j_m$ máximo [kg/(m²·s)]</th>
+<th>mitad de la masa</th>
+<th>liberada antes de resolidificar</th>
+<th>atrapada</th>
+<th>$\rho_v/\rho_a$ máximo</th>
+<th>paralelo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Wu</td>
+<td>0</td>
+<td>0</td>
+<td>156 a 0.72 µs</td>
+<td>0.90 µs</td>
+<td>80.3 µg</td>
+<td>0</td>
+<td>0</td>
+<td>no aplica</td>
+</tr>
+<tr>
+<td>10⁻⁸</td>
+<td>11.5 ns</td>
+<td>0.16</td>
+<td>156 a 0.74 µs</td>
+<td>0.90 µs</td>
+<td>80.3 µg</td>
+<td>0</td>
+<td>0.16</td>
+<td>10 870 µg</td>
+</tr>
+<tr>
+<td>10⁻⁹</td>
+<td>0.115 µs</td>
+<td>1.6</td>
+<td>143 a 0.85 µs</td>
+<td>1.01 µs</td>
+<td>80.3 µg</td>
+<td>0</td>
+<td>1.5</td>
+<td>1160 µg</td>
+</tr>
+<tr>
+<td>10⁻¹⁰</td>
+<td>1.15 µs</td>
+<td>16</td>
+<td>53 a 1.14 µs</td>
+<td>2.07 µs</td>
+<td>80.3 µg</td>
+<td>0.01 µg</td>
+<td>5.3</td>
+<td>188 µg</td>
+</tr>
+<tr>
+<td>10⁻¹¹</td>
+<td>11.5 µs</td>
+<td>160</td>
+<td>8.4 a 3.64 µs</td>
+<td>9.16 µs</td>
+<td>49.1 µg</td>
+<td>31.2 µg</td>
+<td>7.9</td>
+<td>91 µg</td>
+</tr>
+</tbody>
+</table></div>
+<p>En serie, la masa total no cambia mientras el fundido exista el tiempo suficiente: el transporte retrasa la salida y aplana el máximo, pero no la impide. Con $D_v$ = 10⁻¹⁰ m²/s, el máximo cae a un tercio y la mitad de la masa sale a 2.07 µs en lugar de 0.90 µs. Con $D_v$ = 10⁻¹¹ m²/s, 31 de los 80 µg siguen disueltos cuando el fundido se resolidifica: quedan atrapados o salen después, por la vía de burbujas o como fragmentos. La fracción, 39 %, cae en el intervalo de 40 % a 50 % de masa tardía de Spanjers et al. (1998); es una coincidencia numérica, no una validación.</p>
+<p>En paralelo, la masa crece sin límite físico al aumentar $D_v$, lo que confirma que esa regla no corresponde a la secuencia generación y salida.</p></div></div><div class="fila"><div class="res"><p><strong>Lo que propongo y lo que hay que decidir</strong></p>
+<p>Los dos caminos no compiten: se combinan. Dentro de cada etapa, las vías alternativas se suman en paralelo; entre etapas sucesivas, los tiempos se suman en serie:</p>
+<p>$$\tau_{total} = \underbrace{\frac{1}{k_{CC} + k_{CF}}}_{\text{generación, en paralelo}} + \underbrace{\left(\frac{1}{\tau_{dif}} + \frac{1}{\tau_{burb}}\right)^{-1}}_{\text{liberación, en paralelo}}$$</p>
+<p>En la ecuación de energía, el sumidero lleva la física de los enlaces con las frecuencias químicas de cada canal:</p>
+<p>$$Q_p = -\rho_a \sum_i H_{p,i}~A_i~e^{-B_i/T} \quad \text{(W/m}^3\text{)}$$</p>
+<p>y el flujo másico sale de la integral de memoria con el tiempo de liberación $\tau_{lib}$.</p></div><div class="nota"><div class="tabla"><table>
+<thead>
+<tr>
+<th>Pregunta para la reunión</th>
+<th>Opciones</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>¿Qué es el "τ cinético"?</td>
+<td>el transporte, $\tau_{trans}$ (regla en serie), u otro canal de reacción (regla en paralelo)</td>
+</tr>
+<tr>
+<td>¿Dónde entra la frecuencia efectiva?</td>
+<td>solo en el flujo másico (mi propuesta) o también en $Q_p$</td>
+</tr>
+<tr>
+<td>¿Integral de memoria o forma compacta?</td>
+<td>la primera conserva la masa (80 µg, retrasada); la segunda da de 2 a 73 µg de gas y exige explicar el resto</td>
+</tr>
+<tr>
+<td>¿Qué significa la integral de 0 a τ?</td>
+<td>ventana de memoria con núcleo exponencial (Duhamel) o promedio con límite fijo</td>
+</tr>
+<tr>
+<td>¿Qué es $y(x,t)$?</td>
+<td>los volátiles disueltos $\rho_v$, la temperatura o la masa ablacionada</td>
+</tr>
+<tr>
+<td>¿Qué hacer con $\rho_v/\rho_a \gt  1$?</td>
+<td>saturación y vía de burbujas en paralelo, o un límite de validez del modelo</td>
+</tr>
+</tbody>
+</table></div>
+<p>La separación de variables y la integral de memoria son el núcleo matemático del acople: transforman la capa 2 de la sección 3 en una sola ecuación ordinaria para $\Theta(t)$, alimentada por la temperatura superficial que entrega la capa 1. Todo lo que el modelo no sabe del material queda concentrado en dos tiempos, $\tau_{quim}$ y $\tau_{trans}$, y en la regla con que se combinan.</p></div></div><div class="resultado"><div><b class="etq">Síntesis</b><div class="valor"><p>La forma separable $X(x)~\Theta(t)$ sale de linealizar Arrhenius en la piel de reacción, con un espesor efectivo de unos 11 nm. La parte temporal es una integral de memoria que recupera a Wu cuando el transporte es rápido y produce ablación tardía cuando es lento. Los tiempos de pasos sucesivos se suman en serie, $k_{ef} = k/(1+Da)$, y las vías alternativas, en paralelo. La forma compacta en serie no conserva la masa por sí sola y la integral de memoria sí; aplicada a la secuencia generación y salida, la regla en paralelo multiplica la masa por pulso hasta por 135.</p></div></div><div class="sig"><b class="etq">Vacío que cierra</b><p>Propone la forma matemática de la capa 2 para "Liberación inmediata del monómero" (S0.8 y S6.2) y "Retardo de ablación" (S7.5), ambos de tipo C, y conecta "Emisión de partículas" (S0.10) con la vía de burbujas. Queda pendiente de la discusión con el profesor Coral.</p></div></div></article><article class="paso" id="5-validacion"><div class="paso-cab"><div class="eyebrow">Sección</div><h2>5. Validación</h2><div class="aclara"><p>Con el APPT de Pisa (Agüero et al., 2025): reemplazar su ablación electromagnética (ṁ ∝ μ₀I²/U_crit) por el modelo de la capa 2 y
+comparar con la masa por pulso medida (~22 µg) y con V(t) e I(t). Los datos de Pisa no se suben al repositorio sin autorización.</p></div></div></article>
+</main>
+</body>
+</html>

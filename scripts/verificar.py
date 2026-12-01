@@ -10,9 +10,9 @@ import hashlib, json, os, re, subprocess, sys, fnmatch
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REF = os.path.join(RAIZ, "contexto", "verificacion_referencia.json")
-DOCS = {"modelo_wu": "docs/modelo_wu", "correcciones": "docs/correcciones", "fisica_material": "docs/03_fisica_material.md"}
-MONO = {"modelo_wu": "docs/01_modelo_wu.md", "correcciones": "docs/02_correcciones.md", "fisica_material": "docs/03_fisica_material.md"}
-PAGINAS = ["paginas/modelo_wu.html", "paginas/correcciones.html", "paginas/fisica_material.html", "index.html"]
+DOCS = {"modelo_wu": "docs/modelo_wu", "correcciones": "docs/correcciones", "fisica_material": "docs/03_fisica_material.md", "acople": "docs/04_acople.md"}
+MONO = {"modelo_wu": "docs/01_modelo_wu.md", "correcciones": "docs/02_correcciones.md", "fisica_material": "docs/03_fisica_material.md", "acople": "docs/04_acople.md"}
+PAGINAS = ["paginas/modelo_wu.html", "paginas/correcciones.html", "paginas/fisica_material.html", "paginas/acople.html", "index.html"]
 
 
 def ruta(p): return os.path.join(RAIZ, p)

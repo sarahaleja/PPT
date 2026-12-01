@@ -59,7 +59,7 @@ def decorar(h):
     h = re.sub(r'<a href="([^"]+)">(Ver (?:corrección|simulación)[^<]*)</a>',
                r'<a class="boton" href="\1">\2</a>', h)
     # enlaces entre documentos: apuntan a la página generada, no al .md
-    h = h.replace('href="02_correcciones.md', 'href="correcciones.html').replace('href="01_modelo_wu.md', 'href="modelo_wu.html').replace('href="03_fisica_material.md', 'href="fisica_material.html')
+    h = h.replace('href="02_correcciones.md', 'href="correcciones.html').replace('href="01_modelo_wu.md', 'href="modelo_wu.html').replace('href="03_fisica_material.md', 'href="fisica_material.html').replace('href="04_acople.md', 'href="acople.html')
     # animaciones: una imagen ../animaciones/NOMBRE.svg se reemplaza por NOMBRE.html si existe
     def animar(m):
         frag = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "animaciones", m.group(1) + ".html")
@@ -127,7 +127,7 @@ for sec in secciones:
         if eyebrow.startswith("C"):
             ident, eyebrow = eyebrow.lower(), "Corrección " + eyebrow
     else:
-        eyebrow, h2 = ("Sección" if "fisica_material" in sys.argv[2] else "Datos de entrada"), titulo
+        eyebrow, h2 = ("Sección" if re.search("fisica_material|acople", sys.argv[2]) else "Datos de entrada"), titulo
     # Cada fila del paso es un bloque "### Título" con dos subsecciones:
     # "#### Ecuaciones de partida" (columna izquierda) y "#### Estado y análisis" (derecha).
     # El cierre del paso es la cita final "> **Resultado ...".
@@ -157,8 +157,8 @@ for sec in secciones:
             izq, der = contenido.strip(), ""
         filas.append(fila(f"**{nombre.strip()}**\n\n{izq}", der))
     num = eyebrow.split()[-1] if m else "P"
-    out.append(f'<article class="paso" id="{ident}"><div class="paso-cab"><div class="eyebrow">{eyebrow}</div><h2>{html.escape(h2)}</h2>{"".join(cab)}</div>'
-               f'<div class="colcab"><div>{etiquetas[0]}</div><div>{etiquetas[1]}</div></div>{"".join(filas)}{resultado(despues)}</article>')
+    out.append(f'<article class="paso" id="{ident}"><div class="paso-cab"><div class="eyebrow">{eyebrow}</div><h2>{html.escape(h2)}</h2>{"".join(cab)}</div>' +
+               (f'<div class="colcab"><div>{etiquetas[0]}</div><div>{etiquetas[1]}</div></div>' if filas else "") + f'{"".join(filas)}{resultado(despues)}</article>')
 
 # --- cabecera del documento ---
 cab_lineas = cabecera.strip().splitlines()
@@ -167,8 +167,8 @@ nombre_tab = re.split(r"[—:]", titulo_doc)[0].strip() + " · PPT"
 intro_md = "\n".join(l for l in cab_lineas[1:] if not l.startswith("Ecuaciones:") and not l.startswith("**Versión web"))
 
 extra_css = ""
-if "fisica_material" in sys.argv[2]:
-    # física del material: columna de ecuaciones (blanca) más ancha y bloques más holgados
+if re.search("fisica_material|acople", sys.argv[2]):
+    # física del material y acople: columna de ecuaciones (blanca) más ancha y bloques más holgados
     extra_css = """
 @media (min-width: 781px) {
   .colcab, .fila, .resultado { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
@@ -178,6 +178,7 @@ if "fisica_material" in sys.argv[2]:
 .nota table { font-size: .86rem; }
 .colcab div { padding: 10px 32px; }
 .resultado > div { padding: 24px 32px; }
+.aclara:has(table) { max-width: none; }
 """
 
 pagina = f"""<!doctype html>
@@ -195,7 +196,7 @@ window.MathJax = {{ tex: {{ inlineMath: [['$', '$']], displayMath: [['$$', '$$']
 <body>
 <main class="doc">
 <header class="intro">
-  <div class="eyebrow">{"PPT · Física del material del PTFE" if "fisica_material" in sys.argv[2] else "PPT · Modelo de ablación del PTFE · Wu et al. (2025)"}</div>
+  <div class="eyebrow">{"PPT · Física del material del PTFE" if "fisica_material" in sys.argv[2] else "PPT · Acople del modelo de Wu con el material" if "acople" in sys.argv[2] else "PPT · Modelo de ablación del PTFE · Wu et al. (2025)"}</div>
   <h1>{html.escape(titulo_doc)}</h1>
   {md2h(intro_md)}
 </header>
