@@ -60,8 +60,10 @@ def main():
               f"{lib:9.1f}   {atr:9.2f}   {(M / (ra * delta)).max():10.3g}   {tr(jp, t) * AREA * 1e9:12.4g}   {tr(jc, t) * AREA * 1e9:10.2f}")
         cols[f"serie_{D:.0e}"] = j
         cols[f"paralelo_{D:.0e}"] = jp
+        cols[f"compacta_{D:.0e}"] = jc
+        cols[f"theta_{D:.0e}"] = M / (ra * delta)        # monómero disuelto en la piel, rho_v/rho_a
     sel = t <= 6e-6                                       # la figura muestra los primeros 6 µs
-    np.savetxt(os.path.join(AQUI, "acople_tau.csv"), np.column_stack([cols[c][sel] for c in cols])[::4],
+    np.savetxt(os.path.join(AQUI, "acople_tau.csv"), np.column_stack([cols[c][sel] for c in cols])[::2],
                delimiter=",", header=",".join(cols), comments="", fmt="%.6g")
 
 

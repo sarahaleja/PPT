@@ -30,19 +30,19 @@ Leer por rango: `sed -n 'A,Bp' archivo` o Read con offset. Las líneas son las d
 | `docs/correcciones/c09.md` | 1 | 30 | C9: Ecuación transformada del fundido |
 | `docs/correcciones/c10.md` | 1 | 31 | C10: Orientación y resolución de la malla (corrección propuesta) |
 | `docs/correcciones/zz_referencias.md` | 1 | 5 | Referencias |
-| `docs/03_fisica_material.md` | 7 | 577 | 1. Estabilidad molecular |
-| `docs/03_fisica_material.md` | 103 | 577 | 2. Conformación, estructura cristalina y densidad |
-| `docs/03_fisica_material.md` | 198 | 577 | 3. Propiedades térmicas y mecánicas, y su rango de validez |
-| `docs/03_fisica_material.md` | 266 | 577 | 4. Del enlace roto a la masa perdida: los relojes del material |
-| `docs/03_fisica_material.md` | 403 | 577 | 5. Número de Damköhler en la piel de reacción |
-| `docs/03_fisica_material.md` | 524 | 577 | 6. Mapa de regímenes |
-| `docs/03_fisica_material.md` | 554 | 577 | Resumen de pendientes del bloque |
-| `docs/03_fisica_material.md` | 568 | 577 | Referencias |
-| `docs/04_acople.md` | 8 | 254 | 1. Tipos de vacío |
-| `docs/04_acople.md` | 16 | 254 | 2. Vacíos identificados |
-| `docs/04_acople.md` | 47 | 254 | 3. Arquitectura del modelo nuevo |
-| `docs/04_acople.md` | 55 | 254 | 4. Acople por separación de variables: dos caminos para combinar los τ |
-| `docs/04_acople.md` | 251 | 254 | 5. Validación |
+| `docs/03_fisica_material.md` | 7 | 585 | 1. Estabilidad molecular |
+| `docs/03_fisica_material.md` | 105 | 585 | 2. Conformación, estructura cristalina y densidad |
+| `docs/03_fisica_material.md` | 202 | 585 | 3. Propiedades térmicas y mecánicas, y su rango de validez |
+| `docs/03_fisica_material.md` | 270 | 585 | 4. Del enlace roto a la masa perdida: los relojes del material |
+| `docs/03_fisica_material.md` | 409 | 585 | 5. Número de Damköhler en la piel de reacción |
+| `docs/03_fisica_material.md` | 532 | 585 | 6. Mapa de regímenes |
+| `docs/03_fisica_material.md` | 562 | 585 | Resumen de pendientes del bloque |
+| `docs/03_fisica_material.md` | 576 | 585 | Referencias |
+| `docs/04_acople.md` | 8 | 256 | 1. Tipos de vacío |
+| `docs/04_acople.md` | 16 | 256 | 2. Vacíos identificados |
+| `docs/04_acople.md` | 47 | 256 | 3. Arquitectura del modelo nuevo |
+| `docs/04_acople.md` | 55 | 256 | 4. Acople por separación de variables: dos caminos para combinar los τ |
+| `docs/04_acople.md` | 253 | 256 | 5. Validación |
 
 ## Observaciones
 
@@ -215,7 +215,13 @@ Leer por rango: `sed -n 'A,Bp' archivo` o Read con offset. Las líneas son las d
 | `paso10_validacion.ipynb` | `docs/modelo_wu/paso10.md:119` |
 | `paso11_inductancia` | `docs/modelo_wu/paso11.md:9` |
 | `paso11_resultados.ipynb` | `docs/modelo_wu/paso11.md:82` |
-| `fisica_relojes` | `docs/03_fisica_material.md:372` |
-| `fisica_regimenes` | `docs/03_fisica_material.md:536` |
+| `fisica_material.ipynb` | `docs/03_fisica_material.md:99` |
+| `fisica_material.ipynb` | `docs/03_fisica_material.md:196` |
+| `fisica_relojes` | `docs/03_fisica_material.md:376` |
+| `fisica_material.ipynb` | `docs/03_fisica_material.md:403` |
+| `fisica_material.ipynb` | `docs/03_fisica_material.md:526` |
+| `fisica_regimenes` | `docs/03_fisica_material.md:544` |
+| `acople_tau.ipynb` | `docs/04_acople.md:59` |
 | `acople_caminos` | `docs/04_acople.md:131` |
 | `acople_flujo` | `docs/04_acople.md:204` |
+| `acople_tau.ipynb` | `docs/04_acople.md:247` |

@@ -56,7 +56,7 @@ Cómo se cierran los vacíos que deja la auditoría del modelo de Wu (`01_modelo
 
 El profesor Coral propone que el acople termine en una función de la forma $y(x,t) = X(x)~\Theta(t)$, cuya parte temporal contenga los dos regímenes del material a través de los tiempos característicos, escrita como una integral sobre una ventana de ancho τ. Propone además que los τ entren en el factor $A_p$ de $Q_p$: como $A_p$ es una frecuencia, puede reemplazarse por una frecuencia efectiva sin cambiar las unidades de $Q_p$ (W/m³), y ese término es la puerta por la que entra la física del material del PTFE (`03_fisica_material.md`).
 
-Esta sección desarrolla esa propuesta para discutirla. Hay dos maneras de combinar dos tiempos característicos: en serie, cuando un proceso debe ocurrir después del otro, y en paralelo, cuando son dos vías para el mismo paso. Escribo las dos, con su significado físico, su efecto numérico sobre mi reproducción del modelo de Wu y el dominio donde cada una es correcta. Las cuentas están en `simulaciones/acople_tau.py`.
+Esta sección desarrolla esa propuesta para discutirla. Hay dos maneras de combinar dos tiempos característicos: en serie, cuando un proceso debe ocurrir después del otro, y en paralelo, cuando son dos vías para el mismo paso. Escribo las dos, con su significado físico, su efecto numérico sobre mi reproducción del modelo de Wu y el dominio donde cada una es correcta. Las cuentas están en `simulaciones/acople_tau.py` y en su notebook, `simulaciones/acople_tau.ipynb`.
 
 ### Separación de variables en la piel de reacción
 
@@ -243,6 +243,8 @@ y el flujo másico sale de la integral de memoria con el tiempo de liberación $
 | ¿Qué hacer con $\rho_v/\rho_a > 1$? | saturación y vía de burbujas en paralelo, o un límite de validez del modelo |
 
 La separación de variables y la integral de memoria son el núcleo matemático del acople: transforman la capa 2 de la sección 3 en una sola ecuación ordinaria para $\Theta(t)$, alimentada por la temperatura superficial que entrega la capa 1. Todo lo que el modelo no sabe del material queda concentrado en dos tiempos, $\tau_{quim}$ y $\tau_{trans}$, y en la regla con que se combinan.
+
+[Ver simulación del acople](https://colab.research.google.com/github/sarahaleja/PPT/blob/main/simulaciones/acople_tau.ipynb)
 
 > **Síntesis de la sección 4:** La forma separable $X(x)~\Theta(t)$ sale de linealizar Arrhenius en la piel de reacción, con un espesor efectivo de unos 11 nm. La parte temporal es una integral de memoria que recupera a Wu cuando el transporte es rápido y produce ablación tardía cuando es lento. Los tiempos de pasos sucesivos se suman en serie, $k_{ef} = k/(1+Da)$, y las vías alternativas, en paralelo. La forma compacta en serie no conserva la masa por sí sola y la integral de memoria sí; aplicada a la secuencia generación y salida, la regla en paralelo multiplica la masa por pulso hasta por 135.
 >

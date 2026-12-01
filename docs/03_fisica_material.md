@@ -96,6 +96,8 @@ La fila de Siegle y Madorsky del borrador anterior era incoherente consigo misma
 
 La lección física de esta sección es que romper un enlace no equivale a perder masa. La escisión modifica la conectividad, la despropagación fragmenta la cadena y solo la liberación del fragmento hacia el entorno transfiere masa. El modelo de Wu identifica las tres etapas, porque cuenta como ablacionada toda la masa que reacciona (S6.2); la sección 4 las separa.
 
+[Ver simulación del bloque del material](https://colab.research.google.com/github/sarahaleja/PPT/blob/main/simulaciones/fisica_material.ipynb)
+
 > **Síntesis de la sección 1:** El enlace C–C, con 409.2 kJ/mol en el compuesto modelo, es un 30 % más débil que el C–F; la energía de activación de Wu, 347.3 kJ/mol, es compatible con la escisión del esqueleto, y la entalpía de despolimerización es un balance neto entre un enlace σ roto y un enlace π formado.
 >
 > **Vacío que cierra:** Ninguno de la tabla de `04_acople.md` directamente. Ancla $B_p$ y $H_p$ a una referencia molecular (S1.9 y S1.10, consistentes) y prepara la distinción entre generación y liberación de volátiles de la sección 4.
@@ -190,6 +192,8 @@ La ecuación muestra el problema: $X_c$ depende de la densidad de la fase amorfa
 El déficit de 5.78 % agrupa dos causas, la fase amorfa y la porosidad, y no equivale directamente a la fracción amorfa. El intervalo de 0.59 a 0.63 que figuraba en el borrador anterior no se reproduce sin declarar $\rho_{am}$, y no tengo el cálculo que lo originó; lo dejo como pendiente.
 
 La densidad medida resuelve la pregunta de S1.5. La recesión convierte masa ablacionada en longitud de barra consumida, y esa longitud se mide sobre el material inicial; la densidad que le corresponde es la del PTFE real a la temperatura inicial. La medición de Rae y Brown, 2168.9 kg/m³, coincide con $\rho_c(298)$ de la Tabla 2.1 dentro del 0.1 %, mientras que 1933 kg/m³ no corresponde ni al cristal, ni al material real, ni a ningún estado de la tabla. La corrección C1 queda así anclada a una medición independiente y no solo a la coherencia interna de la tabla.
+
+[Ver simulación del bloque del material](https://colab.research.google.com/github/sarahaleja/PPT/blob/main/simulaciones/fisica_material.ipynb)
 
 > **Síntesis de la sección 2:** La repulsión entre átomos de flúor tuerce la cadena en una hélice 15/7; su empaquetamiento hexagonal da un cristal de 2302 kg/m³, y el material real, medido en 2168.9 kg/m³, es un 5.78 % menos denso por la fase amorfa y los poros.
 >
@@ -396,6 +400,8 @@ La tercera es la decisiva: de los relojes que comparten la ventana del pulso, $\
 
 La misma jerarquía precisa S7.5. A 700 K, $\tau_{quim}$ es de 2.6×10⁶ s: después de la descarga ya no se genera monómero. Una pérdida de masa tardía solo puede provenir, entonces, de volátiles generados durante el pulso que no salieron a tiempo y quedaron atrapados en el fundido. Esa acumulación exige que el transporte controle la liberación, es decir, Da > 1. Es una inferencia mía que conecta el retardo de ablación con el régimen de la piel.
 
+[Ver simulación del bloque del material](https://colab.research.google.com/github/sarahaleja/PPT/blob/main/simulaciones/fisica_material.ipynb)
+
 > **Síntesis de la sección 4:** $\tau_{0,s}$ = 1.90×10⁻¹³ s y $\tau_{0,f}$ ≈ 7.6×10⁻¹³ s (estimado, entre 10⁻¹³ y 2×10⁻¹² s) confirman que Fourier basta para el arco. En la ventana del pulso compiten la difusión del calor, la generación de monómero y su salida; solo la salida carece de dato.
 >
 > **Vacío que cierra:** "Conducción no-Fourier", Paso 0 (S0.12), tipo C, confirmado como resuelto con $\tau_{0,s}$ corregido y todo el intervalo de $\tau_{0,f}$. "Retardo de ablación", Paso 7 (S7.5), tipo C: el reloj químico descarta la generación tardía y reduce la ablación tardía a la liberación de volátiles atrapados. "Emisión de partículas", Paso 0 (S0.10), tipo C, de forma parcial: descarta el confinamiento de esfuerzos y establece que el fundido responde como sólido.
@@ -516,6 +522,8 @@ Con $D_v$ alto, Da ≪ 1: el monómero recorre los 3 nm de la piel en menos de u
 Con $D_v$ bajo, Da ≫ 1: el monómero generado no alcanza a salir mientras el material cruza la piel. La fracción de volátiles disueltos crece hasta el orden de la unidad, y la salida de masa queda limitada por la difusión, de modo que $j_m$ es menor que la integral de $\dot\omega_v$. El monómero atrapado está, además, enormemente sobresaturado: a más de 1200 K su presión de equilibrio supera en mucho la del entorno. Mi inferencia es que la acumulación termina en nucleación de burbujas en el fundido y en la eyección de fragmentos de un material que responde como sólido (sección 4). Esa es una vía física hacia la masa no vaporizada y hacia la pérdida de masa después del pulso, los dos mecanismos que el modelo de Wu no contiene (S0.10 y S7.5). La afirmación es cualitativa; la capa 2 del modelo de `04_acople.md` es la que debe cuantificarla.
 
 El régimen intermedio, Da ≈ 1, es el más probable con la información actual y también el que menos admite simplificaciones: ni la liberación inmediata ni la acumulación completa describen el proceso, y el balance de volátiles debe resolverse explícitamente.
+
+[Ver simulación del bloque del material](https://colab.research.google.com/github/sarahaleja/PPT/blob/main/simulaciones/fisica_material.ipynb)
 
 > **Síntesis de la sección 5:** $Da = (a_a/D_v)~\varepsilon$, con $\varepsilon$ = 0.029 a 1440 K, no depende de la intensidad de la fuente. El umbral está en $D_v^*$ ≈ 0.4 a 1×10⁻⁹ m²/s, en el centro del intervalo plausible, de modo que el régimen pasa del control por transporte (Da ≈ 100) al control químico (Da ≈ 0.1) dentro de la incertidumbre actual.
 >

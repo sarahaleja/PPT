@@ -121,3 +121,161 @@ if __name__ == "__main__":
         with open(os.path.join(AQUI, nombre), "w", encoding="utf-8") as fh:
             fh.write(f())
         print("escrito", nombre)
+
+
+def flujo_animado():
+    """Fragmento interactivo que reemplaza acople_flujo.svg en la página: el flujo que sale avanza en el tiempo, la piel
+    muestra la reacción y el monómero disuelto, y las partículas de gas salen al ritmo de j_m."""
+    import json
+    with open(DATOS, encoding="utf-8") as fh:
+        filas = list(csv.DictReader(fh))
+    col = {k: [float(f[k]) for f in filas] for k in filas[0]}
+    t = col["t_us"]
+    area = 6.75e-4
+
+    def acumulada(serie):                                 # masa liberada hasta cada instante, µg
+        a, s = [0.0], 0.0
+        for n in range(1, len(t)):
+            s += 0.5 * (serie[n] + serie[n - 1]) * (t[n] - t[n - 1]) * 1e-6 * area * 1e9
+            a.append(s)
+        return a
+
+    r3 = lambda v: [float(f"{x:.4g}") for x in v]
+    datos = {"t": r3(t), "wu": r3(col["wu"]), "cwu": r3(acumulada(col["wu"])), "s": {}}
+    for D in ("1e-08", "1e-09", "1e-10", "1e-11"):
+        datos["s"][D] = {c: r3(col[f"{c}_{D}"]) for c in ("serie", "compacta", "paralelo", "theta")}
+        for c in ("serie", "compacta", "paralelo"):
+            datos["s"][D]["c" + c] = r3(acumulada(col[f"{c}_{D}"]))
+    gx0, gx1, gy0, gy1, tmax, ymax = 62, 500, 44, 236, 6.0, 260.0
+    px = lambda v: gx0 + v / tmax * (gx1 - gx0)
+    py = lambda v: gy1 - min(v, ymax) / ymax * (gy1 - gy0)
+    s = [f'<svg class="ac1-svg" viewBox="0 0 {W} 470" role="img" xmlns="http://www.w3.org/2000/svg" '
+         'aria-label="Animación del acople: el flujo másico que sale de la superficie avanza en el tiempo para el camino y el coeficiente de '
+         'difusión elegidos; la piel de reacción muestra la reacción y el monómero disuelto, y las partículas de gas salen al ritmo del flujo.">',
+         ESTILO, '<rect width="100%" height="100%" fill="#ffffff"/>',
+         T(20, 22, "Flujo másico que sale, j_{m}(t), y estado de la piel de reacción", "t n")]
+    for v in (50, 100, 150, 200, 250):
+        s.append(f'<line x1="{gx0}" y1="{py(v):.1f}" x2="{gx1}" y2="{py(v):.1f}" class="sep"/>')
+        s.append(T(gx0 - 6, py(v) + 4, str(v), "t p", "end"))
+    for v in range(0, 7):
+        s.append(f'<line x1="{px(v):.1f}" y1="{gy1}" x2="{px(v):.1f}" y2="{gy1 + 4}" stroke="{TINTA}"/>')
+        s.append(T(px(v), gy1 + 16, str(v), "t p", "middle"))
+    s.append(f'<rect x="{gx0}" y="{gy0}" width="{gx1 - gx0}" height="{gy1 - gy0}" fill="none" stroke="{TINTA}"/>')
+    s.append(T((gx0 + gx1) / 2, gy1 + 31, "t [µs]", "t c", "middle"))
+    s.append(f'<text x="16" y="{(gy0 + gy1) / 2:.1f}" class="t c" text-anchor="middle" '
+             f'transform="rotate(-90 16 {(gy0 + gy1) / 2:.1f})">{esc("j_{m} [kg/(m²·s)]")}</text>')
+    pts = " ".join(f"{px(x):.1f},{py(y):.1f}" for x, y in zip(t, col["wu"]))
+    s.append(f'<polyline points="{pts}" fill="none" stroke="{TINTA}" stroke-width="1.6" opacity=".35"/>')
+    s.append(T(px(0.95), py(160), "Wu", "t p g"))
+    s.append('<polyline id="ac1-curva" fill="none" stroke-width="2.4" stroke-linejoin="round"/>')
+    s.append(f'<line id="ac1-cursor" y1="{gy0}" y2="{gy1}" stroke="{TENUE}" stroke-dasharray="3 3"/>')
+    s.append('<circle id="ac1-punto" r="4.5"/>')
+    s.append(T(gx1 - 6, gy0 + 16, "", "t p g").replace("<text ", '<text id="ac1-escala" ', 1))
+    # piel de reacción
+    yp, hp = 296, 64
+    s.append(T(20, yp - 12, "Piel de reacción", "t c n"))
+    s.append(f'<defs><linearGradient id="ac1-pol" x1="0" x2="1"><stop offset="0" stop-color="#eef1f5"/><stop offset="1" stop-color="#dfe4ec"/></linearGradient></defs>')
+    s.append(f'<rect x="20" y="{yp}" width="300" height="{hp}" fill="url(#ac1-pol)" stroke="{TENUE}" stroke-opacity=".4"/>')
+    s.append(T(30, yp + hp / 2 + 4, "polímero", "t p g"))
+    s.append(f'<rect id="ac1-piel" x="230" y="{yp}" width="90" height="{hp}" fill="{CALOR}" fill-opacity="0"/>')
+    s.append(f'<g id="ac1-burbujas"></g><g id="ac1-gas"></g>')
+    s.append(f'<line x1="320" y1="{yp - 6}" x2="320" y2="{yp + hp + 6}" stroke="{TINTA}" stroke-width="2"/>')
+    s.append(T(320, yp - 10, "superficie", "t p g", "middle"))
+    s.append(T(275, yp + hp + 20, "piel, δ ≈ 11 nm", "t p g", "middle"))
+    s.append(T(420, yp + hp + 20, "gas que sale", "t p g", "middle"))
+    # indicador de monómero disuelto
+    s.append(T(20, 404, "monómero disuelto, ρ_{v}/ρ_{a}", "t p"))
+    s.append(f'<rect x="190" y="394" width="200" height="12" rx="3" fill="#eef1f5" stroke="{TENUE}" stroke-opacity=".5"/>')
+    s.append(f'<rect id="ac1-nivel" x="190" y="394" width="0" height="12" rx="3" fill="{CALOR}"/>')
+    s.append(f'<line x1="{190 + 200 / 8:.1f}" y1="390" x2="{190 + 200 / 8:.1f}" y2="410" stroke="{TINTA}" stroke-dasharray="2 2"/>')
+    s.append(T(190 + 200 / 8, 422, "1", "t p g", "middle"))
+    s.append(T(396, 404, "", "t p n").replace("<text ", '<text id="ac1-theta" ', 1))
+    # lecturas
+    for i, idt in enumerate(("ac1-l1", "ac1-l2", "ac1-l3")):
+        s.append(T(20 + i * 168, 452, "", "t c").replace("<text ", f'<text id="{idt}" ', 1))
+    s.append('</svg>')
+    css = ('<style>.ac1{display:flex;flex-direction:column;gap:8px;margin:4px 0}.ac1-svg{width:100%;height:auto;border:1px solid var(--linea,#dde2ea);'
+           'border-radius:6px}.ac1 figcaption{font-size:.85rem;color:var(--tenue,#5b6575)}.ac1-ctrl{display:flex;flex-wrap:wrap;gap:6px;align-items:center;'
+           'font-size:.82rem;color:var(--tenue,#5b6575)}.ac1-ctrl button{font:inherit;font-size:.8rem;color:var(--acento,#1f4f9a);background:var(--hoja,#fff);'
+           'border:1px solid var(--acento,#1f4f9a);border-radius:4px;padding:3px 9px;cursor:pointer}.ac1-ctrl button[aria-pressed="true"]{background:var(--acento,#1f4f9a);'
+           'color:#fff}.ac1-ctrl input[type=range]{flex:1;min-width:140px}.ac1-ctrl span{margin-right:2px}</style>')
+    ctrl = ('<div class="ac1-ctrl"><span>Camino:</span><button data-c="serie" aria-pressed="true">serie, integral</button>'
+            '<button data-c="compacta" aria-pressed="false">serie, compacta</button><button data-c="paralelo" aria-pressed="false">paralelo</button></div>'
+            '<div class="ac1-ctrl"><span>D<sub>v</sub> [m²/s]:</span><button data-d="1e-08" aria-pressed="false">10<sup>−8</sup></button>'
+            '<button data-d="1e-09" aria-pressed="false">10<sup>−9</sup></button><button data-d="1e-10" aria-pressed="true">10<sup>−10</sup></button>'
+            '<button data-d="1e-11" aria-pressed="false">10<sup>−11</sup></button></div>'
+            '<div class="ac1-ctrl"><button id="ac1-play">Pausar</button><input id="ac1-t" type="range" min="0" max="1000" value="0" aria-label="Tiempo"></div>')
+    js = """<script>
+(function () {
+  const D = __DATOS__, svg = document.querySelector(".ac1-svg"); if (!svg) return;
+  const NS = "http://www.w3.org/2000/svg", GX0 = __GX0__, GX1 = __GX1__, GY0 = __GY0__, GY1 = __GY1__, TMAX = 6, YMAX = __YMAX__;
+  const COL = { serie: "#1f4f9a", compacta: "#d08a1a", paralelo: "#5b6575" };
+  const px = v => GX0 + v / TMAX * (GX1 - GX0), py = v => GY1 - Math.min(v, YMAX) / YMAX * (GY1 - GY0);
+  const $ = id => document.getElementById(id);
+  let camino = "serie", dv = "1e-10", u = 0, corriendo = !window.matchMedia("(prefers-reduced-motion: reduce)").matches, previo = null, acum = 0;
+  let gas = [];
+  const fmt = (v, n) => v.toFixed(n).replace(".", ".");
+  function indice(tt) { let lo = 0, hi = D.t.length - 1; while (hi - lo > 1) { const m = (lo + hi) >> 1; if (D.t[m] <= tt) lo = m; else hi = m; } return lo; }
+  function dibujar() {
+    const tt = u * TMAX, i = indice(tt), S = D.s[dv], y = S[camino], col = COL[camino];
+    let pts = []; for (let k = 0; k <= i; k++) pts.push(px(D.t[k]).toFixed(1) + "," + py(y[k]).toFixed(1));
+    const c = $("ac1-curva"); c.setAttribute("points", pts.join(" ")); c.setAttribute("stroke", col);
+    $("ac1-cursor").setAttribute("x1", px(tt)); $("ac1-cursor").setAttribute("x2", px(tt));
+    const p = $("ac1-punto"); p.setAttribute("cx", px(D.t[i])); p.setAttribute("cy", py(y[i])); p.setAttribute("fill", col);
+    $("ac1-escala").textContent = Math.max(...y) > YMAX ? "la curva sale de la escala: máximo " + Math.round(Math.max(...y)) + " kg/(m²·s)" : "";
+    // la piel brilla con la reacción (generación de Wu) y el indicador muestra el monómero disuelto
+    $("ac1-piel").setAttribute("fill-opacity", (0.08 + 0.6 * Math.min(1, D.wu[i] / 156)).toFixed(2));
+    const th = S.theta[i], bur = $("ac1-burbujas");
+    if (camino === "serie") {
+      $("ac1-nivel").setAttribute("width", (200 * Math.min(th, 8) / 8).toFixed(1));
+      $("ac1-theta").textContent = fmt(th, 2) + (th > 1 ? "  sobresaturado" : "");
+    } else { $("ac1-nivel").setAttribute("width", 0); $("ac1-theta").textContent = "no aplica"; }
+    const nb = camino === "serie" && th > 1 ? Math.min(12, Math.round(2 * th)) : 0;
+    while (bur.childNodes.length < nb) { const b = document.createElementNS(NS, "circle"); b.setAttribute("fill", "none"); b.setAttribute("stroke", "#b3261e");
+      b.setAttribute("cx", 236 + Math.random() * 78); b.setAttribute("cy", 302 + Math.random() * 52); b.setAttribute("r", 2 + Math.random() * 3); bur.appendChild(b); }
+    while (bur.childNodes.length > nb) bur.removeChild(bur.lastChild);
+    $("ac1-l1").textContent = "t = " + fmt(tt, 2) + " µs";
+    $("ac1-l2").textContent = "liberada: " + fmt(S["c" + camino][i], 1) + " µg (Wu " + fmt(D.cwu[i], 1) + ")";
+    const extra = camino === "compacta" ? "sin contar: " + fmt(D.cwu[i] - S.ccompacta[i], 1) + " µg"
+                : camino === "paralelo" ? "sin reacción: " + fmt(S.cparalelo[i] - D.cwu[i], 1) + " µg"
+                : "j_m = " + fmt(y[i], 1) + " kg/(m²·s)";
+    $("ac1-l3").textContent = extra;
+    $("ac1-t").value = Math.round(u * 1000);
+    return y[i];
+  }
+  function emitir(j, dt) {
+    acum += Math.min(j, 400) / 156 * 40 * dt;
+    while (acum >= 1) { acum -= 1; const g = document.createElementNS(NS, "circle"); g.setAttribute("r", 2.6); g.setAttribute("fill", COL[camino]);
+      $("ac1-gas").appendChild(g); gas.push({ g, x: 322, y: 300 + Math.random() * 56, v: 60 + Math.random() * 50 }); }
+    gas = gas.filter(q => { q.x += q.v * dt; q.g.setAttribute("cx", q.x.toFixed(1)); q.g.setAttribute("cy", q.y.toFixed(1));
+      if (q.x > 512) { q.g.remove(); return false; } return true; });
+  }
+  function paso(ts) {
+    const dt = previo === null ? 0 : Math.min(0.05, (ts - previo) / 1000); previo = ts;
+    if (corriendo) { u += dt / 9; if (u > 1) { u = 0; } }
+    const j = dibujar(); emitir(corriendo ? j : 0, dt);
+    requestAnimationFrame(paso);
+  }
+  document.querySelectorAll(".ac1-ctrl button[data-c]").forEach(b => b.addEventListener("click", () => {
+    camino = b.dataset.c; document.querySelectorAll(".ac1-ctrl button[data-c]").forEach(x => x.setAttribute("aria-pressed", x === b)); dibujar(); }));
+  document.querySelectorAll(".ac1-ctrl button[data-d]").forEach(b => b.addEventListener("click", () => {
+    dv = b.dataset.d; document.querySelectorAll(".ac1-ctrl button[data-d]").forEach(x => x.setAttribute("aria-pressed", x === b)); dibujar(); }));
+  const boton = $("ac1-play");
+  boton.addEventListener("click", () => { corriendo = !corriendo; boton.textContent = corriendo ? "Pausar" : "Reproducir"; });
+  boton.textContent = corriendo ? "Pausar" : "Reproducir";
+  $("ac1-t").addEventListener("input", e => { u = e.target.value / 1000; dibujar(); });
+  if (!corriendo) u = 0.35;
+  dibujar(); requestAnimationFrame(paso);
+})();
+</script>"""
+    js = (js.replace("__DATOS__", json.dumps(datos, separators=(",", ":"))).replace("__GX0__", str(gx0)).replace("__GX1__", str(gx1))
+            .replace("__GY0__", str(gy0)).replace("__GY1__", str(gy1)).replace("__YMAX__", str(ymax)))
+    cap = ('<figcaption>Datos de mi reproducción del modelo de Wu (C5 y C6) y de <code>simulaciones/acople_tau.py</code>. '
+           'El trazo tenue es Wu. Elige el camino y el coeficiente de difusión; el control deslizante recorre el tiempo.</figcaption>')
+    return css + '<figure class="ac1">' + "".join(s) + ctrl + cap + "</figure>" + js
+
+
+if __name__ == "__main__":
+    with open(os.path.join(AQUI, "acople_flujo.html"), "w", encoding="utf-8") as fh:
+        fh.write(flujo_animado())
+    print("escrito acople_flujo.html")
