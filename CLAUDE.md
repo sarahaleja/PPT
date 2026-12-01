@@ -69,8 +69,8 @@ Vacío: tipo A | B | C (desde el Paso 4)
 ```
 pip install markdown
 python3 animaciones/generar_*.py
-python3 scripts/md_a_html.py docs/01_modelo_wu.md paginas/modelo_wu.html
-python3 scripts/md_a_html.py docs/02_correcciones.md paginas/correcciones.html
+python3 scripts/md_a_html.py docs/modelo_wu paginas/modelo_wu.html
+python3 scripts/md_a_html.py docs/correcciones paginas/correcciones.html
 python3 scripts/md_a_html.py docs/03_fisica_material.md paginas/fisica_material.html
 ```
 

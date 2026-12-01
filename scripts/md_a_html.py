@@ -2,14 +2,14 @@
 
 Uso:
     pip install markdown
-    python3 scripts/md_a_html.py docs/01_modelo_wu.md paginas/modelo_wu.html
+    python3 scripts/md_a_html.py docs/modelo_wu paginas/modelo_wu.html
 
 La página resultante se ve igual que la versión publicada en el chat y se
 puede abrir en el navegador o publicar con GitHub Pages. El estilo está en
 scripts/hoja.css. Hay que volver a ejecutar este script cada vez que cambie
 el .md, para que la página quede igual al documento.
 """
-import re, sys, html, unicodedata
+import os, re, sys, html, unicodedata
 
 def slug(t):
     t = unicodedata.normalize("NFKD", t.lower()).encode("ascii", "ignore").decode()
@@ -20,7 +20,10 @@ args = [a for a in sys.argv[1:] if not a.startswith("--")]
 src, salida = args[0], args[1]
 fragmento = open(args[2], encoding="utf-8").read() if len(args) > 2 else ""
 sin_envoltura = "--sin-envoltura" in sys.argv
-md = open(src, encoding="utf-8").read()
+if os.path.isdir(src):   # documento partido: se concatenan las partes en orden (scripts/partir_docs.py)
+    md = "".join(open(os.path.join(src, f), encoding="utf-8").read() for f in sorted(os.listdir(src)) if f.endswith(".md"))
+else:
+    md = open(src, encoding="utf-8").read()
 # las anclas <a id="..."></a> solo sirven para la vista de GitHub; en la página el id lo lleva cada sección
 md = re.sub(r'^<a id="[^"]+"></a>\s*$', "", md, flags=re.M)
 import os

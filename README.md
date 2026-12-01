@@ -48,8 +48,8 @@ python3 animaciones/generar_paso1_anatomia.py
 python3 animaciones/generar_paso2_circuito.py
 python3 animaciones/generar_paso3_diagramas.py
 python3 animaciones/generar_paso3_errores.py
-python3 scripts/md_a_html.py docs/01_modelo_wu.md paginas/modelo_wu.html
-python3 scripts/md_a_html.py docs/02_correcciones.md paginas/correcciones.html
+python3 scripts/md_a_html.py docs/modelo_wu paginas/modelo_wu.html
+python3 scripts/md_a_html.py docs/correcciones paginas/correcciones.html
 ```
 
 ## Fuente y licencia
