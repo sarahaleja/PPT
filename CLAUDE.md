@@ -71,6 +71,7 @@ pip install markdown
 python3 animaciones/generar_*.py
 python3 scripts/md_a_html.py docs/01_modelo_wu.md paginas/modelo_wu.html
 python3 scripts/md_a_html.py docs/02_correcciones.md paginas/correcciones.html
+python3 scripts/md_a_html.py docs/03_fisica_material.md paginas/fisica_material.html
 ```
 
 - Una sola verificación por bloque: generar, revisar errores de JS y una captura con Playwright. MathJax está incluido en
@@ -133,6 +134,7 @@ C física ausente (lo cierra el modelo nuevo de τ). Desde el Paso 4 cada fila l
   (3) propiedades térmicas y su rango de validez en el fundido (cierra S1.1); (4) relojes τ_0, τ_quim, τ_th, τ_trans, τ_ac, τ_visc
   evaluados en el pulso (µs, nm) con los números de la auditoría; (5) Da en la piel de reacción y el umbral de D_v; (6) mapa de
   regímenes (diagrama SVG). Cada sección termina indicando qué vacío B o C de `04_acople.md` cierra.
+- La pestaña ya existe: `paginas/fisica_material.html`, enlazada desde `index.html` (tarjeta "En construcción"; cambiar el estado al terminar).
 - Pendiente crítico: D_v(T) del C₂F₄ en PTFE fundido (sin dato: declarar rango y sensibilidad de Da).
 
 ## Fuentes

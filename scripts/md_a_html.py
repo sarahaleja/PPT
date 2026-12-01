@@ -56,7 +56,7 @@ def decorar(h):
     h = re.sub(r'<a href="([^"]+)">(Ver (?:corrección|simulación)[^<]*)</a>',
                r'<a class="boton" href="\1">\2</a>', h)
     # enlaces entre documentos: apuntan a la página generada, no al .md
-    h = h.replace('href="02_correcciones.md', 'href="correcciones.html').replace('href="01_modelo_wu.md', 'href="modelo_wu.html')
+    h = h.replace('href="02_correcciones.md', 'href="correcciones.html').replace('href="01_modelo_wu.md', 'href="modelo_wu.html').replace('href="03_fisica_material.md', 'href="fisica_material.html')
     # animaciones: una imagen ../animaciones/NOMBRE.svg se reemplaza por NOMBRE.html si existe
     def animar(m):
         frag = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "animaciones", m.group(1) + ".html")
@@ -87,6 +87,8 @@ def resultado(bloque):
     sig = next((l for l in lineas if "Con este resultado" in l or "Implicación para el paso siguiente" in l), "")
     res = re.sub(r"^\*\*(Resultado|Síntesis)[^*]*:\*\*\s*", "", res)
     sig = re.sub(r"^\*\*(Con este resultado →|Implicación para el paso siguiente:?)\*\*\s*", "", sig)
+    if not res and not sig:
+        return ""
     return ('<div class="resultado"><div><b class="etq">Síntesis</b>'
             f'<div class="valor">{md2h(res)}</div></div>'
             f'<div class="sig"><b class="etq">Implicación para el paso siguiente</b>{md2h(sig)}</div></div>')
@@ -120,7 +122,7 @@ for sec in secciones:
         if eyebrow.startswith("C"):
             ident, eyebrow = eyebrow.lower(), "Corrección " + eyebrow
     else:
-        eyebrow, h2 = "Datos de entrada", titulo
+        eyebrow, h2 = ("Sección" if "fisica_material" in sys.argv[2] else "Datos de entrada"), titulo
     # Cada fila del paso es un bloque "### Título" con dos subsecciones:
     # "#### Ecuaciones de partida" (columna izquierda) y "#### Estado y análisis" (derecha).
     # El cierre del paso es la cita final "> **Resultado ...".
@@ -176,7 +178,7 @@ window.MathJax = {{ tex: {{ inlineMath: [['$', '$']], displayMath: [['$$', '$$']
 <body>
 <main class="doc">
 <header class="intro">
-  <div class="eyebrow">PPT · Modelo de ablación del PTFE · Wu et al. (2025)</div>
+  <div class="eyebrow">{"PPT · Física del material del PTFE" if "fisica_material" in sys.argv[2] else "PPT · Modelo de ablación del PTFE · Wu et al. (2025)"}</div>
   <h1>{html.escape(titulo_doc)}</h1>
   {md2h(intro_md)}
 </header>

@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Física del material · PPT</title>
+<script>
+window.MathJax = { tex: { inlineMath: [['$', '$']], displayMath: [['$$', '$$']] }, svg: { fontCache: 'global' }, options: { enableMenu: false } };
+</script>
+<script src="../vendor/mathjax/tex-svg.js" onerror="var s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js';document.head.appendChild(s);"></script>
+<style>/* Estilo de las páginas en formato de hoja dividida (generadas con scripts/md_a_html.py). */
+html, body { margin: 0; }
+/* Hoja de dos columnas por fila: ecuaciones de partida y estado */
+:root {
+  --papel: #f7f8fa;
+  --hoja: #ffffff;
+  --tinta: #1b2330;
+  --tenue: #5b6575;
+  --linea: #dde2ea;
+  --acento: #1f4f9a;
+  --acento-suave: #e8eef8;
+  --nota: #fbf6ea;
+  --nota-borde: #d9b45a;
+  --nota-tinta: #6b4e0e;
+  --ok: #2c7a4b;
+  --font-display: 'Linux Libertine', 'Georgia', 'Times', serif;
+  --font-texto: sans-serif;
+  --font-dato: 'Menlo', 'Consolas', 'Liberation Mono', 'Courier New', monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --papel: #11151c; --hoja: #171c25; --tinta: #e3e8f0; --tenue: #9aa5b6; --linea: #2b3340;
+    --acento: #8db4f2; --acento-suave: #1c2a42; --nota: #221d12; --nota-borde: #a8853a; --nota-tinta: #e6c983; --ok: #6fcf97;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --papel: #11151c; --hoja: #171c25; --tinta: #e3e8f0; --tenue: #9aa5b6; --linea: #2b3340;
+  --acento: #8db4f2; --acento-suave: #1c2a42; --nota: #221d12; --nota-borde: #a8853a; --nota-tinta: #e6c983; --ok: #6fcf97;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--papel); color: var(--tinta);
+  font-family: var(--font-texto); font-size: 16px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 32px 64px;
+}
+.doc { max-width: 1180px; margin: 0 auto; display: flex; flex-direction: column; gap: 40px; }
+h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; line-height: 1.2; margin: 0; }
+h1 { font-size: 2rem; }
+h2 { font-size: 1.55rem; }
+h3 { font-size: 1.05rem; color: var(--acento); }
+p { margin: 0; }
+.eyebrow { font-family: var(--font-dato); font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; color: var(--tenue); }
+.intro { display: flex; flex-direction: column; gap: 12px; max-width: 70ch; }
+.intro p { color: var(--tenue); }
+
+/* leyenda y flujo */
+.leyenda { display: grid; grid-template-columns: minmax(0,1.5fr) minmax(0,1fr); border: 1px solid var(--linea); border-radius: 6px; overflow: hidden; background: var(--hoja); }
+.leyenda > div { padding: 14px 18px; display: flex; flex-direction: column; gap: 4px; }
+.leyenda .l-nota { background: var(--nota); border-left: 3px solid var(--nota-borde); color: var(--nota-tinta); }
+.leyenda b { font-family: var(--font-display); }
+.flujo { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-family: var(--font-dato); font-size: .85rem; }
+.flujo span { padding: 4px 10px; border: 1px solid var(--linea); border-radius: 4px; background: var(--hoja); }
+.flujo .actual { border-color: var(--acento); color: var(--acento); background: var(--acento-suave); }
+.flujo i { color: var(--tenue); font-style: normal; }
+
+/* paso */
+.paso { background: var(--hoja); border: 1px solid var(--linea); border-radius: 8px; overflow: hidden; }
+.paso-cab { padding: 22px 24px 18px; border-bottom: 1px solid var(--linea); display: flex; flex-direction: column; gap: 10px; }
+.pregunta { font-size: 1.05rem; max-width: 75ch; }
+.pregunta b { color: var(--acento); }
+.viene { font-size: .92rem; color: var(--tenue); }
+.viene b { color: var(--tinta); font-weight: 600; }
+.colcab { display: grid; grid-template-columns: minmax(0,1.5fr) minmax(0,1fr); border-bottom: 1px solid var(--linea); }
+.colcab div { padding: 8px 24px; font-family: var(--font-dato); font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; color: var(--tenue); }
+.colcab div + div { background: var(--nota); color: var(--nota-tinta); border-left: 3px solid var(--nota-borde); padding-left: 21px; }
+.fila { display: grid; grid-template-columns: minmax(0,1.5fr) minmax(0,1fr); border-bottom: 1px solid var(--linea); }
+.fila:last-child { border-bottom: 0; }
+.res { padding: 20px 24px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.nota { padding: 20px 21px; background: var(--nota); border-left: 3px solid var(--nota-borde); display: flex; flex-direction: column; gap: 10px; min-width: 0; font-size: .93rem; }
+.nota h4 { margin: 0; font-family: var(--font-display); font-size: .95rem; color: var(--nota-tinta); }
+.nota .vacia { color: var(--tenue); font-style: italic; }
+.efecto { font-family: var(--font-dato); font-size: .82rem; padding: 6px 10px; border-radius: 4px; background: var(--hoja); border: 1px solid var(--linea); color: var(--tinta); }
+
+.eq { overflow-x: auto; padding: 4px 0; }
+.terminos { display: grid; grid-template-columns: max-content minmax(0,1fr); gap: 6px 14px; font-size: .95rem; }
+.terminos dt { font-family: var(--font-dato); color: var(--acento); white-space: nowrap; }
+.terminos dd { margin: 0; }
+.tabla { overflow-x: auto; }
+table { border-collapse: collapse; font-size: .9rem; width: 100%; }
+th, td { text-align: left; padding: 6px 10px; border-bottom: 1px solid var(--linea); vertical-align: top; }
+th { font-family: var(--font-dato); font-size: .75rem; text-transform: uppercase; letter-spacing: .06em; color: var(--tenue); font-weight: 500; }
+td.num, th.num { text-align: right; font-family: var(--font-dato); font-variant-numeric: tabular-nums; white-space: nowrap; }
+tr.sel td { background: var(--acento-suave); font-weight: 600; }
+.nota table { font-size: .82rem; background: var(--hoja); }
+
+.resultado { display: grid; grid-template-columns: minmax(0,1.5fr) minmax(0,1fr); background: var(--acento-suave); border-top: 2px solid var(--acento); }
+.resultado > div { padding: 18px 24px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.resultado .sig { border-left: 1px dashed var(--acento); }
+.resultado b.etq { font-family: var(--font-dato); font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; color: var(--acento); font-weight: 500; }
+.valor { font-family: var(--font-display); font-size: 1.35rem; font-weight: 600; }
+.valor small { font-family: var(--font-texto); font-size: .9rem; font-weight: 400; color: var(--tenue); }
+
+.resumen { background: var(--hoja); border: 1px solid var(--linea); border-radius: 8px; padding: 22px 24px; display: flex; flex-direction: column; gap: 14px; }
+.cadena { font-family: var(--font-dato); font-size: .88rem; overflow-x: auto; white-space: pre; margin: 0; padding: 14px; background: var(--papel); border-radius: 4px; border: 1px solid var(--linea); }
+
+@media (max-width: 780px) {
+  .leyenda, .colcab, .fila, .resultado { grid-template-columns: minmax(0,1fr); }
+  .colcab { display: none; }
+  .nota { border-left: 0; border-top: 3px solid var(--nota-borde); }
+  .nota::before { content: "Evaluación"; font-family: var(--font-dato); font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: var(--nota-tinta); }
+  .nota.sin::before { content: none; }
+  .resultado .sig { border-left: 0; border-top: 1px dashed var(--acento); }
+  .res, .paso-cab, .resultado > div { padding-left: 16px; padding-right: 16px; }
+  h1 { font-size: 1.6rem; }
+}
+
+.aclara { color: var(--tenue); font-size: .95rem; max-width: 75ch; }
+.res p, .nota p { margin: 0; }
+.res ul, .res ol, .nota ul { margin: 0; padding-left: 1.2em; display: flex; flex-direction: column; gap: 4px; }
+.nota blockquote, .res blockquote { margin: 0; font-family: var(--font-dato); font-size: .82rem; padding: 8px 12px; border-radius: 4px; background: var(--hoja); border: 1px solid var(--linea); color: var(--tinta); }
+.nota blockquote p, .res blockquote p { margin: 0; }
+.res h3, .res p > strong:only-child { color: var(--acento); }
+.res > p:first-child > strong:only-child, .nota > p > strong:only-child { font-family: var(--font-display); font-size: 1rem; }
+.nota > p > strong:only-child { color: var(--nota-tinta); font-size: .95rem; }
+.res table td:first-child, .nota table td:first-child { white-space: nowrap; }
+.res mjx-container[display="true"], .nota mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; max-width: 100%; padding: 4px 0; }
+.valor { font-family: var(--font-texto); font-size: 1.05rem; font-weight: 400; }
+.valor p, .sig p { margin: 0; }
+.valor strong { font-family: var(--font-display); font-size: 1.25rem; }
+.flujo a { padding: 4px 10px; border: 1px solid var(--linea); border-radius: 4px; background: var(--hoja); color: var(--tinta); text-decoration: none; }
+.flujo a:hover, .flujo a:focus-visible { border-color: var(--acento); color: var(--acento); outline: none; }
+.resumen h2 { font-size: 1.3rem; }
+.paso { scroll-margin-top: 16px; }
+th { text-transform: none; letter-spacing: 0; font-family: var(--font-texto); font-size: .8rem; font-weight: 600; }
+.nota > p > em:only-child { color: var(--tenue); }
+
+/* ---- Redacción organizada: títulos, espaciado, tablas y recuadros ---- */
+.res, .nota { gap: 14px; line-height: 1.65; }
+.res h4, .nota h4 { margin: 0; font-family: var(--font-display); font-size: 1.02rem; line-height: 1.3; }
+.res h4 { color: var(--acento); }
+.nota h4 { color: var(--nota-tinta); font-size: .98rem; }
+.res h4:not(:first-child), .nota h4:not(:first-child) { margin-top: 10px; padding-top: 14px; border-top: 1px dashed var(--linea); }
+.nota h4:not(:first-child) { border-top-color: var(--nota-borde); }
+.res h5, .nota h5 { margin: 4px 0 -6px; font-family: var(--font-dato); font-size: .72rem; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--tenue); }
+.res ul, .res ol, .nota ul, .nota ol { gap: 6px; }
+.res li > p, .nota li > p { margin: 0; }
+.res strong, .nota strong { font-weight: 600; }
+.tabla { border: 1px solid var(--linea); border-radius: 6px; }
+.tabla table { margin: 0; }
+th { background: var(--papel); border-bottom: 1px solid var(--linea); padding: 8px 10px; }
+td { padding: 7px 10px; }
+tbody tr:nth-child(even) td { background: color-mix(in srgb, var(--papel) 55%, transparent); }
+tbody tr:last-child td { border-bottom: 0; }
+td strong { color: var(--acento); }
+.nota .tabla { background: var(--hoja); border-color: var(--nota-borde); }
+.nota th { background: color-mix(in srgb, var(--nota) 60%, var(--hoja)); }
+.nota blockquote, .res blockquote { font-family: var(--font-texto); font-size: .9rem; line-height: 1.5; padding: 10px 14px; border-left: 3px solid var(--acento); border-radius: 0 6px 6px 0; }
+.nota blockquote { border-left-color: var(--nota-borde); }
+.nota blockquote strong, .res blockquote strong { color: var(--tinta); }
+.paso-cab .aclara { color: var(--tinta); }
+.paso-cab .aclara p { margin: 0; }
+
+/* ---- Sello de estado y botones (PPT) ---- */
+:root { --correcto: #2c7a4b; --ambiguo: #9a6a00; --error: #b3261e; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --correcto: #6fcf97; --ambiguo: #e6c983; --error: #f2a29b; } }
+:root[data-theme="dark"] { --correcto: #6fcf97; --ambiguo: #e6c983; --error: #f2a29b; }
+.sello { align-self: flex-start; font-family: var(--font-dato); font-size: .78rem; letter-spacing: .06em; text-transform: uppercase; padding: 3px 10px; border-radius: 4px; border: 1.5px solid currentColor; background: var(--hoja); }
+.sello-correcto { color: var(--correcto); }
+.sello-ambiguo { color: var(--ambiguo); }
+.sello-error { color: var(--error); }
+a.boton { display: inline-block; align-self: flex-start; font-family: var(--font-dato); font-size: .82rem; padding: 6px 12px; border-radius: 4px; border: 1px solid var(--acento); color: var(--acento); background: var(--hoja); text-decoration: none; }
+a.boton:hover, a.boton:focus-visible { background: var(--acento-suave); outline: none; }
+
+/* ---- Tipografía estilo Wikipedia: títulos serif de peso normal ---- */
+h1, h2 { font-weight: normal; }
+h1 { font-size: 2.1rem; }
+h2 { font-size: 1.7rem; padding-bottom: 4px; border-bottom: 1px solid var(--linea); }
+h3, .res h4, .nota h4 { font-family: var(--font-texto); font-weight: bold; }
+.res > p:first-child > strong:only-child, .nota > p > strong:only-child { font-family: var(--font-texto); font-weight: bold; }
+.res img, .nota img { max-width: 100%; height: auto; display: block; border: 1px solid var(--linea); border-radius: 6px; background: #fff; }
+
+/* diagramas en el encabezado de un paso: más anchos que el texto */
+.aclara:has(img) { max-width: none; }
+.aclara img { display: block; width: 100%; max-width: 920px; margin: 4px auto; border: 1px solid var(--linea); border-radius: 6px; background: #fff; }
+
+/* ---- Organización del texto ---- */
+/* columnas del mismo ancho */
+@media (min-width: 781px) { .colcab, .fila, .resultado { grid-template-columns: minmax(0,1fr) minmax(0,1fr); } }
+/* rótulos en cursiva al inicio de un párrafo: etiqueta pequeña encima del texto */
+.res p > em:first-child, .nota p > em:first-child {
+  display: block; font-style: normal; font-size: .72rem; font-weight: 600; letter-spacing: .07em;
+  text-transform: uppercase; color: var(--tenue); margin-bottom: 3px;
+}
+.nota p > em:first-child { color: var(--nota-tinta); opacity: .85; }
+/* cada punto S empieza con una línea divisoria */
+.nota > p:has(> strong:only-child) { margin-top: 10px; padding-top: 14px; border-top: 1px dashed var(--nota-borde); }
+.nota > p.sello + p:has(> strong:only-child) { margin-top: 0; padding-top: 0; border-top: 0; }
+/* ritmo de lectura */
+.res, .nota { gap: 12px; line-height: 1.6; }
+.res p, .nota p, .res li, .nota li { text-wrap: pretty; }
+.res ol, .nota ol { padding-left: 1.4em; gap: 8px; }
+.res .tabla, .nota .tabla { margin: 2px 0; }
+.res mjx-container[display="true"], .nota mjx-container[display="true"] { margin: 6px 0; }
+/* ---- Espaciado de ecuaciones ---- */
+.res mjx-container[display="true"], .nota mjx-container[display="true"], .aclara mjx-container[display="true"] { margin: 18px 0 !important; }
+.res p:has(> mjx-container[display="true"]), .nota p:has(> mjx-container[display="true"]) { margin: 6px 0; }
+.res li mjx-container[display="true"], .nota li mjx-container[display="true"] { margin: 8px 0 !important; }
+.res p mjx-container:not([display="true"]), .nota p mjx-container:not([display="true"]) { margin: 0 1px; }
+.res li, .nota li { line-height: 1.75; }
+.res ol, .nota ol, .res ul, .nota ul { gap: 14px; }
+.res li mjx-container, .nota li mjx-container { margin: 4px 2px; }
+/* ---- Equilibrio de columnas en toda la página ---- */
+@media (min-width: 781px) {
+  .colcab, .fila, .resultado { grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); }
+  .fila { align-items: start; }
+  .fila > .res { position: sticky; top: 12px; }
+  .fila > .nota { align-self: stretch; }
+}
+
+/* clasificación: supuestos y limitaciones en tono neutro */
+.sello-supuesto { color: var(--acento); }
+.sello { text-transform: none; letter-spacing: .02em; font-size: .8rem; }
+</style>
+</head>
+<body>
+<main class="doc">
+<header class="intro">
+  <div class="eyebrow">PPT · Física del material del PTFE</div>
+  <h1>Física del material: el PTFE como sistema físico</h1>
+  <p>Bloque invariante del material: las propiedades y los tiempos característicos que salen de la estructura del PTFE y no dependen
+del mecanismo del propulsor (arco o láser). La fuente de calor solo decide qué región de este mapa recorre el proceso.</p>
+<p><em>Documento en construcción. Los valores vienen de mi bloque de cálculos (auditoría de cálculos 01 a 08) y del marco teórico;
+cada uno se completará con su estado epistémico.</em></p>
+</header>
+<article class="paso" id="1-estabilidad-molecular"><div class="paso-cab"><div class="eyebrow">Sección</div><h2>1. Estabilidad molecular</h2><div class="aclara"><table>
+<thead>
+<tr>
+<th>Magnitud</th>
+<th>Valor</th>
+<th>Origen</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Disociación C–C ($D^\circ_{CC}$)</td>
+<td>409.2 ± 17.3 kJ/mol</td>
+<td>ley de Hess con C₂F₆ (Giannetti, 2005)</td>
+</tr>
+<tr>
+<td>Disociación C–F ($D^\circ_{CF}$)</td>
+<td>530.5 ± 5.7 kJ/mol</td>
+<td>ley de Hess con C₂F₆</td>
+</tr>
+<tr>
+<td>Energía de activación de la pirólisis</td>
+<td>347.3 kJ/mol</td>
+<td>Siegle et al. (1964); Madorsky et al. (1953): A = 4.7×10¹⁸ s⁻¹, B_p = 40 511 K</td>
+</tr>
+<tr>
+<td>Relación con $H_p$</td>
+<td>$H_p \approx D^\circ_{CC} - D_\pi$, con $D_\pi \approx$ 240 kJ/mol</td>
+<td>inferencia propia</td>
+</tr>
+</tbody>
+</table></div></div><div class="colcab"><div>Formulación original</div><div>Evaluación</div></div></article><article class="paso" id="2-estructura-cristalina-y-densidad"><div class="paso-cab"><div class="eyebrow">Sección</div><h2>2. Estructura cristalina y densidad</h2><div class="aclara"><table>
+<thead>
+<tr>
+<th>Magnitud</th>
+<th>Valor</th>
+<th>Origen</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Densidad del cristal, forma IV</td>
+<td>2302 kg/m³</td>
+<td>geometría helicoidal 15/7 (Clark, 1999)</td>
+</tr>
+<tr>
+<td>Densidad del cristal, forma II</td>
+<td>2344 kg/m³</td>
+<td>Clark (1999)</td>
+</tr>
+<tr>
+<td>PTFE sinterizado</td>
+<td>2168.9 kg/m³</td>
+<td>Rae y Brown (2016)</td>
+</tr>
+<tr>
+<td>Cristalinidad $X_c$</td>
+<td>0.59 a 0.63</td>
+<td>por densidad</td>
+</tr>
+</tbody>
+</table></div></div><div class="colcab"><div>Formulación original</div><div>Evaluación</div></div></article><article class="paso" id="3-respuesta-acustica-y-termica"><div class="paso-cab"><div class="eyebrow">Sección</div><h2>3. Respuesta acústica y térmica</h2><div class="aclara"><table>
+<thead>
+<tr>
+<th>Magnitud</th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Velocidades del sonido del sólido</td>
+<td>$C_L$ = 1312 ± 5 m/s, $C_T$ = 518 ± 1 m/s</td>
+</tr>
+<tr>
+<td>Difusividad</td>
+<td>1.09×10⁻⁷ m²/s (sólido), 1.06×10⁻⁷ m²/s (fundido)</td>
+</tr>
+<tr>
+<td>Tiempo de relajación térmica $\tau_0$</td>
+<td>7.5×10⁻¹³ s (sólido), 1.8×10⁻¹² s (fundido)</td>
+</tr>
+</tbody>
+</table></div></div><div class="colcab"><div>Formulación original</div><div>Evaluación</div></div></article><article class="paso" id="4-relojes-del-material"><div class="paso-cab"><div class="eyebrow">Sección</div><h2>4. Relojes del material</h2><div class="aclara"><table>
+<thead>
+<tr>
+<th>Reloj</th>
+<th>Expresión</th>
+<th>Qué mide</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$\tau_0$</td>
+<td>relación de Chester</td>
+<td>relajación del flujo de calor; longitud $\sqrt{a\tau_0}$ ≈ 0.3 nm: Fourier basta para el arco</td>
+</tr>
+<tr>
+<td>$\tau_{quim}(T)$</td>
+<td>$1/(A_p e^{-B_p/T})$</td>
+<td>generación de monómero</td>
+</tr>
+<tr>
+<td>$\tau_{th}(L)$</td>
+<td>$L^2/a$</td>
+<td>difusión del calor</td>
+</tr>
+<tr>
+<td>$\tau_{trans}(L)$</td>
+<td>$L^2/D_v$</td>
+<td>salida del monómero; <strong>falta $D_v$</strong></td>
+</tr>
+<tr>
+<td>$\tau_{ac}(L)$</td>
+<td>$L/C_L$</td>
+<td>confinamiento de esfuerzos</td>
+</tr>
+<tr>
+<td>$\tau_{visc}$</td>
+<td>$\eta/G$</td>
+<td>si el fundido fluye o se fractura (número de Deborah)</td>
+</tr>
+</tbody>
+</table></div></div><div class="colcab"><div>Formulación original</div><div>Evaluación</div></div></article><article class="paso" id="5-numero-de-damkohler-en-la-piel-de-reaccion"><div class="paso-cab"><div class="eyebrow">Sección</div><h2>5. Número de Damköhler en la piel de reacción</h2><div class="aclara"><p>Con la piel de reacción $\delta_r = T_s^2/(B_p G)$ y el balance de energía de la ablación, la velocidad se cancela:</p></div><div class="aclara"><p>$$Da = \frac{\tau_{trans}}{\tau_{quim}} \approx \frac{\lambda T_s^2}{B_p \rho_0 Q^* D_v} = \underbrace{\frac{a}{D_v}}_{Le} \cdot \underbrace{\frac{c_p T_s^2/B_p}{Q^*}}_{\varepsilon \approx 0.02-0.04}$$</p></div><div class="aclara"><p>Da no depende de la intensidad de la fuente (solo débilmente, a través de $T_s$). El umbral es $D_v \approx$ 2×10⁻⁹ m²/s: por encima,
+control químico; por debajo, el monómero se acumula. El mismo ε da la validez de la piel delgada, $\delta_r/\delta_{th} = \varepsilon$.</p></div></div><div class="colcab"><div>Formulación original</div><div>Evaluación</div></div></article><article class="paso" id="pendiente"><div class="paso-cab"><div class="eyebrow">Sección</div><h2>Pendiente</h2><div class="aclara"><ul>
+<li>Coeficiente de difusión $D_v(T)$ del C₂F₄ en PTFE fundido, con su estado epistémico.</li>
+<li>Rango de validez de las propiedades del fundido.</li>
+</ul></div></div><div class="colcab"><div>Formulación original</div><div>Evaluación</div></div></article>
+</main>
+</body>
+</html>
