@@ -20,3 +20,11 @@ Densidad de flujo 0.05|V_C I|/A_g (compatible con la Fig. 2.8, ver C2), R_r = 0,
 ## D-3. Reorganización del repositorio
 
 Ver `contexto/plan_reorganizacion.md`. Los documentos se parten por sección con `scripts/partir_docs.py` (bytes idénticos) y el HTML se verifica con `scripts/verificar.py`.
+
+## D-4. Aislamiento de rutas de los subagentes (Claude Code 2.1.333)
+
+No existe un campo de rutas por agente. Lo efectivo es: (a) `tools`, que decide qué herramientas tiene cada agente; (b) un hook
+`PreToolUse` en el frontmatter del agente (`scripts/guardia_rutas.py`) que bloquea Edit, Write y NotebookEdit fuera de sus rutas
+(probado de forma aislada: código 0 dentro, 2 fuera). Bash no queda restringido por rutas: en los agentes que lo tienen, la
+restricción es solo por instrucciones y se comprueba después con `python3 scripts/verificar.py --rutas PATRON...`, que incluye
+archivos nuevos y no rastreados. Fuente: documentación de subagentes consultada el 1 dic 2026.
