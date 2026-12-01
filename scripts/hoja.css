@@ -101,7 +101,7 @@ tr.sel td { background: var(--acento-suave); font-weight: 600; }
   .leyenda, .colcab, .fila, .resultado { grid-template-columns: minmax(0,1fr); }
   .colcab { display: none; }
   .nota { border-left: 0; border-top: 3px solid var(--nota-borde); }
-  .nota::before { content: "Estado y análisis"; font-family: var(--font-dato); font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: var(--nota-tinta); }
+  .nota::before { content: "Evaluación"; font-family: var(--font-dato); font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: var(--nota-tinta); }
   .nota.sin::before { content: none; }
   .resultado .sig { border-left: 0; border-top: 1px dashed var(--acento); }
   .res, .paso-cab, .resultado > div { padding-left: 16px; padding-right: 16px; }
@@ -210,3 +210,7 @@ h3, .res h4, .nota h4 { font-family: var(--font-texto); font-weight: bold; }
   .fila > .res { position: sticky; top: 12px; }
   .fila > .nota { align-self: stretch; }
 }
+
+/* clasificación: supuestos y limitaciones en tono neutro */
+.sello-supuesto { color: var(--acento); }
+.sello { text-transform: none; letter-spacing: .02em; font-size: .8rem; }

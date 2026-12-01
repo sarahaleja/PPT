@@ -20,16 +20,16 @@ Trabajo de grado en Ingeniería Física, Universidad del Cauca.
 ## Cómo leer los pasos
 
 - **Ecuaciones de partida:** lo que plantean los autores, qué significa cada término y para qué sirve en el paso siguiente.
-- **Estado y análisis:** supuestos, fronteras y verificación. Estado: Correcto, Ambiguo o Error.
+- **Estado y análisis:** supuestos, fronteras y verificación. Clasificación: consistencia, supuesto, información insuficiente, limitación, inconsistencia o pendiente de verificación.
 
 ## Estado
 
 | Paso | Tema | Estado |
 |---|---|---|
-| 0 | Escenario y supuestos globales | Ambiguo |
-| 1 | Propiedades del PTFE (Tabla 2.1) | Ambiguo (corrección propuesta C1) |
-| 2 | Fuente de calor: circuito RLC y acoplamiento | Ambiguo (corrección propuesta C2) |
-| 3 | Calentamiento sin fusión (Ecs. 2.1 a 2.5) | Error (correcciones C3 y C4) |
+| 0 | Formulación del problema y supuestos globales | Supuestos implícitos |
+| 1 | Propiedades del PTFE (Tabla 2.1) | Información insuficiente; inconsistencia física de alcance limitado (C1) |
+| 2 | Acoplamiento entre la descarga y la superficie | Información insuficiente; pendiente de verificación (C2) |
+| 3 | Calentamiento sin fusión (Ecs. 2.1 a 2.5) | Inconsistencias matemática y física (C3 y C4) |
 | 4 | Cambio de fase y despolimerización (Ecs. 2.6 a 2.10) | Pendiente |
 | 5 | Interfaz sólido y fundido (Ecs. 2.11 a 2.13) | Pendiente |
 | 6 | Flujo másico y recesión (Ecs. 2.14 a 2.15) | Pendiente |

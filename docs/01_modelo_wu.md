@@ -1,197 +1,194 @@
-# Modelo de ablación por arco del PTFE: Wu et al. (2025), capítulo 2
+# Modelo de ablación por arco del PTFE: reconstrucción y evaluación crítica de Wu et al. (2025), capítulo 2
 
-Reconstrucción paso a paso del modelo de ablación por arco del PTFE de Wu et al. (2025),
-*Numerical Simulation of Pulsed Plasma Thruster*, capítulo 2 (pp. 21 a 37). En cada paso se
-registran las ecuaciones tal como las plantean los autores, sus supuestos, el tratamiento de
-las fronteras y el estado de la verificación.
+Este documento reconstruye el modelo de ablación por arco del PTFE presentado por Wu et al. (2025) en *Numerical Simulation of Pulsed Plasma Thruster*, capítulo 2 (pp. 21 a 37), y evalúa su consistencia matemática y física. El propósito no es enumerar defectos del trabajo original, sino establecer con precisión qué supone el modelo, qué puede reproducirse a partir de lo publicado y dónde se requiere física adicional. Esa base sirve después para construir un modelo de ablación anclado en las propiedades del material.
 
-Ecuaciones originales: Wu, J. et al. (2025), Springer, https://doi.org/10.1007/978-981-97-7958-1_2 (CC BY 4.0).
+Cada paso corresponde a una etapa del modelo original. En la columna izquierda se presenta la formulación de Wu et al. tal como aparece en el texto, junto con la función que cumple en el modelo; en la derecha se evalúa esa formulación. Las afirmaciones de los autores se citan con su página; las reconstrucciones, cálculos y simulaciones son propios y se identifican como tales. Las simulaciones pueden ejecutarse en los notebooks enlazados en cada paso.
+
+Cada observación lleva un identificador (S*n*.*k*) y una clasificación:
+
+| Clasificación | Significado |
+|---|---|
+| Consistencia | la formulación es matemática y físicamente coherente |
+| Supuesto explícito | simplificación declarada por los autores |
+| Supuesto implícito | simplificación que el modelo adopta sin declararla |
+| Información insuficiente | falta un dato o una definición necesaria para reproducir el modelo |
+| Limitación física | fenómeno que el modelo no representa; su relevancia depende del dominio de aplicación |
+| Inconsistencia matemática | la expresión publicada contradice otra expresión o su propia derivación |
+| Inconsistencia física | la formulación viola un principio físico, como la conservación de la energía |
+| Pendiente de verificación | interpretación con evidencia a favor que aún no puede confirmarse |
+
+Las inconsistencias se corrigen o se proponen correcciones en el documento de correcciones (C1, C2, ...). Ecuaciones originales: Wu, J. et al. (2025), Springer, https://doi.org/10.1007/978-981-97-7958-1_2 (CC BY 4.0).
 
 ---
 
-## Paso 0: Escenario y supuestos globales
+## Paso 0: Formulación del problema y supuestos globales
 
-**Pregunta:** ¿qué decide Wu et al. sobre el sistema antes de escribir la primera ecuación?
+**Objetivo:** identificar las decisiones de modelado que Wu et al. adoptan antes de formular las ecuaciones: dominio, representación del material, etapas del proceso, mecanismo de pérdida de masa y aporte de energía.
 
-**Viene de:** capítulo 2, introducción y sección 2.1 (pp. 21 a 23).
+**Referencia en el modelo original:** introducción del capítulo 2 y sección 2.1 (pp. 21 a 23).
 
 ### Dominio y geometría
 
-#### Ecuaciones de partida
+#### Formulación original
 
-El propelente es una barra de PTFE cuya cara expuesta recibe el arco. El modelo es unidimensional a lo largo del eje de la barra:
+El propelente es una barra de PTFE cuya cara expuesta recibe el calor del arco. Wu et al. plantean el problema en una dimensión, a lo largo del eje de la barra:
 
 | Símbolo | Significado |
 |---|---|
-| $x$ | posición a lo largo de la barra |
-| $x = 0$ | cola de la barra (extremo opuesto al arco) |
-| $x = s(t)$ | superficie ablacionada (cara expuesta al arco) |
-| $x = s_m(t)$ | interfaz entre sólido y fundido; aparece en la etapa de cambio de fase (Paso 4, Ecs. 2.6 a 2.10) |
-| $A_g = h w$ | área de la cara expuesta: separación $h$ por ancho $w$ de los electrodos |
+| $x$ | coordenada a lo largo de la barra |
+| $x = 0$ | extremo posterior (cola) de la barra |
+| $x = s(t)$ | superficie ablacionada, expuesta al arco |
+| $x = s_m(t)$ | interfaz entre sólido y fundido, presente desde la etapa de cambio de fase (Paso 4, Ecs. 2.6 a 2.10) |
+| $A_g = h w$ | área de la cara expuesta, igual a la separación $h$ por el ancho $w$ de los electrodos |
 
 ![Dominio unidimensional: barra de PTFE entre x = 0 y x = s, calentada por el arco en la cara](../animaciones/paso0_dominio.svg)
 
-El arco entrega el mismo flujo en toda la cara, así que la temperatura cambia solo a lo largo de $x$: cualquier corte vertical de la barra tiene la misma temperatura en toda su altura. Por eso basta una coordenada.
+La reducción a una dimensión requiere que la densidad de flujo de calor sea uniforme sobre la cara expuesta. En ese caso la temperatura solo varía a lo largo de $x$ y toda sección transversal de la barra es isoterma.
 
-Para qué sirve: define dónde se aplican las ecuaciones de conducción del sólido (Ec. 2.3), del fundido (Ec. 2.7) y del enfriamiento (Ecs. 2.16 a 2.17), y sus condiciones de frontera.
+*Función en el modelo.* Define los dominios en que se aplican las ecuaciones de conducción del sólido (Ec. 2.3), del fundido (Ec. 2.7) y de la etapa de enfriamiento (Ecs. 2.16 y 2.17), así como las fronteras en que se imponen sus condiciones.
 
-#### Estado y análisis
+#### Evaluación
 
-**Estado: Ambiguo**
+**Clasificación: Supuesto implícito**
 
-**S0.1 · Modelo 1D**
+**S0.1 · Modelo unidimensional (supuesto implícito)**
 
-Reducir el problema a 1D supone que el flujo de calor es **uniforme sobre toda la cara** $A_g$. Wu no lo declara de forma explícita. En un PPT real la corriente se concentra cerca de los electrodos y la erosión de la cara no es pareja, así que el modelo describe una **cara promedio**.
+Wu et al. no declaran que la densidad de flujo de calor sea uniforme sobre $A_g$, aunque la formulación unidimensional lo exige. En un PPT la corriente tiende a concentrarse cerca de los electrodos y la erosión de la cara no es uniforme; por lo tanto, el modelo describe el comportamiento promedio de la cara.
 
-**S0.2 · Longitud de la barra**
+**S0.2 · Longitud de la barra (información insuficiente)**
 
-Wu llama $s$ a la longitud del propelente, pero no reporta su valor. Para el problema térmico no importa mientras la barra sea mucho más larga que la capa calentada (del orden de 1 µm en un pulso), pero sí define la malla del sólido (Paso 9, malla, Ec. 2.22).
+El símbolo $s$ designa la longitud del propelente, pero su valor no se reporta. Mientras la barra sea mucho más larga que la capa calentada durante un pulso, del orden de 1 µm, la longitud no afecta la solución térmica; sí interviene en la discretización del sólido (Paso 9, malla, Ec. 2.22).
 
-**S0.3 · Convención del eje**
+**S0.3 · Convención del eje (verificada en el Paso 3)**
 
-En las Figs. 2.2 a 2.4, $x$ crece desde la cola hacia el arco. Reviso en el Paso 3 (calentamiento sin fusión) si las condiciones de frontera, Ecs. 2.4 y 2.5, usan la misma convención.
+En las Figs. 2.2 a 2.4 la coordenada $x$ crece desde la cola hacia el arco. La consistencia de las condiciones de frontera con esta convención se examina en el Paso 3 (calentamiento sin fusión, Ecs. 2.4 y 2.5).
 
-### El material
+### Representación del material
 
-#### Ecuaciones de partida
+#### Formulación original
 
-Wu describe el PTFE con estos datos:
+Wu et al. describen el PTFE con los siguientes datos:
 
-| Propiedad | Valor según Wu |
+| Propiedad | Valor según Wu et al. |
 |---|---|
-| Fórmula de la unidad repetitiva | C₂F₄ |
+| Unidad repetitiva | C₂F₄ |
 | Energía del enlace C–F | 466 kJ/mol |
 | Conductividad térmica | 0.24 W/(m·K) |
 | Temperatura de fusión $T_m$ | 600 K |
 | Viscosidad del fundido | 10¹¹ a 10¹² Pa·s |
-| Disociación de enlaces C–C | 720 K |
+| Temperatura de disociación de los enlaces C–C | 720 K |
 
-Supuestos del modelo sobre el material:
+El modelo trata el PTFE como un medio continuo y homogéneo, con propiedades que dependen únicamente de la temperatura (Tabla 2.1, Paso 1). La fusión ocurre de forma nítida a $T_m$ = 600 K: por debajo de esa temperatura el material es un sólido cristalino, y por encima, un fundido que conserva su forma debido a su alta viscosidad.
 
-- medio continuo y homogéneo, con propiedades que dependen solo de la temperatura (Tabla 2.1, que reviso en el Paso 1, propiedades del PTFE);
-- fusión **nítida** en $T_m$ = 600 K;
-- por debajo de $T_m$ el PTFE es sólido cristalino y por encima es un fundido que conserva su forma por su alta viscosidad.
+*Función en el modelo.* Determina qué ecuación de conducción se aplica en cada región y a partir de qué temperatura comienza la despolimerización.
 
-Para qué sirve: fija qué ecuación de conducción se usa en cada zona (sólido o fundido) y dónde empieza la despolimerización.
+#### Evaluación
 
-#### Estado y análisis
+**Clasificación: Supuesto explícito**
 
-**Estado: Correcto**
+Los supuestos son coherentes entre sí y están declarados. Sus límites son los siguientes.
 
-Los supuestos son coherentes entre sí y están declarados. Registro sus límites:
+**S0.4 · Medio homogéneo (limitación física)**
 
-**S0.4 · Medio homogéneo**
+El PTFE es un polímero semicristalino, con regiones cristalinas y amorfas. El modelo utiliza propiedades efectivas y no distingue entre ambas fases. Como en la ablación por arco el calor ingresa por la superficie, se espera que esta simplificación afecte menos que en procesos con deposición volumétrica de energía; esta expectativa no se evalúa en el capítulo.
 
-El PTFE real es semicristalino, con zonas cristalinas y amorfas. El modelo usa propiedades promedio y no distingue esas fases. Para la ablación por arco, donde el calor entra por la superficie, es una simplificación aceptable.
+**S0.5 · Fusión nítida (limitación física)**
 
-**S0.5 · Fusión nítida**
+En un polímero semicristalino la fusión se produce en un intervalo de temperatura. El modelo la concentra en 600 K. Dado que la temperatura superficial supera ampliamente ese valor durante la ablación, el efecto sobre la tasa de ablación debería ser pequeño.
 
-En un polímero semicristalino la fusión ocurre en un intervalo de temperatura, no en un punto. El modelo la trata como nítida en 600 K. Su efecto sobre la ablación es pequeño, porque la superficie supera ampliamente esa temperatura.
+**S0.6 · Datos descriptivos (consistencia)**
 
-**S0.6 · Datos descriptivos**
+La energía del enlace C–F, la viscosidad del fundido y la temperatura de disociación caracterizan el material, pero no intervienen en ninguna ecuación del modelo.
 
-La energía del enlace C–F, la viscosidad del fundido y la temperatura de disociación describen el material, pero no entran en ninguna ecuación del modelo.
+### Etapas del proceso de ablación
 
-### Las tres etapas
+#### Formulación original
 
-#### Ecuaciones de partida
+Wu et al. dividen el proceso en tres etapas, definidas por el estado del material y de la descarga:
 
-Según la fase del material, Wu divide la ablación en tres etapas:
-
-| Etapa | Condición | Qué ocurre | Ecuaciones de Wu |
+| Etapa | Condición | Proceso | Ecuaciones de Wu et al. |
 |---|---|---|---|
 | 1. Calentamiento | descarga activa, $T_s < T_m$ | el sólido se calienta sin fundirse | Paso 3: Ecs. 2.1 a 2.5 |
 | 2. Cambio de fase | descarga activa, $T_s \ge T_m$ | coexisten sólido y fundido; el fundido se despolimeriza | Pasos 4, 5 y 6: Ecs. 2.6 a 2.15 |
-| 3. Enfriamiento natural | descarga terminada, $I_0 = 0$ | el fundido caliente sigue ablando (retardo de ablación) | Paso 7: Ecs. 2.16 a 2.20 |
+| 3. Enfriamiento natural | descarga concluida, $I_0 = 0$ | el fundido continúa despolimerizándose (retardo de ablación) | Paso 7: Ecs. 2.16 a 2.20 |
 
-$T_s$ es la temperatura de la superficie ablacionada.
+$T_s$ es la temperatura de la superficie ablacionada. La distribución de temperatura al final de cada etapa es la condición inicial de la siguiente.
 
-Para qué sirve: organiza el modelo. Cada etapa tiene sus propias ecuaciones y condiciones de frontera, y la distribución final de temperatura de una etapa es la condición inicial de la siguiente.
+*Función en el modelo.* Organiza la formulación: cada etapa tiene sus propias ecuaciones de gobierno y condiciones de frontera.
 
-#### Estado y análisis
+#### Evaluación
 
-**Estado: Correcto**
+**Clasificación: Consistencia**
 
-**S0.7 · Criterio de cambio de etapa**
+**S0.7 · Criterio de transición entre etapas (consistencia)**
 
-El paso de la etapa 1 a la 2 lo decide la temperatura de la superficie, y el de la 2 a la 3, el fin de la descarga. Es un criterio claro y fácil de implementar.
+La transición de la etapa 1 a la 2 está determinada por la temperatura superficial, y la de la 2 a la 3, por el final de la descarga. El criterio es inequívoco y directamente implementable. La etapa 3 es la que permite estudiar el retardo de ablación, uno de los objetivos declarados del capítulo.
 
-La etapa 3 es la que permite estudiar el **retardo de ablación**, uno de los objetivos del capítulo: el fundido sigue caliente después de que la corriente se apaga.
+### Mecanismo de pérdida de masa
 
-### Cómo sale la masa
+#### Formulación original
 
-#### Ecuaciones de partida
+Según Wu et al., la ruptura de los enlaces C–C produce moléculas fluorocarbonadas de bajo peso molecular, principalmente monómero C₂F₄. Por su elevada presión de vapor, el monómero "will immediately detach from the PTFE surface to form a high-density gas layer near the PTFE surface" (p. 23), y el proceso no tiene una temperatura umbral definida.
 
-Wu describe así la pérdida de masa:
+En el modelo, la masa se pierde únicamente por despolimerización del fundido: el flujo másico por unidad de área se obtiene integrando la tasa de Arrhenius sobre la capa fundida (Ec. 2.15). La emisión de partículas se discute de forma cualitativa en los resultados, pero no se modela.
 
-- los enlaces C–C se disocian y liberan pequeñas moléculas fluorocarbonadas, sobre todo monómero C₂F₄;
-- el C₂F₄ tiene una presión de vapor muy alta y, una vez separado de la cadena, **se desprende de inmediato** de la superficie y forma una capa de gas denso frente a ella;
-- el proceso no tiene una temperatura umbral definida.
+*Función en el modelo.* Justifica que el flujo másico se calcule como la tasa de despolimerización integrada en el fundido (Paso 6, flujo másico y recesión, Ecs. 2.14 y 2.15).
 
-En el modelo la masa sale solo por despolimerización del fundido: Wu integra la tasa de Arrhenius en la capa fundida (Ec. 2.15). La emisión de partículas se discute de forma cualitativa en los resultados, pero no se modela.
+#### Evaluación
 
-Para qué sirve: justifica que el flujo másico se calcule como la tasa de despolimerización integrada en el fundido (Ec. 2.15, Paso 6, flujo másico y recesión).
+**Clasificación: Supuesto implícito**
 
-#### Estado y análisis
+**S0.8 · Liberación inmediata del monómero (supuesto implícito)**
 
-**Estado: Ambiguo**
+Considerar que el C₂F₄ abandona el material en el instante en que se forma equivale a suponer que su transporte hasta la superficie es instantáneo frente a su generación. Wu et al. no lo formulan como supuesto, aunque determina cuánta masa abandona el material y en qué momento. Su relevancia se examina en el Paso 6 (flujo másico y recesión, Ecs. 2.14 y 2.15).
 
-**S0.8 · Liberación inmediata del monómero**
+**S0.9 · Temperatura de disociación y temperatura de fusión (consistencia física)**
 
-Suponer que el C₂F₄ sale apenas se forma equivale a suponer que su transporte hasta la superficie es instantáneo. Wu no lo plantea como supuesto, aunque decide cuánta masa sale y cuándo. Lo evalúo en el Paso 6 (flujo másico y recesión, Ecs. 2.14 a 2.15).
+El texto sitúa la disociación de los enlaces C–C en 720 K, mientras que el modelo integra la despolimerización desde $T_m$ = 600 K. La diferencia no tiene consecuencias prácticas. Con los parámetros cinéticos de la Tabla 2.1 ($A_p$ = 3.1×10¹⁹ s⁻¹ y $B_p$ = 41 769 K, que intervienen en la Ec. 2.8), el tiempo característico de reacción, $1/(A_p e^{-B_p/T})$, es de unos 6×10¹⁰ s a 600 K y de unos 5×10⁵ s a 720 K; desciende a 1 ms a 1100 K y a 3 µs a 1300 K. En la escala temporal del pulso, la despolimerización solo es apreciable por encima de unos 1300 K.
 
-**S0.9 · 720 K frente a 600 K**
+**S0.10 · Emisión de partículas (limitación física)**
 
-El texto dice que los enlaces C–C se disocian a 720 K, pero el modelo integra la despolimerización desde $T_m$ = 600 K. En la práctica no hay conflicto: con los parámetros cinéticos de Wu (Tabla 2.1: $A_p$ = 3.1×10¹⁹ s⁻¹, $B_p$ = 41 769 K, que entran en la Ec. 2.8), el tiempo de reacción $1/(A_p e^{-B_p/T})$ es de unos $6\times10^{10}$ s a 600 K y de unos $5\times10^{5}$ s a 720 K. Baja a 1 ms en 1100 K y a 3 µs en 1300 K. En la escala del pulso (µs) la ablación solo es apreciable por encima de unos 1300 K.
+El capítulo se propone analizar la emisión de partículas, pero el modelo no contiene ningún mecanismo que la produzca. Las conclusiones de los autores al respecto se infieren del espesor de la capa fundida mostrado en las Figs. 2.10 y 2.14 (Paso 11, resultados).
 
-**S0.10 · Partículas**
+### Aporte de energía y ley de conducción
 
-El capítulo se propone analizar la emisión de partículas, pero el modelo no tiene ningún mecanismo que la produzca. Las conclusiones sobre partículas se infieren del espesor del fundido que muestran las Figs. 2.10 y 2.14 (Paso 11, resultados).
+#### Formulación original
 
-### Fuente de calor y ley de conducción
+El arco aporta a la superficie una densidad de flujo de calor $I_0(t)$, en W/m². Una fracción se refleja, con coeficiente $R_r$, y otra puede absorberse en el volumen del material, con coeficiente de absorción $\alpha$. Wu et al. definen $I_0 = 0.05~V(t) I(t)/A_g$ (p. 30), expresión que se analiza en el Paso 2. La superficie pierde energía por radiación, $\sigma\varepsilon T_s^4$ (Ecs. 2.4 y 2.10), y la cola de la barra es adiabática (Ec. 2.5). El acoplamiento es unidireccional: la descarga determina $I_0(t)$, pero la masa ablacionada no modifica la descarga. La conducción sigue la ley de Fourier, $q = -k~\partial T/\partial x$.
 
-#### Ecuaciones de partida
+*Función en el modelo.* Define el aporte y las pérdidas de energía en todas las etapas.
 
-- El arco entrega un flujo de calor $I_0(t)$ a la superficie. Una fracción se refleja (coeficiente $R_r$) y otra puede absorberse en volumen (coeficiente $\alpha$). Wu lo define en la p. 30 como $I_0 = 0.05 V(t)I(t)/A_g$; lo reviso en el Paso 2 (fuente de calor).
-- La superficie pierde energía por radiación, $\sigma\varepsilon T_s^4$ (término de las Ecs. 2.4 y 2.10).
-- La cola de la barra es adiabática (Ec. 2.5).
-- El acoplamiento es **en un solo sentido**: el circuito fija $I_0(t)$ y la masa ablacionada no modifica el circuito ni el plasma.
-- La conducción sigue la ley de Fourier, $q = -k \partial T/\partial x$.
+#### Evaluación
 
-Para qué sirve: define las entradas de energía de todas las etapas.
+**Clasificación: Supuesto implícito**
 
-#### Estado y análisis
+**S0.11 · Acoplamiento unidireccional (supuesto implícito)**
 
-**Estado: Ambiguo**
+En un PPT la masa ablacionada modifica la resistencia y la inductancia del plasma y, con ellas, la corriente. El modelo excluye esa retroalimentación. Para estudiar la respuesta del material el desacoplamiento es razonable, pero el $I_0(t)$ resultante no corresponde al de un propulsor en operación. Este punto se retoma en el Paso 2.
 
-**S0.11 · Acoplamiento en un solo sentido**
+**S0.12 · Ley de Fourier (supuesto implícito)**
 
-En un PPT real la masa ablacionada cambia la resistencia y la inductancia del plasma, y con ellas la corriente. Wu desacopla esos efectos. Es razonable para estudiar el material, pero el $I_0(t)$ resultante no es el de un propulsor real. Lo reviso en el Paso 2 (fuente de calor).
+Wu et al. emplean la ley de Fourier en este capítulo sin discutir su validez, mientras que en el capítulo 3, dedicado a pulsos láser, adoptan una formulación no-Fourier. La elección queda registrada como supuesto del modelo de arco.
 
-**S0.12 · Ley de Fourier**
-
-En este capítulo Wu usa la ley de Fourier sin discutirla. En el capítulo 3, para pulsos láser, los mismos autores usan conducción no-Fourier. Queda registrado como supuesto del modelo de arco.
-
-
-> **Resultado del paso 0:** modelo 1D de una cara promedio, PTFE homogéneo con fusión nítida en 600 K, tres etapas, masa que sale solo como monómero liberado de inmediato, fuente de calor impuesta desde el circuito y conducción de Fourier. Estado global: Ambiguo, por tres supuestos implícitos que reviso más adelante (S0.1, S0.8 y S0.11).
+> **Síntesis del paso 0:** el modelo describe una cara promedio en una dimensión, con PTFE homogéneo de fusión nítida a 600 K, tres etapas, pérdida de masa exclusivamente como monómero liberado de forma inmediata, aporte de energía impuesto por la descarga y conducción de Fourier. Tres supuestos implícitos condicionan la interpretación de los resultados: la uniformidad del flujo (S0.1), la liberación inmediata del monómero (S0.8) y el acoplamiento unidireccional (S0.11).
 >
-> **Con este resultado →** sé qué zonas tiene el dominio y qué fenómenos entran. El siguiente paso es revisar las propiedades del PTFE que alimentan todas las ecuaciones (Tabla 2.1).
+> **Implicación para el paso siguiente:** con el dominio y los fenómenos definidos, el paso siguiente examina las propiedades del material que alimentan todas las ecuaciones (Tabla 2.1).
 
 ---
 
 ## Paso 1: Propiedades del PTFE
 
-**Pregunta:** ¿con qué propiedades del material alimenta Wu las ecuaciones del modelo, y son coherentes entre sí?
+**Objetivo:** examinar las propiedades del material que Wu et al. introducen en las ecuaciones de gobierno, su origen y su coherencia interna.
 
-**Viene de:** Tabla 2.1 (p. 32). Las propiedades entran en las ecuaciones de conducción (Ecs. 2.3, 2.7, 2.16 y 2.17), en las condiciones de frontera (Ecs. 2.4 y 2.10), en la interfaz (Ecs. 2.11 y 2.12) y en la ablación (Ecs. 2.8, 2.14 y 2.15).
+**Referencia en el modelo original:** Tabla 2.1 (p. 32). Las propiedades intervienen en las ecuaciones de conducción (Ecs. 2.3, 2.7, 2.16 y 2.17), en las condiciones de frontera (Ecs. 2.4 y 2.10), en la condición de interfaz (Ecs. 2.11 y 2.12) y en la ablación (Ecs. 2.8, 2.14 y 2.15).
 
 ### Propiedades térmicas del sólido y del fundido
 
-#### Ecuaciones de partida
+#### Formulación original
 
-Wu da cada propiedad como función de la temperatura $T$ en K. El subíndice $c$ es el sólido cristalino ($T < T_m$) y el subíndice $a$, el fundido ($T \ge T_m$):
+Wu et al. expresan cada propiedad como función de la temperatura $T$, en K. El subíndice $c$ designa el sólido cristalino ($T < T_m$) y el subíndice $a$, el fundido ($T \ge T_m$):
 
-| Propiedad | Fase | Expresión de Wu |
+| Propiedad | Fase | Expresión de Wu et al. |
 |---|---|---|
 | Conductividad, W/(m·K) | sólido | $\lambda_c = (5.023 + 6.11\times10^{-2}T)\times10^{-2}$ |
 | | fundido | $\lambda_a = (87.53 - 0.14T + 5.82\times10^{-5}T^2)\times10^{-2}$ |
@@ -200,212 +197,187 @@ Wu da cada propiedad como función de la temperatura $T$ en K. El subíndice $c$
 | Calor específico, J/(kg·K) | sólido | $C_c = 514.9 + 1.563T$ |
 | | fundido | $C_a = 904.2 + 0.653T$ |
 
-Estas expresiones **no son ecuaciones numeradas** del texto: son filas de la Tabla 2.1 ("Calculation parameters", p. 32). Wu las usa como coeficientes dentro de las ecuaciones numeradas:
+Estas expresiones no son ecuaciones numeradas del texto, sino filas de la Tabla 2.1 ("Calculation parameters"). Intervienen como coeficientes en las ecuaciones numeradas:
 
-| Propiedad | Ecuaciones de Wu donde entra |
+| Propiedades | Ecuaciones de Wu et al. en que intervienen |
 |---|---|
 | $\rho_c$, $C_c$, $\lambda_c$ (sólido) | Ec. 2.3 (conducción en el sólido), Ecs. 2.4 y 2.5 (fronteras) y Ec. 2.11 (interfaz) |
 | $\rho_a$, $C_a$, $\lambda_a$ (fundido) | Ec. 2.7 (conducción en el fundido), Ec. 2.10 (frontera), Ec. 2.11 (interfaz) y Ec. 2.15 (flujo másico, solo $\rho_a$) |
-| las seis, con otros subíndices | Ecs. 2.16 a 2.20 (enfriamiento) y Ecs. 2.25 a 2.26 (coordenadas transformadas) |
+| las seis, con otra notación | Ecs. 2.16 a 2.20 (enfriamiento) y Ecs. 2.25 y 2.26 (coordenadas transformadas) |
 
-**Forma de cada expresión.** Escritas alrededor del inicio de su rango de uso, cada una se lee como un valor de partida más una variación por kelvin:
-
-| Propiedad | Forma | Valor al inicio | Pendiente al inicio | Cambio en su rango |
-|---|---|---|---|---|
-| $\lambda_c$ | recta | 0.232 W/(m·K) a 298 K | +6.1×10⁻⁴ W/(m·K²) | +79 % hasta 600 K |
-| $\rho_c$ | parábola | 2168 kg/m³ a 298 K | −0.46 kg/(m³·K) | −15 % hasta 600 K |
-| $C_c$ | recta | 981 J/(kg·K) a 298 K | +1.56 J/(kg·K²) | +48 % hasta 600 K |
-| $\lambda_a$ | parábola | 0.245 W/(m·K) a 600 K | −7.0×10⁻⁴ W/(m·K²) | −73 % hasta 1439 K |
-| $\rho_a$ | recta | 1650 kg/m³ a 600 K | −0.70 kg/(m³·K) | −36 % hasta 1439 K |
-| $C_a$ | recta | 1296 J/(kg·K) a 600 K | +0.65 J/(kg·K²) | +42 % hasta 1439 K |
-
-El rango del sólido va de 298 K a la fusión y el del fundido, de la fusión a la temperatura superficial máxima de la Fig. 2.9.
-
-Wu cita la tabla con las referencias [10, 11] del capítulo (p. 31), sin explicar cómo se obtuvieron las expresiones. La [10] está impresa como "Aral N." y la [11] como "Arai N."; "Aral" es una errata de "Arai": el mismo artículo (AIAA J. 17(6), 1979) aparece como "Arai N." en la referencia 1 del capítulo 3 del libro y como "Arai, Norio" en Gatsonis et al. (2007). En el modelo del grupo de WPI del que Wu parte (Gatsonis et al., 2007), las mismas propiedades son **rectas** en cada fase, construidas con dos valores medidos por Clark (1971) a dos temperaturas de referencia. Wu usa en cambio **parábolas** para $\lambda_a$ y $\rho_c$; esa forma no viene de Gatsonis et al., y no he podido verificar su origen en los trabajos de Arai. En cualquier caso son ajustes a mediciones, confiables solo en el rango de temperatura medido, y ni Wu ni la tabla indican ese rango.
-
-En el texto la conductividad se llama $k$ y en la tabla $\lambda$; son la misma propiedad.
-
-Con estas tres propiedades se obtiene la difusividad térmica, que controla qué tan rápido penetra el calor:
+En el texto la conductividad se denota $k$ y en la tabla, $\lambda$; se trata de la misma propiedad. Su combinación define la difusividad térmica, que gobierna la velocidad con que una perturbación de temperatura penetra en el material:
 
 $$a = \frac{\lambda}{\rho C}$$
 
+Evaluadas en el inicio de su intervalo de uso (de 298 K a la fusión para el sólido, y de la fusión a la temperatura superficial máxima de la Fig. 2.9 para el fundido), las expresiones se comportan como sigue:
+
+| Propiedad | Forma | Valor inicial | Pendiente inicial | Variación en el intervalo |
+|---|---|---|---|---|
+| $\lambda_c$ | lineal | 0.232 W/(m·K) a 298 K | +6.1×10⁻⁴ W/(m·K²) | +79 % hasta 600 K |
+| $\rho_c$ | cuadrática | 2168 kg/m³ a 298 K | −0.46 kg/(m³·K) | −15 % hasta 600 K |
+| $C_c$ | lineal | 981 J/(kg·K) a 298 K | +1.56 J/(kg·K²) | +48 % hasta 600 K |
+| $\lambda_a$ | cuadrática | 0.245 W/(m·K) a 600 K | −7.0×10⁻⁴ W/(m·K²) | −73 % hasta 1439 K |
+| $\rho_a$ | lineal | 1650 kg/m³ a 600 K | −0.70 kg/(m³·K) | −36 % hasta 1439 K |
+| $C_a$ | lineal | 1296 J/(kg·K) a 600 K | +0.65 J/(kg·K²) | +42 % hasta 1439 K |
+
+Wu et al. citan la tabla con las referencias [10, 11] del capítulo (p. 31), sin explicar cómo se obtuvieron las expresiones. La referencia [10] aparece impresa como "Aral N." y la [11] como "Arai N."; "Aral" es una errata de "Arai", ya que el mismo artículo (AIAA J. 17(6), 1979) figura como "Arai N." en la referencia 1 del capítulo 3 y como "Arai, Norio" en Gatsonis et al. (2007). En el modelo de Gatsonis et al. (2007), del que deriva la formulación de Wu et al., estas propiedades son funciones lineales en cada fase, construidas a partir de dos valores medidos por Clark (1971). Wu et al. emplean en cambio funciones cuadráticas para $\lambda_a$ y $\rho_c$, cuyo origen no he podido verificar en los trabajos de Arai.
+
 ![Anatomía de la barra: dónde actúa cada propiedad de la Tabla 2.1](../animaciones/paso1_anatomia.svg)
 
-Para qué sirve: son los coeficientes de todas las ecuaciones de conducción, de frontera y de interfaz del modelo (tabla de arriba).
+*Función en el modelo.* Las propiedades son los coeficientes de todas las ecuaciones de conducción, de frontera y de interfaz.
 
-#### Estado y análisis
+#### Evaluación
 
-**Estado: Ambiguo**
+**Clasificación: Información insuficiente**
 
-**S1.1 · Rango de validez no declarado**
+**S1.1 · Intervalo de validez no declarado (información insuficiente)**
 
-*La idea.* Las expresiones de la Tabla 2.1 son ajustes a mediciones, y un ajuste solo describe bien el material dentro del rango de temperatura en que se midió. Fuera de ese rango el polinomio sigue dando números, pero ya no hay datos que los respalden. Wu no dice hasta qué temperatura valen, y en la simulación la superficie llega a 1439 K (Fig. 2.9).
+*Fundamento físico.* Una correlación empírica solo describe el material dentro del intervalo de temperatura en que se obtuvieron los datos. Wu et al. no indican ese intervalo y aplican las funciones hasta 1439 K, la temperatura superficial máxima de la Fig. 2.9.
 
-*Por qué miro la conductividad del fundido.* Es una parábola, y toda parábola con coeficiente positivo en $T^2$ baja, llega a un mínimo y vuelve a subir. Esta tiene el mínimo en 1203 K, dentro de la zona que simula Wu. No sé si ese mínimo es del PTFE o solo de la forma del polinomio.
+*Evaluación cuantitativa.* La conductividad del fundido es cuadrática con coeficiente positivo en $T^2$; por lo tanto, presenta un mínimo, de 0.033 W/(m·K), a 1203 K, dentro del intervalo simulado. No es posible determinar a partir del texto si ese mínimo representa el comportamiento del PTFE o es un efecto de la forma funcional. La difusividad del fundido se reduce en consecuencia, y con ella la longitud de difusión térmica, del orden de $\sqrt{a t}$:
 
-*Qué es la difusividad.* La difusividad $a = \lambda/(\rho C)$ dice qué tan rápido se propaga el calor hacia adentro: en un tiempo $t$ el calor alcanza una distancia del orden de $\sqrt{a t}$.
-
-| T [K] | $\lambda_a$ [W/(m·K)] | $a$ del fundido [m²/s] | Distancia en 1 µs |
+| T [K] | $\lambda_a$ [W/(m·K)] | $a$ del fundido [m²/s] | Longitud de difusión en 1 µs |
 |---|---|---|---|
 | 600 | 0.245 | 1.14×10⁻⁷ | 0.34 µm |
 | 900 | 0.087 | 4.0×10⁻⁸ | 0.20 µm |
 | 1203 | 0.033 | 1.6×10⁻⁸ | 0.13 µm |
 | 1439 | 0.066 | 3.4×10⁻⁸ | 0.18 µm |
 
-*Por qué cambia el resultado.* Con difusividad baja el calor no alcanza a entrar y se queda en la superficie, que se calienta más. Como la despolimerización depende de forma exponencial de la temperatura (Arrhenius, Ec. 2.8), unos pocos kelvin de diferencia cambian mucho la masa ablacionada. Si el mínimo de 1203 K es un efecto del polinomio, el modelo puede estar calculando una superficie más caliente y más ablación de la real.
+*Implicaciones sobre el modelo.* Una difusividad menor reduce la conducción hacia el interior y eleva la temperatura superficial. Como la tasa de despolimerización depende exponencialmente de la temperatura (Ec. 2.8), una diferencia de pocos kelvin modifica de forma apreciable la masa ablacionada. Si el mínimo de 1203 K fuera un artefacto de la correlación, el modelo sobrestimaría la temperatura superficial y la ablación. Gatsonis et al. (2007, sec. V.S) señalan además que las propiedades del PTFE a alta temperatura están poco caracterizadas, dependen del método de fabricación y modifican varias veces el flujo másico calculado (su Fig. 16).
 
-*Lo que dice la literatura.* Gatsonis et al. (2007, sec. V.S) advierten que las propiedades del PTFE a alta temperatura están poco caracterizadas y dependen del método de fabricación, y muestran que el flujo másico calculado cambia varias veces según el conjunto de propiedades que se use (su Fig. 16).
+**S1.2 · No linealidad de la conducción (consistencia matemática)**
 
-**S1.2 · Por la forma de las expresiones, la conducción es no lineal**
-
-*La idea.* Si $\lambda$, $\rho$ y $C$ fueran constantes, la ecuación de conducción sería lineal: al duplicar el flujo de calor se duplica el aumento de temperatura, se pueden sumar soluciones y existen fórmulas exactas, como la Ec. 2.27. En Wu las propiedades dependen de $T$, y la Ec. 2.3 queda con coeficientes que dependen de la propia incógnita:
+Si $\lambda$, $\rho$ y $C$ fueran constantes, la ecuación de conducción sería lineal: la respuesta térmica sería proporcional al flujo impuesto, admitiría superposición y tendría soluciones analíticas como la Ec. 2.27. Con propiedades dependientes de la temperatura, la Ec. 2.3 adopta la forma
 
 $$\rho(T) C(T) \frac{\partial T}{\partial t} = \frac{\partial}{\partial x}\left(\lambda(T) \frac{\partial T}{\partial x}\right)$$
 
-La temperatura que se quiere calcular cambia los coeficientes mientras se calcula. Eso es una ecuación no lineal: no hay fórmula general, duplicar el flujo no duplica la temperatura y hay que resolverla numéricamente, paso a paso en el tiempo.
+cuyos coeficientes dependen de la propia incógnita. La ecuación es no lineal y requiere solución numérica. En consecuencia, la validación de Wu et al. con la Ec. 2.27, que supone propiedades constantes, verifica la resolución de la ecuación lineal, pero no la parte no lineal empleada en las simulaciones; este punto se examina en el Paso 10 (validación).
 
-*Consecuencia para la validación.* Wu valida su código con la Ec. 2.27, que solo vale con propiedades constantes. Esa prueba muestra que el código resuelve bien la ecuación lineal, pero no prueba la parte no lineal que usa en la simulación real. Lo reviso en el Paso 10 (validación).
+La forma funcional de cada correlación determina además dónde deja de tener significado físico:
 
-*Dónde deja de tener sentido cada forma.*
-
-| Expresión | Qué pasa | ¿Afecta al modelo? |
+| Expresión | Comportamiento | Relevancia en el intervalo del modelo |
 |---|---|---|
-| $\rho_c$ (parábola) | máximo en 188 K: por debajo, la densidad bajaría al enfriar | no, el modelo empieza en 298 K |
-| $\rho_a$ (recta) | densidad cero en 2957 K, lo cual es imposible | no, el modelo llega a 1439 K |
-| $\lambda_a$ (parábola) | mínimo en 1203 K y después la conductividad sube | **sí**, cae dentro de 600 a 1439 K |
+| $\rho_c$ (cuadrática) | máximo a 188 K | ninguna; el modelo parte de 298 K |
+| $\rho_a$ (lineal) | densidad nula a 2957 K | ninguna; el modelo alcanza 1439 K |
+| $\lambda_a$ (cuadrática) | mínimo a 1203 K | dentro del intervalo de 600 a 1439 K |
 
-Por eso S1.1 se concentra en la conductividad del fundido: es la única cuyo comportamiento raro ocurre donde el modelo trabaja.
+Solo la conductividad del fundido presenta un comportamiento anómalo dentro del intervalo simulado, lo que justifica el análisis de S1.1.
 
-**S1.3 · Saltos en la fusión**
+**S1.3 · Discontinuidades en la fusión (pendiente de verificación)**
 
-*La idea.* Al fundirse, en $T_m$ = 600 K, el material pasa de las ecuaciones del sólido a las del fundido y sus propiedades cambian de golpe:
+En la fusión, a 600 K, las propiedades cambian de forma discontinua:
 
-| Propiedad | Sólido | Fundido | Qué significa |
+| Propiedad | Sólido | Fundido | Razón |
 |---|---|---|---|
-| $\lambda$ [W/(m·K)] | 0.417 | 0.245 | el fundido conduce 1.7 veces peor: cuando la superficie se funde, el calor se acumula más ahí |
-| $\rho$ [kg/m³] | 1836 | 1650 | el fundido es 11 % menos denso: el material se expande al fundirse |
-| $C$ [J/(kg·K)] | 1453 | 1296 | el fundido necesita menos energía por kelvin para calentarse |
+| $\lambda$ [W/(m·K)] | 0.417 | 0.245 | 1.70 |
+| $\rho$ [kg/m³] | 1836 | 1650 | 1.11 |
+| $C$ [J/(kg·K)] | 1453 | 1296 | 1.12 |
 
-Los saltos no son un error: el cambio de fase los produce, y el modelo los maneja con la condición de interfaz (Ec. 2.11).
+Las discontinuidades son propias del cambio de fase y el modelo las trata mediante la condición de interfaz (Ec. 2.11). La menor conductividad del fundido favorece la acumulación de energía cerca de la superficie una vez iniciada la fusión, y la menor densidad corresponde a una expansión del material. La disminución del calor específico al fundirse no contradice ninguna ecuación, pero no está justificada en el texto; debe contrastarse con la fuente original (Arai, 1979).
 
-*Por qué marco el calor específico.* En muchos materiales el calor específico del líquido es igual o mayor que el del sólido. Aquí baja, y puede ser un rasgo del ajuste más que del PTFE. No contradice ninguna ecuación; lo registro para confirmarlo en los trabajos de Arai.
+**S1.4 · Variación de la densidad del fundido (limitación física)**
 
-**S1.4 · La densidad del fundido cambia mucho**
-
-*La idea.* El fundido pasa de 1650 kg/m³ en 600 K a 1063 kg/m³ en 1439 K: pierde un 36 % de densidad. Si la masa se conserva y la densidad baja, el volumen tiene que crecer: una capa de fundido de 1 µm se haría unas 1.55 veces más gruesa (1650/1063).
-
-*El problema.* El modelo 1D mantiene fijas las posiciones $x$: el material no se mueve ni se estira. Usa $\rho(T)$ en la ecuación de energía, pero no deja que el material se expanda, así que cambia la densidad sin cambiar el volumen y la masa no se conserva exactamente.
-
-*Cómo lo manejan los modelos de esta familia.* Gatsonis et al. (2007) reconocen que desprecian la dilatación térmica, y por eso calculan la recesión con la densidad del sólido antes de calentarse y no con la de la superficie. Es la misma idea de la corrección C1: S1.4 y S1.5 son dos caras del mismo supuesto, que el modelo ignora la dilatación.
+Entre 600 y 1439 K la densidad del fundido disminuye de 1650 a 1063 kg/m³, un 36 %. A masa constante, el volumen debe aumentar en la misma proporción: una capa fundida de 1 µm se engrosaría en un factor 1650/1063 ≈ 1.55. El modelo unidimensional, sin embargo, mantiene fijas las coordenadas materiales: utiliza $\rho(T)$ en la ecuación de energía pero no incluye el desplazamiento asociado a la dilatación, de modo que la conservación de la masa no se satisface de forma explícita. Gatsonis et al. (2007) reconocen que desprecian la dilatación térmica y, por esa razón, calculan la recesión con la densidad del material antes de calentarse. S1.4 y S1.5 son, por lo tanto, consecuencias del mismo supuesto.
 
 [Ver simulación del Paso 1](https://colab.research.google.com/github/sarahaleja/PPT/blob/main/simulaciones/paso1_propiedades.ipynb)
 
 ### Densidad de referencia
 
-#### Ecuaciones de partida
+#### Formulación original
 
-| Símbolo | Valor | Definición según Wu |
+| Símbolo | Valor | Definición según Wu et al. |
 |---|---|---|
-| $\rho_{ref}$ | 1933 kg/m³ | densidad de referencia del PTFE a $T_c$ = 298 K |
+| $\rho_{ref}$ | 1933 kg/m³ | "reference density of PTFE ($T_c$ = 298 K)" (p. 26) |
 
-Entra en la velocidad de recesión de la superficie (Ec. 2.14):
+La densidad de referencia interviene en la velocidad de recesión de la superficie (Ec. 2.14):
 
 $$v = -\frac{\dot m}{\rho_{ref}}$$
 
-Para qué sirve: convierte el flujo másico ablacionado en cuánto retrocede la superficie (Paso 6, flujo másico y recesión).
+donde $\dot m$ es el flujo másico ablacionado por unidad de área, en kg/(m²·s).
 
-#### Estado y análisis
+*Función en el modelo.* Convierte el flujo másico en velocidad de retroceso de la superficie (Paso 6, flujo másico y recesión).
 
-**Estado: Ambiguo**
+#### Evaluación
 
-**S1.5 · La densidad de referencia no coincide con la densidad del sólido de la misma tabla**
+**Clasificación: Inconsistencia física**
 
-*La idea.* Wu define $\rho_{ref}$ como la densidad del PTFE a $T_c$ = 298 K (p. 26); el subíndice $c$ es el del sólido. La misma Tabla 2.1 da la densidad del sólido como función de $T$, $\rho_c = (2.119 + 7.92\times10^{-4}T - 2.105\times10^{-6}T^2)\times10^{3}$. Evaluada en 298 K:
+**S1.5 · Discrepancia entre la densidad de referencia y la densidad del sólido (inconsistencia física de alcance limitado)**
+
+*Fundamento físico.* Wu et al. definen $\rho_{ref}$ como la densidad del PTFE a $T_c$ = 298 K, donde el subíndice $c$ corresponde al sólido. La misma Tabla 2.1 proporciona la densidad del sólido como función de la temperatura. Evaluada a 298 K:
 
 | Término | Cálculo | Valor |
 |---|---|---|
 | constante | 2.119 | 2.119 |
 | lineal | 7.92×10⁻⁴ × 298 | +0.236 |
 | cuadrático | 2.105×10⁻⁶ × 298² | −0.187 |
-| suma × 10³ | | **2168 kg/m³** |
+| suma × 10³ | | 2168 kg/m³ |
 
-Para el mismo estado la tabla da 2168 kg/m³ en una fila y 1933 kg/m³ en otra. Busqué si 1933 corresponde a otro estado de la tabla y no coincide con ninguno:
+Para un mismo estado, la tabla asigna 2168 kg/m³ en una fila y 1933 kg/m³ en otra. El valor de 1933 kg/m³ tampoco corresponde a ningún otro estado descrito por la tabla:
 
-| Posibilidad | Resultado |
+| Posibilidad examinada | Resultado |
 |---|---|
 | sólido a 298 K | 2168 kg/m³ |
-| fundido a 298 K (extrapolando su recta) | 1861 kg/m³ |
-| temperatura a la que el sólido tiene 1933 kg/m³ | unos 540 K |
-| temperatura a la que el fundido tendría 1933 kg/m³ | unos 196 K, donde no hay fundido |
+| fundido a 298 K, extrapolando su correlación | 1861 kg/m³ |
+| temperatura a la que el sólido tiene 1933 kg/m³ | aproximadamente 540 K |
+| temperatura a la que el fundido tendría 1933 kg/m³ | aproximadamente 196 K, fuera de su dominio |
 
-*Dónde entra cada densidad.* En el capítulo aparecen cinco valores, y cada uno entra en ecuaciones distintas:
+*Evaluación cuantitativa.* En el capítulo aparecen cinco valores de densidad, cada uno asociado a una ecuación distinta:
 
-| Densidad | Valor | Ecuación | Para qué |
+| Densidad | Valor | Ecuación | Función |
 |---|---|---|---|
-| $\rho_c(T)$ | 2168 a 298 K, 1836 a 600 K | Ec. 2.3 | calentar el sólido |
-| $\rho_a(T)$ | 1650 a 600 K | Ecs. 2.7 y 2.15 | calentar el fundido y calcular la masa ablacionada |
-| $\rho_m$ | promedio de sólido y fundido en $T_m$, unos 1743 | Ecs. 2.11 y 2.12 | avance del frente de fusión |
-| $\rho_{ref}$ | 1933 | Ec. 2.14 | convertir la masa ablacionada en recesión |
-| $\rho_c$ constante | 1914 | validación, Ec. 2.27 (p. 29) | caso de prueba con propiedades constantes |
+| $\rho_c(T)$ | 2168 a 298 K; 1836 a 600 K | Ec. 2.3 | almacenamiento de energía en el sólido |
+| $\rho_a(T)$ | 1650 a 600 K | Ecs. 2.7 y 2.15 | almacenamiento de energía en el fundido y flujo másico |
+| $\rho_m$ | promedio de sólido y fundido en $T_m$, aproximadamente 1743 | Ecs. 2.11 y 2.12 | avance de la interfaz de fusión |
+| $\rho_{ref}$ | 1933 | Ec. 2.14 | conversión del flujo másico en recesión |
+| $\rho_c$ constante | 1914 | Ec. 2.27 (validación, p. 29) | caso de prueba con propiedades constantes |
 
-Dos detalles de notación: $\rho_m$ es el promedio de sólido y fundido en la Ec. 2.11, pero en las Ecs. 2.16 y 2.26 el mismo símbolo es la densidad del fundido; y Wu nunca da el valor numérico de $\rho_m$.
+El símbolo $\rho_m$ designa el promedio de sólido y fundido en la Ec. 2.11, pero la densidad del fundido en las Ecs. 2.16 y 2.26; su valor numérico no se reporta. En la sección de resultados (2.3) la densidad no vuelve a mencionarse, de modo que el uso de 1933 kg/m³ en la recesión de la Fig. 2.10 es una inferencia a partir de la Ec. 2.14 y de la Tabla 2.1.
 
-*Qué dice la resolución.* En la sección de resultados (2.3, Figs. 2.8 a 2.14) Wu no vuelve a mencionar la densidad. Que la recesión de la Fig. 2.10 se calculó con 1933 kg/m³ es una inferencia a partir de la Ec. 2.14 y la Tabla 2.1, no algo que los autores confirmen.
+*Implicaciones sobre el modelo.* $\rho_{ref}$ solo interviene en la Ec. 2.14. No afecta la temperatura ni el flujo másico, que la Ec. 2.15 calcula con $\rho_a$; por lo tanto, tampoco la masa ablacionada por pulso. Lo que modifica es la velocidad de recesión, un 12 % mayor con 1933 kg/m³ que con 2168 kg/m³, y con ella la longitud de propelente consumida por pulso. El efecto sobre la posición de la superficie en la simulación es despreciable, porque la recesión, del orden de 0.1 µm, es pequeña frente al espesor de la capa fundida.
 
-*Qué afecta en los cálculos.* $\rho_{ref}$ solo entra en la recesión, $v = -\dot m/\rho_{ref}$:
-
-| Resultado | ¿Cambia con $\rho_{ref}$? |
-|---|---|
-| temperatura $T(x,t)$ | prácticamente no |
-| flujo másico $\dot m$ y masa ablacionada por pulso | no: la Ec. 2.15 usa $\rho_a$ |
-| velocidad de recesión y retroceso de la superficie | sí: con 1933 sale 12 % mayor que con 2168 |
-| posición de la superficie en la simulación | casi nada: el retroceso es del orden de 0.1 µm frente a una capa fundida de 1 a 2 µm |
-
-La masa ablacionada, que es la que importa para el empuje, no cambia. Lo que cambia es cuánta barra se consume por pulso, que sirve para estimar cuántos disparos aguanta el propelente.
-
-*Por qué queda como Ambiguo y no como Error.* El mismo valor de 1933 kg/m³ aparece como densidad de referencia en las tablas de parámetros de los capítulos 3 y 5, así que es un valor elegido a propósito y no una errata. Lo que Wu no explica es de dónde sale ni por qué no coincide con su propia función del sólido a 298 K.
+El mismo valor de 1933 kg/m³ figura como densidad de referencia en los capítulos 3 y 5, lo que sugiere un valor adoptado deliberadamente y no una errata. Su origen, sin embargo, no se documenta.
 
 [Ver corrección propuesta C1](02_correcciones.md#c1)
 
 ### Coeficientes ópticos y de superficie
 
-#### Ecuaciones de partida
+#### Formulación original
 
-| Símbolo | Valor en la tabla | En SI | Dónde entra |
+| Símbolo | Valor en la tabla | En SI | Ecuaciones |
 |---|---|---|---|
 | $\alpha_c$ | 0.056 cm⁻¹ | 5.6 m⁻¹ | absorción en el sólido (Ecs. 2.1 a 2.3) |
 | $\alpha_a$ | 0.22 cm⁻¹ | 22 m⁻¹ | absorción en el fundido (Ec. 2.7) |
-| $\varepsilon$ | ~0.92 | no aplica | radiación de la superficie (Ecs. 2.4 y 2.10) |
-| $R_r$ | no aparece | no aplica | reflexión en la superficie (Ecs. 2.2, 2.4, 2.10 y 2.11) |
+| $\varepsilon$ | ~0.92 | no aplica | emisión de la superficie (Ecs. 2.4 y 2.10) |
+| $R_r$ | no reportado | no aplica | reflexión en la superficie (Ecs. 2.2, 2.4, 2.10 y 2.11) |
 
-Para qué sirve: reparten el flujo del arco entre lo que se refleja, lo que se absorbe en volumen y lo que la superficie emite.
+*Función en el modelo.* Distribuyen la densidad de flujo del arco entre la fracción reflejada, la absorbida en el volumen y la emitida por la superficie.
 
-#### Estado y análisis
+#### Evaluación
 
-**Estado: Ambiguo**
+**Clasificación: Información insuficiente**
 
-**S1.6 · Falta el coeficiente de reflexión**
+**S1.6 · Coeficiente de reflexión no reportado (información insuficiente)**
 
-$R_r$ aparece en cuatro ecuaciones, pero no está en la Tabla 2.1 ni en el texto del capítulo. Sin él el modelo no se puede reproducir exactamente.
+$R_r$ interviene en cuatro ecuaciones, pero no figura en la Tabla 2.1 ni en el texto del capítulo. Sin este valor, el modelo no puede reproducirse con exactitud.
 
-**S1.7 · La absorción en volumen es despreciable**
+**S1.7 · Magnitud de la absorción volumétrica (consistencia física)**
 
-La profundidad de penetración es $1/\alpha$: 18 cm en el sólido y 4.5 cm en el fundido. En la capa que se calienta durante un pulso, del orden de 1 µm, se absorbe una fracción $\alpha \cdot 1\ \mu\text{m}$:
+La longitud de penetración, $1/\alpha$, es de 18 cm en el sólido y de 4.5 cm en el fundido. En la capa calentada durante un pulso, del orden de 1 µm, la fracción absorbida es aproximadamente $\alpha \cdot 1~\mu\text{m}$:
 
 | Fase | Fracción absorbida en 1 µm |
 |---|---|
-| Sólido | 5.6×10⁻⁶ |
-| Fundido | 2.2×10⁻⁵ |
+| sólido | 5.6×10⁻⁶ |
+| fundido | 2.2×10⁻⁵ |
 
-En la práctica toda la energía del arco entra por la superficie. Esto importa en el Paso 3 (calentamiento sin fusión, Ecs. 2.1 a 2.5), donde la energía aparece a la vez como flujo superficial y como fuente en volumen.
+Prácticamente toda la energía del arco ingresa, por lo tanto, a través de la superficie. Este resultado es relevante en el Paso 3 (calentamiento sin fusión, Ecs. 2.1 a 2.5), donde la misma energía aparece como flujo superficial y como generación volumétrica.
 
-**S1.8 · Errata en la tabla**
+**S1.8 · Errata en la Tabla 2.1**
 
-La fila de $\alpha_a$ dice "Absorption system" en lugar de "Absorption coefficient".
+La fila correspondiente a $\alpha_a$ indica "Absorption system" en lugar de "Absorption coefficient".
 
-### Calores latentes y cinética
+### Entalpías y cinética de despolimerización
 
-#### Ecuaciones de partida
+#### Formulación original
 
 | Símbolo | Valor | Significado |
 |---|---|---|
@@ -415,138 +387,130 @@ La fila de $\alpha_a$ dice "Absorption system" en lugar de "Absorption coefficie
 | $A_p$ | 3.1×10¹⁹ s⁻¹ | factor de frecuencia |
 | $B_p$ | 41 769 K | temperatura de activación |
 
-Wu relaciona la temperatura de activación con la energía de activación mediante la Ec. 2.9:
+La temperatura de activación se relaciona con la energía de activación mediante la Ec. 2.9:
 
-$$B_p = \frac{E_T}{R}, \qquad R = 83.14\ \text{J/(kg·K)}$$
+$$B_p = \frac{E_T}{R}, \qquad R = 83.14~\text{J/(kg·K)}$$
 
-Para qué sirve: $H_m$ entra en la interfaz entre sólido y fundido (Ecs. 2.11 y 2.12) y $H_p$, $A_p$ y $B_p$ en la despolimerización (Ecs. 2.8 y 2.15).
+*Función en el modelo.* $H_m$ interviene en la condición de interfaz (Ecs. 2.11 y 2.12); $H_p$, $A_p$ y $B_p$, en la despolimerización (Ecs. 2.8 y 2.15).
 
-#### Estado y análisis
+#### Evaluación
 
-**Estado: Correcto**
+**Clasificación: Consistencia**
 
-**S1.9 · Consistencia de la cinética**
+**S1.9 · Coherencia de los parámetros cinéticos (consistencia matemática)**
 
-$$\frac{E_T}{R} = \frac{3.473\times10^{6}}{83.14} = 41 773\ \text{K}$$
+$$\frac{E_T}{R} = \frac{3.473\times10^{6}}{83.14} = 41~773~\text{K}$$
 
-Coincide con $B_p$ = 41 769 K con una diferencia de 0.01 %. La constante $R$ = 83.14 J/(kg·K) está por unidad de masa: es la constante universal, 8.314 J/(mol·K), dividida entre la masa molar del C₂F₄, 0.100 kg/mol.
+El resultado coincide con $B_p$ = 41 769 K dentro de un 0.01 %. La constante $R$ = 83.14 J/(kg·K) está expresada por unidad de masa: corresponde a la constante universal, 8.314 J/(mol·K), dividida por la masa molar del C₂F₄, 0.100 kg/mol.
 
-**S1.10 · Energía de despolimerización**
+**S1.10 · Energía de despolimerización (consistencia física)**
 
-$H_p$ es positiva en todo el rango del modelo: 1.61×10⁶ J/kg en 600 K y 1.37×10⁶ J/kg en 1439 K.
+$H_p$ es positiva en todo el intervalo del modelo: 1.61×10⁶ J/kg a 600 K y 1.37×10⁶ J/kg a 1439 K.
 
 ### Parámetros del circuito
 
-#### Ecuaciones de partida
+#### Formulación original
 
 | Símbolo | Valor | Significado |
 |---|---|---|
 | $w$ | 15 mm | ancho de los electrodos |
-| $h$ | 45 mm | separación de los electrodos |
+| $h$ | 45 mm | separación entre electrodos |
 | $C$ | 12 µF | capacitancia |
-| $V_0$ | 1500 V | voltaje de carga |
+| $V_0$ | 1500 V | tensión de carga |
 | $R_{eq}$ | 25.28 mΩ | resistencia equivalente del circuito |
 | $L_{eq}$ | 51.33 nH | inductancia equivalente del circuito |
 
-Para qué sirve: definen la descarga y, con ella, el flujo de calor $I_0(t)$.
+*Función en el modelo.* Determinan la descarga y, a través de ella, la densidad de flujo de calor $I_0(t)$.
 
-#### Estado y análisis
+#### Evaluación
 
-*Fila de definiciones: estos valores se revisan en el Paso 2 (fuente de calor).*
+*Fila de definiciones: estos parámetros se evalúan en el Paso 2 (acoplamiento entre la descarga y la superficie).*
 
-> **Resultado del paso 1:** las propiedades están completas salvo $R_r$; la cinética es consistente ($B_p = E_T/R$), pero la densidad de referencia no coincide con la función del sólido de la misma tabla y las funciones del fundido se usan hasta 1439 K sin rango de validez declarado. Estado global: Ambiguo: no hay errores, pero sí datos sin fuente o sin rango declarado (S1.1, S1.5 y S1.6).
+> **Síntesis del paso 1:** las propiedades están completas salvo $R_r$ y los parámetros cinéticos son coherentes entre sí ($B_p = E_T/R$). Las correlaciones del fundido se aplican hasta 1439 K sin intervalo de validez declarado (S1.1), la densidad de referencia no coincide con la densidad del sólido de la misma tabla (S1.5) y el coeficiente de reflexión no se reporta (S1.6).
 >
-> **Con este resultado →** tengo los coeficientes de todas las ecuaciones. El siguiente paso es la fuente de calor: cómo el circuito de la Tabla 2.1 se convierte en el flujo $I_0(t)$ que recibe la superficie.
-
+> **Implicación para el paso siguiente:** con los coeficientes de todas las ecuaciones definidos, el paso siguiente examina cómo la descarga del circuito de la Tabla 2.1 se traduce en la densidad de flujo $I_0(t)$ que recibe la superficie.
 
 ---
 
-## Paso 2: Fuente de calor
+## Paso 2: Acoplamiento entre la descarga y la superficie
 
-**Pregunta:** ¿cómo convierte Wu la descarga del circuito en el flujo de calor $I_0(t)$ que recibe la superficie del PTFE?
+**Objetivo:** reconstruir cómo Wu et al. convierten la descarga del circuito en la densidad de flujo de calor $I_0(t)$ que recibe la superficie del PTFE.
 
-**Viene de:** p. 30 (texto debajo de la Ec. 2.29), Tabla 2.1 (parámetros del circuito) y sección 2.3.2 (efecto de la inductancia). $I_0(t)$ entra en las Ecs. 2.2 a 2.4, 2.7 y 2.10.
+**Referencia en el modelo original:** p. 30 (texto posterior a la Ec. 2.29), Tabla 2.1 (parámetros del circuito) y sección 2.3.2 (influencia de la inductancia). $I_0(t)$ interviene en las Ecs. 2.2 a 2.4, 2.7 y 2.10.
 
 ### Circuito equivalente
 
-#### Ecuaciones de partida
+#### Formulación original
 
-Wu escribe: "The discharge process of a PPT can be equivalent to that of an RLC circuit" (p. 30). Los parámetros están en la Tabla 2.1:
+Wu et al. indican que "the discharge process of a PPT can be equivalent to that of an RLC circuit" (p. 30), con los parámetros $C$ = 12 µF, $V_0$ = 1500 V, $R_{eq}$ = 25.28 mΩ y $L_{eq}$ = 51.33 nH (Tabla 2.1). No escriben la ecuación del circuito. Para un circuito RLC en serie con el condensador cargado inicialmente a $V_0$, la ecuación es
 
-| Símbolo | Valor | Significado |
-|---|---|---|
-| $C$ | 12 µF | capacitancia del banco |
-| $V_0$ | 1500 V | voltaje de carga |
-| $R_{eq}$ | 25.28 mΩ | resistencia equivalente del circuito |
-| $L_{eq}$ | 51.33 nH | inductancia equivalente del circuito |
+$$L_{eq}\frac{dI}{dt} + R_{eq} I + \frac{q}{C} = 0, \qquad I = -\frac{dq}{dt}, \qquad q(0) = C V_0,\quad I(0) = 0$$
 
-Wu no escribe la ecuación del circuito. La que corresponde a un RLC serie con el condensador cargado a $V_0$ es
+Con $\alpha = R_{eq}/(2L_{eq})$, $\omega_0 = 1/\sqrt{L_{eq}C}$ y $\omega_d = \sqrt{\omega_0^2 - \alpha^2}$, su solución es
 
-$$L_{eq}\frac{dI}{dt} + R_{eq} I + \frac{q}{C} = 0, \qquad I = -\frac{dq}{dt}, \qquad q(0) = C V_0,\ \ I(0) = 0$$
+$$I(t) = \frac{V_0}{L_{eq}\omega_d} e^{-\alpha t}\sin(\omega_d t)$$
 
-y su solución, con $\alpha = R_{eq}/(2L_{eq})$, $\omega_0 = 1/\sqrt{L_{eq}C}$ y $\omega_d = \sqrt{\omega_0^2 - \alpha^2}$, es
-
-$$I(t) = \frac{V_0}{L_{eq}\omega_d} e^{-\alpha t}\sin(\omega_d t), \qquad V_C(t) = V_0 e^{-\alpha t}\left[\cos(\omega_d t) + \frac{\alpha}{\omega_d}\sin(\omega_d t)\right]$$
+$$V_C(t) = V_0 e^{-\alpha t}\left[\cos(\omega_d t) + \frac{\alpha}{\omega_d}\sin(\omega_d t)\right]$$
 
 ![Anatomía de la descarga: el circuito RLC, el arco y la energía que llega a la superficie](../animaciones/paso2_circuito.svg)
 
-Para qué sirve: da la corriente $I(t)$ y el voltaje $V(t)$ con los que Wu calcula el flujo de calor.
+*Función en el modelo.* Proporciona la corriente $I(t)$ y la tensión $V(t)$ con las que se calcula la densidad de flujo de calor.
 
-#### Estado y análisis
+#### Evaluación
 
-**Estado: Ambiguo**
+**Clasificación: Información insuficiente**
 
-**S2.1 · Las ecuaciones del circuito no están escritas**
+**S2.1 · Ecuaciones del circuito no documentadas (información insuficiente)**
 
-Wu dice que la descarga equivale a un RLC, pero no escribe la ecuación, la solución ni las condiciones iniciales. Uso el RLC serie estándar con el condensador cargado a $V_0$; con él reproduzco la forma del flujo de la Fig. 2.8 (fila siguiente), así que es probable que sea el mismo.
+Wu et al. no escriben la ecuación del circuito, su solución ni las condiciones iniciales. La reconstrucción adopta el RLC en serie estándar. Como esta reconstrucción reproduce la forma de la densidad de flujo de la Fig. 2.8 (siguiente fila), es probable que coincida con la formulación de los autores, aunque no puede confirmarse.
 
-**S2.2 · Qué tipo de descarga da el circuito**
+**S2.2 · Régimen de la descarga (consistencia)**
 
 | Magnitud | Valor |
 |---|---|
-| energía almacenada $E_0 = \tfrac{1}{2}CV_0^2$ | 13.5 J |
-| amortiguamiento $\zeta = \alpha/\omega_0$ | 0.19 (subamortiguado: la corriente oscila) |
+| energía almacenada, $E_0 = \tfrac{1}{2}CV_0^2$ | 13.5 J |
+| razón de amortiguamiento, $\zeta = \alpha/\omega_0$ | 0.19 |
 | período de oscilación | 5.0 µs |
 | corriente máxima | 17.5 kA a 1.1 µs |
 
-*La idea.* Con $\zeta < 1$ la corriente no se apaga de una vez: cambia de signo varias veces mientras se amortigua. Por eso el flujo de la Fig. 2.8 tiene varios lóbulos y la descarga dura unos 15 µs.
+Con $\zeta < 1$ la descarga es subamortiguada: la corriente invierte su signo varias veces mientras decae. Esto explica que la densidad de flujo de la Fig. 2.8 presente varios lóbulos y que la descarga se prolongue durante unos 15 µs.
 
-**S2.3 · Resistencia e inductancia constantes**
+**S2.3 · Resistencia e inductancia constantes (supuesto implícito)**
 
-En un PPT real la lámina de plasma se mueve y la masa ablacionada cambia su resistencia y su inductancia. Wu las mantiene constantes, que es el acoplamiento en un solo sentido del Paso 0 (S0.11).
+En un PPT la lámina de plasma se desplaza y la masa ablacionada modifica su resistencia e inductancia. Mantenerlas constantes es la expresión, en el circuito, del acoplamiento unidireccional descrito en S0.11.
 
-### Flujo de calor a la superficie
+### Densidad de flujo de calor sobre la superficie
 
-#### Ecuaciones de partida
+#### Formulación original
 
-Wu escribe (p. 30): "According to the study results of Alexeev et al. [9], 5% of the input PPT discharge channel energy $E_{tr}$ is taken as the interaction energy between the PPT discharge arc and the propellant surface, and the ablated end surface of the propellant has an area $A_g = hw$. Then,"
+Wu et al. escriben (p. 30): "According to the study results of Alexeev et al. [9], 5% of the input PPT discharge channel energy $E_{tr}$ is taken as the interaction energy between the PPT discharge arc and the propellant surface, and the ablated end surface of the propellant has an area $A_g = hw$. Then,"
 
 $$I_0 = \frac{0.05~V(t)~I(t)}{A_g}$$
 
 | Símbolo | Valor | Significado |
 |---|---|---|
-| $V(t)$ | no se define | voltaje |
-| $I(t)$ | del circuito | corriente de descarga |
+| $V(t)$ | no definido | tensión |
+| $I(t)$ | solución del circuito | corriente de descarga |
 | $A_g = hw$ | 45 mm × 15 mm = 6.75 cm² | área de la cara expuesta |
-| 0.05 | Alexeev et al. (2003), ref. [9] | fracción de la energía que llega a la superficie |
+| 0.05 | Alexeev et al. (2003), ref. [9] | fracción de la energía de la descarga transferida a la superficie |
 
-Para qué sirve: es el flujo de calor que entra por la superficie en las condiciones de frontera de la etapa de calentamiento (Ec. 2.4) y de cambio de fase (Ec. 2.10).
+*Función en el modelo.* Es la densidad de flujo de calor impuesta en las condiciones de frontera de la etapa de calentamiento (Ec. 2.4) y de cambio de fase (Ec. 2.10).
 
-#### Estado y análisis
+#### Evaluación
 
-**Estado: Ambiguo**
+**Clasificación: Información insuficiente**
 
-**S2.4 · ¿Qué voltaje es $V(t)$?**
+**S2.4 · Tensión no definida (información insuficiente)**
 
-Wu no lo define. Hay dos lecturas posibles: el voltaje del condensador $V_C(t)$, que sale directamente del RLC, o el voltaje del arco entre los electrodos, que el modelo no calcula.
+Wu et al. no especifican a qué tensión corresponde $V(t)$. Caben dos interpretaciones: la tensión del condensador, $V_C(t)$, que se obtiene directamente del circuito, o la tensión del arco entre los electrodos, que el modelo no calcula.
 
-**S2.5 · El producto $V_C I$ cambia de signo**
+**S2.5 · Cambio de signo de $V_C I$ (inconsistencia física)**
 
-*La idea.* $V_C I$ es la potencia que entrega el condensador. Cuando es negativa, la energía vuelve al condensador desde la inductancia; no es energía que llegue al arco. Con los datos de la Tabla 2.1, $V_C I$ es negativo el 44 % del tiempo. Un flujo de calor negativo no tiene sentido físico, así que para usarlo hay que tomar su valor absoluto o anularlo.
+El producto $V_C I$ es la potencia que entrega el condensador. Cuando es negativo, la energía regresa al condensador desde la inductancia y no se disipa en el arco. Con los parámetros de la Tabla 2.1, $V_C I$ es negativo durante el 44 % de la descarga. Una densidad de flujo de calor negativa carece de sentido físico en este contexto; si $V(t) = V_C(t)$, la expresión requiere tomar el valor absoluto o anular los intervalos negativos, operación que el texto no menciona.
 
-**S2.6 · La Fig. 2.8 corresponde a $0.05~|V_C I|/A_g$**
+**S2.6 · Comparación con la Fig. 2.8 (pendiente de verificación)**
 
-Calculé el flujo de las dos formas y comparé los máximos de cada lóbulo con la Fig. 2.8:
+Para identificar la interpretación más probable, calculé la densidad de flujo con dos lecturas de la expresión y comparé los máximos de cada lóbulo con la Fig. 2.8:
 
 | Lóbulo | Fig. 2.8 (lectura visual) | $0.05~\lvert V_C I\rvert/A_g$ | $0.05~I^2R_{eq}/A_g$ |
 |---|---|---|---|
@@ -556,311 +520,298 @@ Calculé el flujo de las dos formas y comparé los máximos de cada lóbulo con 
 | 4 | ~0.10×10⁹ | 0.12×10⁹ | 0.01×10⁹ |
 | 5 | ~0.09×10⁹ | 0.10×10⁹ | no aplica |
 
-Con $|V_C I|$ coinciden el máximo, el instante del máximo y el patrón de lóbulos de a pares con alturas parecidas. Con $I^2R_{eq}$ el máximo sale a la mitad y los lóbulos son la mitad de frecuentes. Concluyo que Wu usó el voltaje del condensador y el valor absoluto, aunque no lo diga.
+La lectura $0.05~|V_C I|/A_g$ reproduce el valor y el instante del máximo, así como la secuencia de lóbulos agrupados por pares de altura similar; la lectura $0.05~I^2R_{eq}/A_g$ produce un máximo de la mitad y lóbulos con la mitad de frecuencia. La coincidencia constituye evidencia a favor de que Wu et al. emplearon la tensión del condensador y el valor absoluto, pero no demuestra que ese haya sido su procedimiento, que no está documentado.
 
-**S2.7 · Con esa lectura, la fracción real no es 5 %**
+**S2.7 · Balance de energía con la lectura $\lvert V_C I\rvert$ (inconsistencia física condicionada a S2.6)**
 
 | Integral sobre la descarga | Valor |
 |---|---|
-| $\int V_C I~dt$ (energía que sale del condensador) | 13.5 J $= E_0$ |
+| $\int V_C I~dt$, energía entregada por el condensador | 13.5 J $= E_0$ |
 | $\int \lvert V_C I\rvert~dt$ | 24.5 J |
-| energía que recibe la superficie con $0.05~\lvert V_C I\rvert$ | 1.23 J, es decir **9.1 % de $E_0$** |
-| energía que recibe la superficie con $0.05~I^2R_{eq}$ | 0.675 J, es decir 5 % de $E_0$ |
+| energía depositada en la cara con $0.05~\lvert V_C I\rvert$ | 1.23 J, el 9.1 % de $E_0$ |
+| energía depositada en la cara con $0.05~I^2R_{eq}$ | 0.675 J, el 5 % de $E_0$ |
 
-Al tomar el valor absoluto, la energía que vuelve al condensador se cuenta como si llegara al arco. El resultado es que la superficie recibe el 9.1 % de la energía almacenada, no el 5 % que Wu declara. La lectura $I^2R_{eq}$, la potencia que se disipa en la resistencia del circuito, conserva exactamente el 5 %.
+El valor absoluto contabiliza como energía transferida al arco la que regresa al condensador. Si la interpretación de S2.6 es correcta, la superficie recibe el 9.1 % de la energía almacenada y no el 5 % declarado. La lectura basada en la potencia disipada, $I^2R_{eq}$, conserva exactamente esa fracción.
 
-**S2.8 · De dónde sale el 5 %**
+**S2.8 · Origen de la fracción del 5 % (supuesto explícito)**
 
-El valor viene de mediciones de Alexeev et al. (2003) en otro propulsor. Wu lo aplica sin discutir si vale para su geometría y su circuito.
+La fracción proviene de mediciones de Alexeev et al. (2003) en otro propulsor. Wu et al. la adoptan sin discutir su aplicabilidad a su geometría ni a su circuito.
 
 [Ver simulación del Paso 2](https://colab.research.google.com/github/sarahaleja/PPT/blob/main/simulaciones/paso2_fuente.ipynb)
 
 [Ver corrección propuesta C2](02_correcciones.md#c2)
 
-### Efecto de la inductancia
+### Influencia de la inductancia
 
-#### Ecuaciones de partida
+#### Formulación original
 
-En la sección 2.3.2 Wu repite el cálculo con $L_{eq}$ = 4, 24 y 44 nH, con los demás parámetros iguales, y afirma que "as the circuit inductance decreases, the damping of the discharge circuit increases, the peak heat flux increases, the oscillation decreases, and the energy is released rapidly" (Fig. 2.11).
+En la sección 2.3.2, Wu et al. repiten el cálculo con $L_{eq}$ = 4, 24 y 44 nH, manteniendo los demás parámetros, y afirman que "as the circuit inductance decreases, the damping of the discharge circuit increases, the peak heat flux increases, the oscillation decreases, and the energy is released rapidly" (Fig. 2.11).
 
-Para qué sirve: muestra cómo cambia la ablación con la forma de la descarga (Paso 11, resultados).
+*Función en el modelo.* Permite analizar cómo la forma de la descarga modifica la ablación (Paso 11, resultados).
 
-#### Estado y análisis
+#### Evaluación
 
-**Estado: Correcto**
+**Clasificación: Consistencia**
 
-**S2.9 · Las tendencias son las del RLC**
+**S2.9 · Tendencias con la inductancia (consistencia física)**
 
-| $L_{eq}$ | $\zeta$ | Período | Máximo de $0.05\lvert V_C I\rvert/A_g$ |
+| $L_{eq}$ | $\zeta$ | Período | Máximo de $0.05~\lvert V_C I\rvert/A_g$ |
 |---|---|---|---|
 | 4 nH | 0.69 | 1.9 µs | 3.1×10⁹ W/m² |
 | 24 nH | 0.28 | 3.5 µs | 1.6×10⁹ W/m² |
 | 44 nH | 0.21 | 4.7 µs | 1.2×10⁹ W/m² |
 | 51.33 nH | 0.19 | 5.0 µs | 1.1×10⁹ W/m² |
 
-Como $\zeta = (R_{eq}/2)\sqrt{C/L_{eq}}$, al bajar la inductancia sube el amortiguamiento y el máximo del flujo. El valor de 3.1×10⁹ W/m² para 4 nH coincide con la Fig. 2.11 (unos 3×10⁹ W/m²). Con $C$ y $V_0$ fijos, la energía almacenada es la misma en los cuatro casos, como dice Wu.
+Como $\zeta = (R_{eq}/2)\sqrt{C/L_{eq}}$, la reducción de la inductancia aumenta el amortiguamiento y el máximo de la densidad de flujo. El valor de 3.1×10⁹ W/m² para 4 nH concuerda con la Fig. 2.11, de aproximadamente 3×10⁹ W/m². Con $C$ y $V_0$ fijos, la energía almacenada es la misma en todos los casos, como indican los autores.
 
-> **Resultado del paso 2:** el circuito es un RLC subamortiguado ($\zeta$ = 0.19, 13.5 J). El flujo de la Fig. 2.8 corresponde a $0.05~|V_C I|/A_g$, que entrega a la superficie el 9.1 % de la energía almacenada en lugar del 5 % declarado. Estado global: Ambiguo, porque Wu no define $V(t)$ ni escribe las ecuaciones del circuito (S2.1 y S2.4).
+> **Síntesis del paso 2:** la descarga corresponde a un circuito RLC subamortiguado ($\zeta$ = 0.19, $E_0$ = 13.5 J). La densidad de flujo de la Fig. 2.8 es compatible con la lectura $0.05~|V_C I|/A_g$, que transferiría a la superficie el 9.1 % de la energía almacenada en lugar del 5 % declarado. La conclusión depende de dos datos que el texto no proporciona: las ecuaciones del circuito (S2.1) y la definición de $V(t)$ (S2.4).
 >
-> **Con este resultado →** tengo el flujo $I_0(t)$ que entra por la superficie. El siguiente paso es la primera etapa: cómo se calienta el sólido antes de fundirse (Ecs. 2.1 a 2.5).
-
+> **Implicación para el paso siguiente:** con la densidad de flujo $I_0(t)$ reconstruida, el paso siguiente analiza la primera etapa del proceso: el calentamiento del sólido hasta la temperatura de fusión (Ecs. 2.1 a 2.5).
 
 ---
 
 ## Paso 3: Calentamiento sin fusión
 
-**Pregunta:** ¿cómo se calienta el sólido desde que empieza la descarga hasta que la superficie llega a la temperatura de fusión?
+**Objetivo:** analizar la formulación de la etapa en que el sólido se calienta, desde el inicio de la descarga hasta que la superficie alcanza la temperatura de fusión.
 
-**Viene de:** sección 2.1.1, Ecs. 2.1 a 2.5 (pp. 23 a 24) y Fig. 2.2. Usa las propiedades del sólido (Paso 1) y el flujo $I_0(t)$ (Paso 2).
+**Referencia en el modelo original:** sección 2.1.1, Ecs. 2.1 a 2.5 (pp. 23 y 24) y Fig. 2.2. Emplea las propiedades del sólido (Paso 1) y la densidad de flujo $I_0(t)$ (Paso 2).
 
-El diagrama resume el origen de dos de los errores de este paso: Wu mide $x$ desde la cola en sus figuras, pero escribe algunas ecuaciones para una profundidad medida desde la superficie hacia adentro (S3.1 y S3.4).
+Dos de las observaciones de este paso (S3.1 y S3.4) tienen un origen común: las figuras miden $x$ desde la cola, mientras que algunas ecuaciones están escritas para una profundidad medida desde la superficie hacia el interior.
 
 ![Las dos convenciones del eje que mezclan las Ecs. 2.1 a 2.4](../animaciones/paso3_convencion.svg)
 
-### Absorción en volumen
+### Absorción volumétrica
 
-#### Ecuaciones de partida
+#### Formulación original
 
-Wu supone que una parte del flujo del arco penetra en el sólido y se atenúa según la ley de Beer-Lambert:
+Wu et al. suponen que una fracción de la densidad de flujo del arco penetra en el sólido y se atenúa según la ley de Beer-Lambert:
 
 $$\frac{dI(x)}{dx} = -\alpha_c I(x) \qquad \text{(Ec. 2.1)}$$
 
-y, con la condición $I(s) = (1-R_r) I_0$ en la superficie, escribe la solución
+Con la condición $I(s) = (1-R_r) I_0$ en la superficie, escriben la solución
 
 $$I(x) = (1-R_r) I_0~e^{-\alpha_c (s-x)} \qquad \text{(Ec. 2.2)}$$
 
-| Símbolo | Significado |
-|---|---|
-| $I(x)$ | flujo que llega a la posición $x$ |
-| $\alpha_c$ | coeficiente de absorción del sólido, 5.6 m⁻¹ (Paso 1) |
-| $R_r$ | coeficiente de reflexión de la superficie (no reportado, S1.6) |
+donde $I(x)$ es la densidad de flujo que alcanza la posición $x$, $\alpha_c$ = 5.6 m⁻¹ el coeficiente de absorción del sólido y $R_r$ el coeficiente de reflexión, no reportado (S1.6).
 
-**Cómo se ve el error.** Arriba, el flujo que da la Ec. 2.2; abajo, el que da la Ec. 2.1 si se resuelve tal como está escrita:
+La representación siguiente compara la densidad de flujo que resulta de la Ec. 2.2 con la que resulta de integrar la Ec. 2.1 tal como está escrita:
 
 ![La Ec. 2.2 da un flujo que se debilita; la Ec. 2.1 resuelta como está escrita da un flujo que crece](../animaciones/paso3_error_absorcion.svg)
 
-Para qué sirve: da la energía absorbida por unidad de volumen, que entra como fuente en la conducción (Ec. 2.3).
+*Función en el modelo.* Determina la energía absorbida por unidad de volumen, que interviene como término de generación en la ecuación de conducción (Ec. 2.3).
 
-#### Estado y análisis
+#### Evaluación
 
-**Estado: Error**
+**Clasificación: Inconsistencia matemática**
 
-**S3.1 · La Ec. 2.2 no es la solución de la Ec. 2.1**
+**S3.1 · La Ec. 2.2 no es solución de la Ec. 2.1 (inconsistencia matemática)**
 
-*Dónde está el error, paso a paso.* Si la Ec. 2.2 fuera la solución de la Ec. 2.1, al derivarla tendría que salir la Ec. 2.1. Lo compruebo en cuatro pasos.
+*Demostración.* Si la Ec. 2.2 fuera solución de la Ec. 2.1, su derivada respecto a $x$ debería reproducir la Ec. 2.1.
 
-*Paso 1.* Escribo la Ec. 2.2 separando el exponente:
+*Paso 1.* Se escribe la Ec. 2.2 separando el exponente:
 
 $$I(x) = (1-R_r) I_0~e^{u}, \qquad u = -\alpha_c (s-x)$$
 
-*Paso 2.* Derivo el exponente respecto a $x$. Como $s$ es constante, la derivada de $(s-x)$ es $-1$:
+*Paso 2.* Como $s$ no depende de $x$, la derivada de $(s-x)$ es $-1$:
 
 $$\frac{du}{dx} = -\alpha_c \cdot (-1) = +\alpha_c$$
 
-*Paso 3.* Aplico la regla de la cadena:
+*Paso 3.* Por la regla de la cadena:
 
 $$\frac{dI}{dx} = (1-R_r) I_0~e^{u} \cdot \frac{du}{dx} = +\alpha_c~I(x)$$
 
-*Paso 4.* Comparo con la Ec. 2.1, que dice:
+*Paso 4.* La Ec. 2.1, en cambio, establece:
 
 $$\frac{dI}{dx} = -\alpha_c~I(x)$$
 
-Los signos no coinciden. El error aparece en el paso 2: el término $(s-x)$ aporta un signo menos que la Ec. 2.1 no tiene en cuenta.
+Los signos son opuestos. La discrepancia surge en el paso 2, donde el término $(s-x)$ introduce un signo que la Ec. 2.1 no contempla.
 
-*Qué da la Ec. 2.1 si se resuelve tal como está.* Separo variables e integro desde la superficie:
+*Evaluación cuantitativa.* Integrando la Ec. 2.1 desde la superficie se obtiene
 
 $$\frac{dI}{I} = -\alpha_c~dx \quad\Rightarrow\quad I(x) = (1-R_r) I_0~e^{+\alpha_c (s-x)}$$
 
-Con cada solución, el flujo a dos profundidades es:
-
-| Posición | Ec. 2.2 (correcta) | Ec. 2.1 tal como está |
+| Posición | Ec. 2.2 | Ec. 2.1 integrada |
 |---|---|---|
 | superficie, $s - x = 0$ | $1.000~I(s)$ | $1.000~I(s)$ |
-| 1 cm adentro | $0.946~I(s)$ | $1.058~I(s)$ |
+| 1 cm hacia el interior | $0.946~I(s)$ | $1.058~I(s)$ |
 
-Con la Ec. 2.1 el flujo sería mayor adentro que en la superficie: saldría más energía de la que entra.
+La Ec. 2.1, tal como está escrita, implica una densidad de flujo que aumenta hacia el interior, es decir, una energía transportada mayor que la que ingresa por la superficie.
 
-*Por qué pasa.* La Ec. 2.2 usa $x$ desde la cola, como la figura. La Ec. 2.1 está escrita para una profundidad $z = s - x$ que crece hacia adentro, en la que $dI/dz = -\alpha_c I$ sí es correcta (diagrama del inicio del paso). El texto incluso llama a $x$ "depth".
+*Origen de la inconsistencia.* La Ec. 2.2 utiliza $x$ medido desde la cola, igual que la figura. La Ec. 2.1 corresponde a una profundidad $z = s - x$, creciente hacia el interior, para la cual $dI/dz = -\alpha_c I$ es correcta. El propio texto se refiere a $x$ como "depth".
 
-*Qué afecta.* Nada numérico si el código usó la Ec. 2.2, que es la que aparece dentro de la Ec. 2.3. Es un error de escritura.
+*Implicaciones sobre el modelo.* Ninguna de carácter numérico si el código empleó la Ec. 2.2, que es la que aparece en la Ec. 2.3. Se trata de una inconsistencia de escritura que dificulta la reproducción del modelo.
 
 [Ver corrección C3](02_correcciones.md#c3)
 
 ### Conducción en el sólido
 
-#### Ecuaciones de partida
+#### Formulación original
 
 $$\rho_c(T) C_c(T) \frac{\partial T_c}{\partial t} = \frac{\partial}{\partial x}\left(k_c(T) \frac{\partial T_c}{\partial x}\right) + (1-R_r)\alpha_c I_0~e^{-\alpha_c (s-x)} \qquad \text{(Ec. 2.3)}$$
 
-| Término | Qué representa |
-|---|---|
-| $\rho_c C_c~\partial T/\partial t$ | energía que se acumula al calentar el sólido |
-| $\partial/\partial x~(k_c~\partial T/\partial x)$ | calor que llega por conducción |
-| $(1-R_r)\alpha_c I_0~e^{-\alpha_c(s-x)}$ | energía del arco absorbida en volumen (Ecs. 2.1 a 2.2) |
+| Término | Significado físico | Unidades |
+|---|---|---|
+| $\rho_c C_c~\partial T/\partial t$ | tasa de almacenamiento de energía en el sólido | W/m³ |
+| $\partial/\partial x~(k_c~\partial T/\partial x)$ | divergencia del flujo de calor por conducción | W/m³ |
+| $(1-R_r)\alpha_c I_0~e^{-\alpha_c(s-x)}$ | generación volumétrica por absorción (Ecs. 2.1 y 2.2) | W/m³ |
 
-Para qué sirve: da el perfil de temperatura del sólido $T_c(x,t)$ durante la etapa 1, y también en la etapa 2 para la parte que sigue sólida.
+*Función en el modelo.* Determina el campo de temperatura del sólido, $T_c(x,t)$, durante la etapa 1 y en la región que permanece sólida durante la etapa 2.
 
-#### Estado y análisis
+#### Evaluación
 
-**Estado: Correcto**
+**Clasificación: Consistencia**
 
-**S3.2 · La fuente es coherente con la Ec. 2.2**
+**S3.2 · Coherencia del término de generación (consistencia matemática)**
 
-La energía absorbida por unidad de volumen es la que pierde el flujo al avanzar, $\alpha_c I(x)$, que con la Ec. 2.2 es exactamente el último término. La ecuación es consistente con la forma correcta de la absorción.
+La energía absorbida por unidad de volumen es la que pierde la densidad de flujo al propagarse, $\alpha_c I(x)$; con la Ec. 2.2, esta expresión coincide con el último término de la Ec. 2.3. La ecuación de conducción es, por lo tanto, consistente con la forma correcta de la absorción.
 
-**S3.3 · La fuente en volumen no cambia el resultado**
+**S3.3 · Relevancia de la generación volumétrica (consistencia física)**
 
-Con $\alpha_c$ = 5.6 m⁻¹, en la capa que se calienta (unas décimas de µm) se absorbe una fracción del orden de 10⁻⁶ del flujo (S1.7). En mi simulación de la etapa 1 el tiempo hasta 600 K es el mismo con la fuente y sin ella. La ecuación es no lineal por las propiedades (S1.2) y se resuelve numéricamente.
+Con $\alpha_c$ = 5.6 m⁻¹, la fracción absorbida en la capa calentada, de algunas décimas de µm, es del orden de 10⁻⁶ (S1.7). En la simulación de la etapa 1, el tiempo necesario para alcanzar 600 K es el mismo con y sin generación volumétrica. La ecuación es no lineal por la dependencia de las propiedades con la temperatura (S1.2) y se resuelve numéricamente.
 
-### Condición en la superficie
+### Condición de frontera en la superficie
 
-#### Ecuaciones de partida
+#### Formulación original
 
 $$-k_c \left.\frac{\partial T_c}{\partial x}\right|_{x=s} = (1-R_r) I_0 - \sigma\varepsilon T_s^4 \qquad \text{(Ec. 2.4)}$$
 
-| Término | Qué representa |
-|---|---|
-| $(1-R_r) I_0$ | flujo del arco que entra por la superficie |
-| $\sigma\varepsilon T_s^4$ | radiación que emite la superficie |
-
-**Cómo se ve el error de signo.** Los dos lados de la Ec. 2.4 evaluados en el instante en que la superficie llega a 600 K:
+El primer término del lado derecho es la densidad de flujo del arco absorbida en la superficie y el segundo, la emitida por radiación. Las dos representaciones siguientes muestran, respectivamente, los dos miembros de la Ec. 2.4 evaluados cuando la superficie alcanza 600 K y el balance de energía de la barra:
 
 ![Los dos lados de la Ec. 2.4 tienen signo opuesto](../animaciones/paso3_error_signo.svg)
 
-**Cómo se ve el doble conteo.** El balance de energía de la barra:
-
 ![La barra recibe más energía de la que llega del arco](../animaciones/paso3_error_energia.svg)
 
-Para qué sirve: es la entrada de energía del modelo durante la etapa 1.
+*Función en el modelo.* Es la condición por la que ingresa la energía del arco durante la etapa 1.
 
-#### Estado y análisis
+#### Evaluación
 
-**Estado: Error**
+**Clasificación: Inconsistencia matemática y física**
 
-**S3.4 · Los dos lados de la Ec. 2.4 tienen signo opuesto**
+**S3.4 · Signo de la condición de frontera (inconsistencia matemática)**
 
-*Dónde está el error, paso a paso.*
+*Demostración.*
 
-1. Con $x$ desde la cola, la superficie es la parte más caliente: la temperatura **sube** al acercarse a $x = s$. Entonces $\partial T/\partial x > 0$ en la superficie.
-2. El lado izquierdo de la Ec. 2.4 es $-k_c~\partial T/\partial x$: un número positivo ($k_c$) por otro positivo ($\partial T/\partial x$), con un signo menos delante. **Es negativo.**
-3. El lado derecho es $(1-R_r) I_0 - \sigma\varepsilon T_s^4$: el flujo del arco, del orden de 10⁹ W/m², menos una radiación de unos 10³ W/m². **Es positivo.**
-4. Una ecuación con un lado negativo y otro positivo no se puede cumplir.
+*Paso 1.* Con $x$ medido desde la cola, la superficie es la región más caliente durante el calentamiento; por lo tanto, $\partial T/\partial x > 0$ en $x = s$.
 
-*Con números.* Cuando la superficie llega a 600 K (t = 0.25 µs, simulación del Paso 3), $k_c$ = 0.42 W/(m·K) y $\partial T/\partial x$ = +1.7×10⁹ K/m:
+*Paso 2.* El miembro izquierdo de la Ec. 2.4, $-k_c~\partial T/\partial x$, es entonces negativo, puesto que $k_c > 0$.
 
-| Lado | Cálculo | Valor |
+*Paso 3.* El miembro derecho, $(1-R_r) I_0 - \sigma\varepsilon T_s^4$, es positivo: la densidad de flujo del arco es del orden de 10⁹ W/m², y la emisión radiativa, del orden de 10³ W/m².
+
+*Paso 4.* Una igualdad entre un término negativo y uno positivo no puede satisfacerse.
+
+*Evaluación cuantitativa.* En la simulación del Paso 3, cuando la superficie alcanza 600 K (t = 0.25 µs), $k_c$ = 0.42 W/(m·K) y $\partial T/\partial x$ = +1.7×10⁹ K/m:
+
+| Miembro | Cálculo | Valor |
 |---|---|---|
-| izquierdo | $-(0.42)(+1.7\times10^{9})$ | −7.1×10⁸ W/m² |
-| derecho | $(1-R_r) I_0 - \sigma\varepsilon T_s^4$ con $R_r = 0$ | +7.1×10⁸ W/m² |
+| izquierdo, según la Ec. 2.4 | $-(0.42)(+1.7\times10^{9})$ | −7.1×10⁸ W/m² |
+| derecho | $(1-R_r) I_0 - \sigma\varepsilon T_s^4$, con $R_r = 0$ | +7.1×10⁸ W/m² |
 
-Es el mismo número con el signo cambiado: la ecuación correcta es la que tiene $+k_c~\partial T/\partial x$.
+La igualdad de las magnitudes no constituye una prueba independiente: la simulación impone la condición con el signo corregido, de modo que ambos valores coinciden por construcción. El ejemplo ilustra que, con la convención de la figura, la Ec. 2.4 asigna a un mismo flujo signos opuestos en sus dos miembros.
 
-*Por qué pasa.* Por la ley de Fourier, $q = -k~\partial T/\partial x$ es el flujo en la dirección $+x$, hacia la superficie. El calor que entra va hacia la cola, en la dirección $-x$, así que su valor es $+k~\partial T/\partial x$. Con la profundidad $z$ que crece hacia adentro, el calor que entra sí es $-k~\partial T/\partial z$: la Ec. 2.4 está escrita para esa coordenada. Gatsonis et al. (2007, p. 6), de donde viene esta condición, lo aclaran con una convención explícita: el flujo aplicado es "negative when directed into the Teflon domain". Wu copia la ecuación sin esa aclaración y con el eje de su Fig. 2.2.
+*Origen de la inconsistencia.* Según la ley de Fourier, $q = -k~\partial T/\partial x$ es el flujo de calor en la dirección $+x$, hacia la superficie. El calor que ingresa se dirige hacia la cola, en la dirección $-x$, y su magnitud es $+k~\partial T/\partial x$. Si se emplea la profundidad $z$, creciente hacia el interior, el calor que ingresa es $-k~\partial T/\partial z$, y la Ec. 2.4 resulta correcta. Gatsonis et al. (2007, p. 6), de quienes proviene esta condición, adoptan una convención explícita según la cual el flujo aplicado es "negative when directed into the Teflon domain". Wu et al. reproducen la forma de la ecuación sin esa convención y con el eje de su Fig. 2.2.
 
-**S3.5 · La energía del arco entra dos veces**
+**S3.5 · Doble contabilización de la energía del arco (inconsistencia física)**
 
-*Dónde está el error, paso a paso.* Integro la Ec. 2.3 sobre toda la barra, de $x = 0$ a $x = s$, para ver cuánta energía gana por unidad de área. El balance queda:
+*Demostración.* Se integra la Ec. 2.3 sobre la barra, de $x = 0$ a $x = s$. El resultado es un balance de energía por unidad de área:
 
 $$\frac{dE}{dt} = Q_{ext} + Q_{vol}$$
 
-Cada término significa:
+| Término | Expresión | Significado | Unidades |
+|---|---|---|---|
+| $E$ | $\int_0^s \rho_c C_c T~dx$ | energía interna de la barra por unidad de área | J/m² |
+| $Q_{ext}$ | $\big[k_c~\partial T/\partial x\big]_0^s$ | potencia que ingresa por los extremos | W/m² |
+| $Q_{vol}$ | $\int_0^s (1-R_r)\alpha_c I_0~e^{-\alpha_c (s-x)}~dx$ | potencia aportada por la generación volumétrica | W/m² |
 
-| Término | Expresión | Qué es |
-|---|---|---|
-| $E$ | $\int_0^s \rho_c C_c T~dx$ | energía de la barra |
-| $Q_{ext}$ | $\big[k_c~\partial T/\partial x\big]_0^s$ | lo que entra por los extremos |
-| $Q_{vol}$ | $\int_0^s (1-R_r)\alpha_c I_0~e^{-\alpha_c (s-x)}~dx$ | lo que aporta la fuente en volumen |
-
-*Paso 1.* Por los extremos: en la cola no entra nada (Ec. 2.5), y en la superficie entra lo que fija la Ec. 2.4 corregida (C3):
+*Paso 1.* En la cola no ingresa energía (Ec. 2.5); en la superficie ingresa la potencia fijada por la Ec. 2.4 corregida (C3):
 
 $$Q_{ext} = (1-R_r) I_0 - \sigma\varepsilon T_s^4$$
 
-*Paso 2.* La fuente en volumen se integra directamente:
+*Paso 2.* La integral de la generación volumétrica es inmediata:
 
 $$Q_{vol} = (1-R_r) I_0~\left(1 - e^{-\alpha_c s}\right)$$
 
-*Paso 3.* Sumo los dos términos, sin la radiación, que es despreciable (S3.6):
+*Paso 3.* Despreciando la radiación (S3.6), la suma es:
 
 $$\frac{dE}{dt} = (1-R_r) I_0~\left[1 + \left(1 - e^{-\alpha_c s}\right)\right]$$
 
-*Paso 4.* Del arco solo llega $(1-R_r) I_0$. Por lo tanto, el término $\left(1 - e^{-\alpha_c s}\right)$ es energía que no existe: es la parte del flujo que ya entró por la superficie y se vuelve a sumar en volumen.
+*Paso 4.* La potencia que llega del arco por unidad de área es $(1-R_r) I_0$. El término $\left(1 - e^{-\alpha_c s}\right)$ corresponde, por lo tanto, a energía contabilizada dos veces: la fracción del flujo que ya ingresó por la superficie se suma nuevamente como generación volumétrica.
 
-*Cuánto.* Wu no da el largo de la barra (S0.2):
+*Evaluación cuantitativa.* La longitud de la barra no se reporta (S0.2):
 
-| Largo de la barra | Energía que recibe la barra | Sobrante |
+| Longitud de la barra | Energía recibida por la barra | Exceso |
 |---|---|---|
-| 1 cm | 105.4 % de lo que llega | 5.4 % |
-| 3 cm | 115.5 % de lo que llega | 15.5 % |
+| 1 cm | 105.4 % de la incidente | 5.4 % |
+| 3 cm | 115.5 % de la incidente | 15.5 % |
 
-*Por qué casi no cambia la temperatura de la superficie.* El sobrante se reparte en centímetros de barra, mientras que el calentamiento de un pulso ocurre en décimas de µm. En la simulación del Paso 3 el tiempo hasta 600 K es el mismo con la fuente y sin ella. Lo que falla es la conservación de la energía.
+*Implicaciones sobre el modelo.* El exceso se distribuye en centímetros de barra, mientras que el calentamiento de un pulso se concentra en algunas décimas de µm; por esa razón, el tiempo necesario para alcanzar 600 K es el mismo con y sin generación volumétrica. La temperatura superficial apenas se modifica, pero el balance de energía de la barra no se conserva.
 
-*De dónde viene.* La absorción en volumen viene del modelo de Arai, donde una parte del flujo es radiación que penetra y no se cuenta además en la superficie. Gatsonis et al. (2007) no incluyen absorción en volumen. Wu combina las dos cosas: la condición de superficie de Gatsonis con la fuente en volumen de Arai.
+*Origen de la inconsistencia.* La absorción volumétrica proviene del modelo de Arai, en el que una fracción del flujo es radiación penetrante que no se contabiliza además en la superficie. Gatsonis et al. (2007) no incluyen absorción volumétrica. La formulación de Wu et al. combina la condición de superficie de Gatsonis et al. con la generación volumétrica de Arai.
 
-**S3.6 · La radiación es despreciable**
+**S3.6 · Emisión radiativa (consistencia física)**
 
-A 600 K la superficie emite $\sigma\varepsilon T^4$ = 6.8×10³ W/m², contra un flujo del arco del orden de 10⁹ W/m²: unas 10⁵ veces menos.
+A 600 K la superficie emite $\sigma\varepsilon T^4$ = 6.8×10³ W/m², unas 10⁵ veces menos que la densidad de flujo del arco, del orden de 10⁹ W/m².
 
 [Ver corrección C3](02_correcciones.md#c3)
 
 [Ver corrección C4](02_correcciones.md#c4)
 
-### Cola de la barra
+### Condición de frontera en la cola
 
-#### Ecuaciones de partida
+#### Formulación original
 
 $$-k_c \left.\frac{\partial T_c}{\partial x}\right|_{x=0} = 0 \qquad \text{(Ec. 2.5)}$$
 
-Para qué sirve: cierra el problema en el otro extremo de la barra.
+*Función en el modelo.* Cierra el problema en el extremo posterior de la barra.
 
-#### Estado y análisis
+#### Evaluación
 
-**Estado: Correcto**
+**Clasificación: Consistencia**
 
-**S3.7 · La cola no influye en un pulso**
+**S3.7 · Influencia de la condición en la cola (consistencia)**
 
-Un flujo nulo es nulo en cualquier convención, así que el signo no importa aquí. En un pulso el calor penetra unas décimas de µm, mucho menos que el largo de la barra, y la cola no se entera. Gatsonis et al. (2007) usan en cambio un disipador de calor en la cola, que importa al simular muchos pulsos seguidos.
+Un flujo nulo lo es en cualquier convención de signos, de modo que la Ec. 2.5 no se ve afectada por S3.4. Durante un pulso el calor penetra algunas décimas de µm, mucho menos que la longitud de la barra, y la condición en la cola no influye en la solución. Gatsonis et al. (2007) emplean en su lugar un disipador de calor, cuya relevancia aparece al simular secuencias de pulsos.
 
 ### Condición inicial y duración de la etapa
 
-#### Ecuaciones de partida
+#### Formulación original
 
-Wu dice que "the initial value of the temperature at any point in the propellant is obtained from the final temperature distribution in the first stage" para la etapa 2, pero no da la temperatura inicial de la etapa 1. En los resultados afirma que la superficie llega a 600 K "after a relaxation time of approximately 0.5 µs" (p. 31).
+Para la etapa 2, Wu et al. indican que "the initial value of the temperature at any point in the propellant is obtained from the final temperature distribution in the first stage", pero no especifican la temperatura inicial de la etapa 1. En los resultados afirman que la superficie alcanza 600 K "after a relaxation time of approximately 0.5 µs" (p. 31).
 
-Para qué sirve: fija cuándo empieza la fusión y, con ella, la ablación.
+*Función en el modelo.* Determina el instante en que comienza la fusión y, con ella, la ablación.
 
-#### Estado y análisis
+#### Evaluación
 
-**Estado: Ambiguo**
+**Clasificación: Información insuficiente**
 
-**S3.8 · No hay temperatura inicial declarada**
+**S3.8 · Temperatura inicial no especificada (información insuficiente)**
 
-Solo la validación usa $T_0$ = 300 K. Supongo el mismo valor para la simulación.
+Solo el caso de validación indica $T_0$ = 300 K. La simulación de esta reconstrucción adopta el mismo valor.
 
-**S3.9 · El tiempo de 0.5 µs depende de $R_r$, que no está reportado**
+**S3.9 · Tiempo hasta la fusión (pendiente de verificación)**
 
-Simulé la etapa 1 con las propiedades del sólido de la Tabla 2.1, $T_0$ = 300 K y el flujo del Paso 2:
+Simulé la etapa 1 con las propiedades del sólido de la Tabla 2.1, $T_0$ = 300 K y las densidades de flujo reconstruidas en el Paso 2:
 
-| Flujo | $R_r$ | Tiempo hasta 600 K |
+| Densidad de flujo | $R_r$ | Tiempo hasta 600 K |
 |---|---|---|
-| $0.05~\lvert V_C I\rvert/A_g$ (lectura de Wu) | 0 | 0.25 µs |
+| $0.05~\lvert V_C I\rvert/A_g$ (lectura compatible con la Fig. 2.8) | 0 | 0.25 µs |
 | $0.05~\lvert V_C I\rvert/A_g$ | 0.6 | 0.53 µs |
 | $0.05~I^2 R_{eq}/A_g$ (C2) | 0 | 0.75 µs |
 
-Con la lectura del flujo que reproduce la Fig. 2.8, llegar a 600 K en 0.5 µs exige $R_r \approx 0.6$. Sin el valor de $R_r$ no se puede confirmar. Al empezar la fusión, el calor ha penetrado unas 0.3 µm.
+Con la lectura de la densidad de flujo compatible con la Fig. 2.8, el tiempo de 0.5 µs reportado requiere $R_r \approx 0.6$. Sin el valor de $R_r$, el resultado de los autores no puede verificarse. Al inicio de la fusión, el calor ha penetrado unas 0.3 µm.
 
 [Ver simulación del Paso 3](https://colab.research.google.com/github/sarahaleja/PPT/blob/main/simulaciones/paso3_calentamiento.ipynb)
 
-> **Resultado del paso 3:** la conducción en el sólido (Ec. 2.3) y la cola adiabática (Ec. 2.5) son correctas, pero las Ecs. 2.1 y 2.4 están escritas en una convención del eje distinta a la de la figura y de la Ec. 2.2, y la energía absorbida en volumen se cuenta dos veces. Estado global: Error (S3.1, S3.4 y S3.5), con efecto numérico pequeño.
+> **Síntesis del paso 3:** la ecuación de conducción en el sólido (Ec. 2.3) y la condición adiabática en la cola (Ec. 2.5) son consistentes. Las Ecs. 2.1 y 2.4 están escritas en una convención del eje distinta de la empleada en la figura y en la Ec. 2.2 (S3.1 y S3.4), y la energía absorbida en el volumen se contabiliza dos veces (S3.5). Ambas inconsistencias tienen un efecto numérico pequeño sobre la temperatura superficial, pero impiden reproducir el modelo directamente a partir de las ecuaciones publicadas y, en el segundo caso, violan la conservación de la energía.
 >
-> **Con este resultado →** sé cómo llega el sólido a la temperatura de fusión. El siguiente paso es la etapa de cambio de fase: conducción en el fundido y despolimerización (Ecs. 2.6 a 2.10).
+> **Implicación para el paso siguiente:** con el sólido a la temperatura de fusión, el paso siguiente examina la etapa de cambio de fase: la conducción en el fundido y la despolimerización (Ecs. 2.6 a 2.10).
 
 ---
 
 ## Referencias
 
 - Wu, J. et al. (2025). *Numerical Simulation of Pulsed Plasma Thruster*, cap. 2. Springer. https://doi.org/10.1007/978-981-97-7958-1_2 (CC BY 4.0).
-- Alexeev, Yu. A., Kazeev, M. N. y Kozlov, V. F. (2003). Propellant energy flux measurements in pulsed plasma thruster. IEPC-2003-0039. Referencia [9] de Wu; no consultado.
+- Alexeev, Yu. A., Kazeev, M. N. y Kozlov, V. F. (2003). Propellant energy flux measurements in pulsed plasma thruster. IEPC-2003-0039. Referencia [9] de Wu et al.; no consultado.
 - Gatsonis, N. A., Juric, D., Stechmann, D. P. y Byrne, L. (2007). Numerical analysis of Teflon ablation in pulsed plasma thrusters. AIAA 2007-5227, 43rd AIAA/ASME/SAE/ASEE Joint Propulsion Conference.
 - Clark, B. L. (1971). An experimental and analytical investigation of Teflon ablation heat transfer parameters by the method of nonlinear estimation. Cornell University. Citado a través de Gatsonis et al. (2007).
-- Arai, N. (1979). Transient ablation of Teflon in intense radiative and convective environments. AIAA Journal, 17(6), 634 a 640. Referencia [10] de Wu, impresa como "Aral N."; no consultado.
-- Arai, N. (1979). An analytical investigation of the transient ablation of Teflon in convective and radiative environments. Institute of Space and Aeronautical Science, University of Tokyo. Referencia [11] de Wu; no consultado.
+- Arai, N. (1979). Transient ablation of Teflon in intense radiative and convective environments. AIAA Journal, 17(6), 634 a 640. Referencia [10] de Wu et al., impresa como "Aral N."; no consultado.
+- Arai, N. (1979). An analytical investigation of the transient ablation of Teflon in convective and radiative environments. Institute of Space and Aeronautical Science, University of Tokyo. Referencia [11] de Wu et al.; no consultado.

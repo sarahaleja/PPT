@@ -40,8 +40,18 @@ def restaurar(t):
     return re.sub(r"@@M(\d+)@@", lambda m: html.escape(math[int(m.group(1))], quote=False), t)
 def decorar(h):
     # sello de estado: un párrafo "**Estado: Correcto|Ambiguo|Error**"
-    h = re.sub(r"<p><strong>Estado:\s*(Correcto|Ambiguo|Error)</strong></p>",
-               lambda m: f'<p class="sello sello-{slug(m.group(1))}">Estado: {m.group(1)}</p>', h)
+    def sello(m):
+        cat = m.group(1).strip()
+        if cat.startswith("Inconsistencia") or cat == "Error":
+            clase = "error"
+        elif cat.startswith(("Consistencia", "Correcto")):
+            clase = "correcto"
+        elif cat.startswith(("Supuesto", "Limitación")):
+            clase = "supuesto"
+        else:
+            clase = "ambiguo"
+        return f'<p class="sello sello-{clase}">{cat}</p>'
+    h = re.sub(r"<p><strong>(?:Estado|Clasificación):\s*([^<]+)</strong></p>", sello, h)
     # botones: enlaces cuyo texto empieza por "Ver corrección" o "Ver simulación"
     h = re.sub(r'<a href="([^"]+)">(Ver (?:corrección|simulación)[^<]*)</a>',
                r'<a class="boton" href="\1">\2</a>', h)
@@ -73,13 +83,13 @@ def fila(res, nota):
 def resultado(bloque):
     lineas = [l[1:].strip() for l in bloque.strip().splitlines() if l.startswith(">")]
     lineas = [l for l in lineas if l]
-    res = next((l for l in lineas if l.startswith("**Resultado")), "")
-    sig = next((l for l in lineas if "Con este resultado" in l), "")
-    res = re.sub(r"^\*\*Resultado[^*]*:\*\*\s*", "", res)
-    sig = re.sub(r"^\*\*Con este resultado →\*\*\s*", "", sig)
-    return ('<div class="resultado"><div><b class="etq">Resultado</b>'
+    res = next((l for l in lineas if l.startswith(("**Resultado", "**Síntesis"))), "")
+    sig = next((l for l in lineas if "Con este resultado" in l or "Implicación para el paso siguiente" in l), "")
+    res = re.sub(r"^\*\*(Resultado|Síntesis)[^*]*:\*\*\s*", "", res)
+    sig = re.sub(r"^\*\*(Con este resultado →|Implicación para el paso siguiente:?)\*\*\s*", "", sig)
+    return ('<div class="resultado"><div><b class="etq">Síntesis</b>'
             f'<div class="valor">{md2h(res)}</div></div>'
-            f'<div class="sig"><b class="etq">Con este resultado →</b>{md2h(sig)}</div></div>')
+            f'<div class="sig"><b class="etq">Implicación para el paso siguiente</b>{md2h(sig)}</div></div>')
 
 out = []
 for sec in secciones:
@@ -91,8 +101,8 @@ for sec in secciones:
     ident = slug(re.split(r"[—:]", titulo)[0])
 
     if titulo.startswith("Cómo leer"):
-        out.append('<section class="leyenda" aria-label="Cómo leer"><div><b>Ecuaciones de partida</b><span>Lo que plantea Wu et al. en ese paso, qué significa cada término y para qué sirve en el paso siguiente.</span></div>'
-                   '<div class="l-nota"><b>Estado y análisis</b><span>Supuestos, condiciones de frontera y verificación (algebraica, dimensional o numérica). Estado: Correcto, Ambiguo o Error. Si hay error, enlace a su corrección.</span></div></section>')
+        out.append('<section class="leyenda" aria-label="Cómo leer"><div><b>Formulación original</b><span>Lo que plantea Wu et al. en ese paso, qué significa cada término y para qué sirve en el paso siguiente.</span></div>'
+                   '<div class="l-nota"><b>Evaluación</b><span>Supuestos, condiciones de frontera y verificación (algebraica, dimensional o numérica). Estado: Correcto, Ambiguo o Error. Si hay error, enlace a su corrección.</span></div></section>')
         seq = re.search(r"\*\*Secuencia:\*\*(.*)", cuerpo).group(1)
         chips = "".join(f'<a href="#{slug(c.split("(")[0])}">{html.escape(c.strip())}</a><i>→</i>' for c in seq.split("→"))
         out.append(f'<nav class="flujo" aria-label="Secuencia">{chips[:-8]}</nav>')
@@ -114,20 +124,21 @@ for sec in secciones:
     # Cada fila del paso es un bloque "### Título" con dos subsecciones:
     # "#### Ecuaciones de partida" (columna izquierda) y "#### Estado y análisis" (derecha).
     # El cierre del paso es la cita final "> **Resultado ...".
-    cuerpo, _, cola = cuerpo.partition("\n> **Resultado")
-    despues = "> **Resultado" + cola if cola else ""
+    mm = re.search(r"\n> \*\*(Resultado|Síntesis)", cuerpo)
+    despues = cuerpo[mm.start() + 1:] if mm else ""
+    cuerpo = cuerpo[:mm.start()] if mm else cuerpo
     bloques = re.split(r"^### ", "\n" + cuerpo, flags=re.M)
     antes, bloques = bloques[0], bloques[1:]
     cab = []
     for p in [x.strip() for x in antes.strip().split("\n\n") if x.strip()]:
-        if p.startswith("**Pregunta"):
+        if p.startswith(("**Pregunta", "**Objetivo")):
             cab.append(f'<p class="pregunta">{md2h(p)[3:-4]}</p>')
-        elif p.startswith("**Viene") or p.startswith("Cálculo"):
+        elif p.startswith(("**Viene", "**Referencia en el modelo original", "Cálculo")):
             cab.append(f'<p class="viene">{md2h(p)[3:-4]}</p>')
         else:
             cab.append(f'<div class="aclara">{md2h(p)}</div>')
     filas = []
-    etiquetas = ["Ecuaciones de partida", "Estado y análisis"]
+    etiquetas = ["Formulación original", "Evaluación"]
     for b in bloques:
         nombre, _, contenido = b.partition("\n")
         # las dos subsecciones "#### ..." de cada bloque son las dos columnas; sus títulos rotulan las columnas

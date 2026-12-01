@@ -8,7 +8,13 @@ acoplarlo al motor APPT de Pisa.
 ## Reglas de escritura (obligatorias)
 
 - Todo en español, en primera persona y con la voz de Sarah ("Calculé", "Encontré"). Nada de estilo de asistente.
-- Sin emojis en ningún archivo. Estados con palabras: Correcto, Ambiguo, Error.
+- Sin emojis en ningún archivo. Clasificación de cada observación (con su identificador SN.k entre paréntesis en el título):
+  Consistencia, Supuesto explícito, Supuesto implícito, Información insuficiente, Limitación física, Inconsistencia matemática,
+  Inconsistencia física, Pendiente de verificación. Una simplificación no es un error; evaluar su relevancia en el dominio del modelo.
+- Registro académico: lenguaje técnico preciso, sin coloquialismos ni analogías simplistas; párrafos argumentativos antes que listas.
+  Grado de certeza proporcional a la evidencia (demostrar, verificar, inferir, sugerir); una coincidencia numérica es evidencia, no prueba.
+  Precisión de magnitudes: densidad de flujo de calor (W/m²), potencia por unidad de área, generación volumétrica (W/m³), energía (J o J/m²),
+  flujo másico por unidad de área (kg/(m²·s)).
 - Sin guiones de puntuación (ni raya ni semirraya): títulos con dos puntos ("## Paso 4: Cambio de fase"), rangos con "a"
   ("Ecs. 2.6 a 2.10"), celdas vacías con "no aplica". Se conservan la notación química (C–C) y los nombres propios (Beer-Lambert).
 - Redacción: frases completas y cohesionadas, conectores claros, buena puntuación, un párrafo por idea.
@@ -26,29 +32,30 @@ acoplarlo al motor APPT de Pisa.
 
 ## Formato de los documentos
 
-Paso (en `docs/01_modelo_wu.md`):
+Paso (en `docs/01_modelo_wu.md`), ver Pasos 0 a 3 como modelo:
 
 ```
-## Paso N: Título
-**Pregunta:** ...
-**Viene de:** sección, Ecs., páginas.
-(texto y diagramas generales del paso: van a ancho completo en la página)
+## Paso N: Título descriptivo
+**Objetivo:** ...
+**Referencia en el modelo original:** sección, Ecs., páginas.
+(párrafo y diagramas generales del paso)
 ### Nombre de la fila
-#### Ecuaciones de partida
-... para qué sirve ...
-#### Estado y análisis
-**Estado: Correcto | Ambiguo | Error**
-**SN.k · Título**
-*La idea.* / *Dónde está el error, paso a paso.* (numerado) / *Qué afecta.* / *Por qué pasa.*
-Vacío: tipo A | B | C (desde el Paso 4; ver estrategia abajo)
+#### Formulación original
+... *Función en el modelo.* ...
+#### Evaluación
+**Clasificación: <categoría dominante de la fila>**
+**SN.k · Título (categoría)**
+*Fundamento físico.* / *Demostración.* con *Paso k.* y ecuación aparte / *Evaluación cuantitativa.* /
+*Origen de la inconsistencia.* / *Implicaciones sobre el modelo.*
+Vacío: tipo A | B | C (desde el Paso 4)
 [Ver corrección Cn](02_correcciones.md#cn)
 [Ver simulación del Paso N](https://colab.research.google.com/github/sarahaleja/PPT/blob/main/simulaciones/pasoN_nombre.ipynb)
-> **Resultado del paso N:** ... Estado global: ...
+> **Síntesis del paso N:** ...
 >
-> **Con este resultado →** ...
+> **Implicación para el paso siguiente:** ...
 ```
 
-- Errores: siempre "Dónde está el error, paso a paso" (cuenta explícita hasta la contradicción) y "Cómo se ve el error"
+- Inconsistencias: siempre una *Demostración* (cuenta explícita hasta la contradicción) y su representación gráfica
   (diagrama en la columna izquierda, SVG de 520 px de ancho, o en el encabezado del paso si explica varias filas).
 - Corrección (en `docs/02_correcciones.md`): `<a id="cn"></a>`, `## Cn: Título (corrección propuesta si aplica)`, filas con
   `#### Planteamiento de Wu` y `#### Corrección`, nota de *Alcance* y bloque de resultado.
