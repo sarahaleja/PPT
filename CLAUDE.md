@@ -123,6 +123,18 @@ C física ausente (lo cierra el modelo nuevo de τ). Desde el Paso 4 cada fila l
   verificado contra sus figuras; (2) extensiones tipo C: balance de volátiles con τ_trans y Da, retardo de ablación, partículas.
   Prueba final con el APPT de Pisa (~22 µg por pulso). No subir datos de Pisa ni de Agüero sin permiso.
 
+## Plan para `docs/03_fisica_material.md`
+
+- Fuente principal: Drive, "Sarah Cabeza/versiones/marco_teoricoult.docx" (id 1Az8Ozm2smm-_DBtqbXBtuR7AVz20cF5l,
+  la versión más reciente, 16 nov 2026). Leerlo con `read_file_content` antes de escribir; contrastar cada valor del borrador actual.
+- Mismo registro que `01`: secciones con tabla (magnitud, valor, origen, estado epistémico: medido, calculado, inferido, pendiente),
+  párrafos argumentativos y cuentas como "*Paso k.*" con ecuación aparte. Aquí sí van los datos del material de Sarah.
+- Contenido: (1) estabilidad molecular y relación con H_p y E_T de Wu; (2) estructura, cristalinidad y densidad (cierra C1: ρ = 2169);
+  (3) propiedades térmicas y su rango de validez en el fundido (cierra S1.1); (4) relojes τ_0, τ_quim, τ_th, τ_trans, τ_ac, τ_visc
+  evaluados en el pulso (µs, nm) con los números de la auditoría; (5) Da en la piel de reacción y el umbral de D_v; (6) mapa de
+  regímenes (diagrama SVG). Cada sección termina indicando qué vacío B o C de `04_acople.md` cierra.
+- Pendiente crítico: D_v(T) del C₂F₄ en PTFE fundido (sin dato: declarar rango y sensibilidad de Da).
+
 ## Fuentes
 
 - Wu et al. (2025), CC BY 4.0. PDF en Drive, "Sarah Cabeza/MODELO NUMÉRICO/Numerical Simulation of Pulsed Plasma Thruster.pdf"
