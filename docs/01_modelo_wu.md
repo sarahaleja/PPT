@@ -1243,11 +1243,13 @@ $$\Delta s \approx \frac{5.6\times10^{-5}}{1933} = 0.029~\mu\text{m}$$
 
 **S6.6 · Masa por pulso en mis simulaciones (pendiente de verificación)**
 
+Las simulaciones de esta fila son mi reproducción numérica del modelo de Wu et al. con el simulador de las tres etapas descrito en el Paso 4 (cambio de fase, Ecs. 2.6 a 2.10): propiedades de la Tabla 2.1, densidad de flujo $0.05~\lvert V_C I\rvert/A_g$, $R_r$ = 0, $T_0$ = 300 K y el término convectivo de la Ec. 2.10 con $C_s = C_a(T_s)$. No incorporan ningún dato ajeno al texto. Las dos variantes difieren solo en la condición de Stefan: una usa la Ec. 2.11 corregida (C6) y la otra la Ec. 2.11 tal como está impresa, que es la que mejor reproduce las Figs. 2.9 y 2.10 (S5.4).
+
 | Variante | Masa por unidad de área | Masa por pulso | Recesión con 1933 kg/m³ | Fracción en el primer ciclo |
 |---|---|---|---|---|
 | Figs. 2.8 y 2.10 (lectura visual) | 5.6×10⁻⁵ kg/m² | ~37 µg | ~0.03 µm | más del 95 % (texto) |
-| con término convectivo, sin flujo en la interfaz | 1.2×10⁻⁴ kg/m² | 80 µg | 0.062 µm | 74 % |
-| con ambos términos (Ecs. 2.10 y 2.11 impresas) | 2.2×10⁻⁴ kg/m² | 152 µg | 0.116 µm | 58 % |
+| ecuaciones de Wu con la Ec. 2.11 corregida (C6) | 1.2×10⁻⁴ kg/m² | 80 µg | 0.062 µm | 74 % |
+| ecuaciones de Wu tal como están impresas | 2.2×10⁻⁴ kg/m² | 152 µg | 0.116 µm | 58 % |
 
 Mis simulaciones producen entre 2 y 4 veces la masa que se infiere de las figuras, y una fracción menor en el primer ciclo, que termina a 1.41 µs: la masa sigue reaccionando mientras la superficie se enfría después del primer máximo. El pulso de la Fig. 2.8 es más estrecho que el mío, lo que es compatible con un calentamiento menos intenso; un coeficiente de reflexión no nulo (S1.6) o la lectura de la densidad de flujo propuesta en C2 reducirían la masa. Sin $R_r$ la diferencia no puede atribuirse.
 

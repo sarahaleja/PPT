@@ -1890,6 +1890,7 @@ h3, .res h4, .nota h4 { font-family: var(--font-texto); font-weight: bold; }
 <p>$$\Delta s \approx \frac{5.6\times10^{-5}}{1933} = 0.029~\mu\text{m}$$</p>
 <p><em>Paso 3.</em> La superficie de la Fig. 2.10 se estabiliza a unos 0.03 µm por debajo de su posición inicial (lectura visual). Las dos figuras son coherentes entre sí. Sobre el área expuesta de 6.75 cm², la masa por pulso que se infiere de ellas es de unos 37 µg.</p>
 <p><strong>S6.6 · Masa por pulso en mis simulaciones (pendiente de verificación)</strong></p>
+<p>Las simulaciones de esta fila son mi reproducción numérica del modelo de Wu et al. con el simulador de las tres etapas descrito en el Paso 4 (cambio de fase, Ecs. 2.6 a 2.10): propiedades de la Tabla 2.1, densidad de flujo $0.05~\lvert V_C I\rvert/A_g$, $R_r$ = 0, $T_0$ = 300 K y el término convectivo de la Ec. 2.10 con $C_s = C_a(T_s)$. No incorporan ningún dato ajeno al texto. Las dos variantes difieren solo en la condición de Stefan: una usa la Ec. 2.11 corregida (C6) y la otra la Ec. 2.11 tal como está impresa, que es la que mejor reproduce las Figs. 2.9 y 2.10 (S5.4).</p>
 <div class="tabla"><table>
 <thead>
 <tr>
@@ -1909,14 +1910,14 @@ h3, .res h4, .nota h4 { font-family: var(--font-texto); font-weight: bold; }
 <td>más del 95 % (texto)</td>
 </tr>
 <tr>
-<td>con término convectivo, sin flujo en la interfaz</td>
+<td>ecuaciones de Wu con la Ec. 2.11 corregida (C6)</td>
 <td>1.2×10⁻⁴ kg/m²</td>
 <td>80 µg</td>
 <td>0.062 µm</td>
 <td>74 %</td>
 </tr>
 <tr>
-<td>con ambos términos (Ecs. 2.10 y 2.11 impresas)</td>
+<td>ecuaciones de Wu tal como están impresas</td>
 <td>2.2×10⁻⁴ kg/m²</td>
 <td>152 µg</td>
 <td>0.116 µm</td>
