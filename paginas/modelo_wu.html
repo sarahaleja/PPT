@@ -2188,11 +2188,226 @@ h3, .res h4, .nota h4 { font-family: var(--font-texto); font-weight: bold; }
 <p><em>Implicaciones sobre el modelo.</em> La temperatura superficial máxima que reportan los autores depende de la resolución de la capa de reacción y no puede compararse con otras simulaciones sin conocer $n_1$. El flujo másico y el espesor fundido son robustos frente a la malla. En cualquier extensión del modelo que dependa de la temperatura superficial, como una liberación de volátiles controlada por la temperatura, la malla del fundido debe resolver escalas de nanómetros.</p>
 <p>Vacío: tipo B</p>
 <p><a class="boton" href="correcciones.html#c10">Ver corrección C10</a></p>
-<p><a class="boton" href="https://colab.research.google.com/github/sarahaleja/PPT/blob/main/simulaciones/paso9_malla.ipynb">Ver simulación del Paso 9</a></p></div></div><div class="resultado"><div><b class="etq">Síntesis</b><div class="valor"><p>la suma de la serie geométrica de la Ec. 2.22 es correcta, pero el número de celdas, la longitud de la barra y la orientación de la progresión no se reportan, de modo que la resolución de la malla original no puede reconstruirse. La capa de reacción del fundido mide unos 3 nm. La temperatura superficial máxima depende fuertemente del tamaño de celda, y el valor reportado de 1439 K corresponde en mi simulación a celdas de unos 20 nm; el flujo másico y el espesor fundido apenas dependen de ella.</p></div></div><div class="sig"><b class="etq">Implicación para el paso siguiente</b><p>con el método numérico examinado, el paso siguiente analiza la validación con que los autores sustentan su código (Ecs. 2.27 a 2.29).</p></div></div></article><section class="resumen" id="referencias"><h2>Referencias</h2><ul>
+<p><a class="boton" href="https://colab.research.google.com/github/sarahaleja/PPT/blob/main/simulaciones/paso9_malla.ipynb">Ver simulación del Paso 9</a></p></div></div><div class="resultado"><div><b class="etq">Síntesis</b><div class="valor"><p>la suma de la serie geométrica de la Ec. 2.22 es correcta, pero el número de celdas, la longitud de la barra y la orientación de la progresión no se reportan, de modo que la resolución de la malla original no puede reconstruirse. La capa de reacción del fundido mide unos 3 nm. La temperatura superficial máxima depende fuertemente del tamaño de celda, y el valor reportado de 1439 K corresponde en mi simulación a celdas de unos 20 nm; el flujo másico y el espesor fundido apenas dependen de ella.</p></div></div><div class="sig"><b class="etq">Implicación para el paso siguiente</b><p>con el método numérico examinado, el paso siguiente analiza la validación con que los autores sustentan su código (Ecs. 2.27 a 2.29).</p></div></div></article><article class="paso" id="paso-10"><div class="paso-cab"><div class="eyebrow">Paso 10</div><h2>Validación del código</h2><p class="pregunta"><strong>Objetivo:</strong> evaluar si los dos casos de validación que presentan Wu et al. comprueban las partes del modelo que intervienen en la ablación por arco.</p><p class="viene"><strong>Referencia en el modelo original:</strong> sección 2.2.2, Ecs. 2.27 a 2.29 y Figs. 2.6 y 2.7 (pp. 29 a 31).</p><div class="aclara"><p>Los autores validan su código con dos soluciones analíticas: la conducción en un sólido semiinfinito sometido a un pulso rectangular de densidad de flujo, y la ablación estacionaria de Kemp. Concluyen que "our program can accurately calculate the ablation characteristics of PTFE" (p. 30). Una validación comprueba lo que ejercita; la representación siguiente compara el régimen de los dos casos con el del pulso del propulsor:</p></div><div class="aclara"><p><img alt="Régimen de los casos de validación frente al del pulso del propulsor" src="../animaciones/paso10_regimen.svg" /></p></div></div><div class="colcab"><div>Formulación original</div><div>Evaluación</div></div><div class="fila"><div class="res"><p><strong>Conducción con un pulso rectangular</strong></p>
+<p>Wu et al. aplican "a rectangular heat source with a power density I0 = 1.0 × 10⁵ W/m² and a pulse width tp = 1 s" con "a density ρc = 1914.0 kg/m³, a specific heat capacity cc = 707.9 J/(kg K), a thermal conductivity kc = 0.2477 W/(m K), and an initial temperature of 300 K" (p. 29), y comparan con la solución analítica</p>
+<p>$$\begin{aligned} T(x,t) = {} &amp; T_0 + \frac{2I_0}{k_c}\sqrt{\frac{at}{\pi}}\Bigg[\exp\left(-\frac{x^2}{4at}\right) \qquad \text{(Ec. 2.27)} \\ &amp; - \frac{x}{2}\sqrt{\frac{\pi}{at}}~\text{erfc}\left(\frac{x}{2\sqrt{at}}\right)\Bigg] \\ &amp; - \left[t - t_p\right]\frac{2I_0}{k_c}\sqrt{\frac{a(t-t_p)}{\pi}}\Bigg[\exp\left(-\frac{x^2}{4a(t-t_p)}\right) \\ &amp; - \frac{x}{2}\sqrt{\frac{\pi}{a(t-t_p)}}~\text{erfc}\left(\frac{x}{2\sqrt{a(t-t_p)}}\right)\Bigg] \end{aligned}$$</p>
+<p>donde $\left[t - t_p\right]$ vale 1 si $t \gt  t_p$ y 0 en otro caso (p. 30).</p>
+<p><em>Función en el modelo.</em> Comprueba la discretización de la conducción en el sólido.</p></div><div class="nota"><p class="sello sello-correcto">Consistencia; limitación del alcance</p>
+<p><strong>S10.1 · Solución analítica (consistencia)</strong></p>
+<p>La Ec. 2.27 es la solución clásica para una densidad de flujo constante aplicada sobre un medio semiinfinito, superpuesta con la misma solución desplazada en $t_p$ y con signo opuesto para apagar el pulso. En la superficie y al final del pulso se reduce a</p>
+<p>$$\Delta T_s(t_p) = \frac{2I_0}{k_c}\sqrt{\frac{a~t_p}{\pi}} = \frac{2(10^5)}{0.2477}\sqrt{\frac{(1.83\times10^{-7})(1)}{\pi}} = 195~\text{K}$$</p>
+<p>con $a = k_c/(\rho_c c_c)$ = 1.83×10⁻⁷ m²/s, lo que coincide con el máximo de unos 495 K de la Fig. 2.6 (lectura visual). El texto llama $\alpha$ a la difusividad y la ecuación la escribe $a$; el corchete $\left[t - t_p\right]$ es una función escalón, no un factor.</p>
+<p><strong>S10.2 · Propiedades distintas de la Tabla 2.1 (información insuficiente)</strong></p>
+<p>Las propiedades constantes de la validación no coinciden con las correlaciones de la Tabla 2.1 a 300 K:</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Propiedad</th>
+<th>Validación</th>
+<th>Tabla 2.1 a 300 K</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>densidad</td>
+<td>1914 kg/m³</td>
+<td>2168 kg/m³</td>
+</tr>
+<tr>
+<td>calor específico</td>
+<td>707.9 J/(kg·K)</td>
+<td>984 J/(kg·K)</td>
+</tr>
+<tr>
+<td>conductividad</td>
+<td>0.2477 W/(m·K)</td>
+<td>0.234 W/(m·K)</td>
+</tr>
+</tbody>
+</table></div>
+<p>El texto no indica su origen. La validación comprueba el algoritmo con propiedades constantes, pero no las correlaciones dependientes de la temperatura que emplea el modelo.</p>
+<p><strong>S10.3 · Alcance de la validación térmica (limitación física)</strong></p>
+<p><em>Demostración.</em> Comparo el caso de validación con el pulso del propulsor.</p>
+<p><em>Paso 1.</em> La longitud de difusión del caso de validación al final del pulso es</p>
+<p>$$\delta = 2\sqrt{a~t_p} = 2\sqrt{(1.83\times10^{-7})(1)} = 0.86~\text{mm}$$</p>
+<p><em>Paso 2.</em> En el pulso del propulsor, la capa calentada al comenzar la fusión mide unas 0.3 µm (S3.9) y la capa de reacción unos 3 nm (S9.3): de tres a cinco órdenes de magnitud menos.</p>
+<p><em>Paso 3.</em> La temperatura máxima de la validación es de 495 K, inferior a $T_m$ = 600 K.</p>
+<p><em>Implicaciones sobre el modelo.</em> El caso no ejercita la fusión, la condición de Stefan, la transformación de coordenadas con fronteras móviles, la despolimerización ni la resolución de escalas nanométricas. Valida la conducción lineal de la etapa 1 en una malla de milímetros, que es la parte del modelo con menos riesgo de error.</p>
+<p>Vacío: tipo B</p></div></div><div class="fila"><div class="res"><p><strong>Ablación estacionaria de Kemp</strong></p>
+<p>"Under the condition of an external steady-state heat flow, Kemp derived the calculation formulas for the ablated mass flux and the ablated end surface recession velocity" (p. 30):</p>
+<p>$$\dot m = \sqrt{\frac{A_p \rho_c k T_s^2}{B_p (h_s - h_{-\infty})}\exp\left(-\frac{B_p}{T_s}\right)} \qquad \text{(Ec. 2.28)}$$</p>
+<p>$$v = \sqrt{\frac{A_p k T_s^2}{B_p \rho_s (h_s - h_{-\infty})}\exp\left(-\frac{B_p}{T_s}\right)} \qquad \text{(Ec. 2.29)}$$</p>
+<p>donde $h_s - h_{-\infty}$ "is the enthalpy difference before and after ablation of the propellant" (p. 30). La Fig. 2.7 compara estas expresiones con el código entre 700 y 1200 K.</p>
+<p><em>Función en el modelo.</em> Comprueba el cálculo del flujo másico y de la recesión.</p></div><div class="nota"><p class="sello sello-correcto">Consistencia; pendiente de verificación</p>
+<p><strong>S10.4 · Estructura de las expresiones de Kemp (consistencia)</strong></p>
+<p><em>Paso 1.</em> En ablación estacionaria, la masa reacciona en una capa de espesor $\delta_r = T_s^2/(B_p G)$ junto a la superficie (S9.3), de modo que</p>
+<p>$$\dot m \approx A_p \rho~e^{-B_p/T_s}~\delta_r = A_p \rho~e^{-B_p/T_s}\frac{T_s^2~k}{B_p~q}$$</p>
+<p>donde $q = k~G$ es la densidad de flujo conducida hacia el interior.</p>
+<p><em>Paso 2.</em> En régimen estacionario toda esa densidad de flujo se invierte en llevar la masa ablacionada de su estado inicial al final, $q = \dot m~(h_s - h_{-\infty})$. Sustituyendo:</p>
+<p>$$\dot m^2 = \frac{A_p \rho k T_s^2}{B_p (h_s - h_{-\infty})}~e^{-B_p/T_s}$$</p>
+<p><em>Paso 3.</em> La raíz cuadrada de la Ec. 2.28 es, por lo tanto, correcta, y la Ec. 2.29 es la Ec. 2.28 dividida por la densidad. La notación cambia de $\rho_c$ a $\rho_s$ entre ambas.</p>
+<p><strong>S10.5 · Diferencia de entalpía no reportada (pendiente de verificación)</strong></p>
+<p>El valor de $h_s - h_{-\infty}$ no se reporta, de modo que la curva analítica de la Fig. 2.7 no puede reproducirse. Despejándolo de cuatro puntos de la figura (lectura visual sobre escala logarítmica) con las propiedades de la validación, obtengo entre 2×10⁴ y 6×10⁴ J/kg, creciente con $T_s$; la energía de despolimerización de la Tabla 2.1 vale 1.5×10⁶ J/kg a 1000 K, a la que se suma el calentamiento desde 300 K. La discrepancia, de uno a dos órdenes de magnitud, excede la incertidumbre de la lectura, pero no puedo atribuirla sin el valor empleado. El cociente entre el flujo másico y la velocidad de recesión de la figura es de unos 2×10³ kg/m³, compatible con la densidad de la validación.</p>
+<p><strong>S10.6 · El régimen estacionario no se alcanza durante el pulso (limitación física)</strong></p>
+<p><em>Demostración.</em></p>
+<p><em>Paso 1.</em> El perfil de temperatura estacionario de una superficie que retrocede con velocidad $v$ se establece en un tiempo del orden de $a/v^2$.</p>
+<p><em>Paso 2.</em> Con el flujo másico máximo de la Fig. 2.8 (lectura visual) la velocidad de recesión es</p>
+<p>$$v = \frac{185}{1933} = 0.096~\text{m/s}$$</p>
+<p><em>Paso 3.</em> Con la difusividad del fundido a 1440 K, 3.4×10⁻⁸ m²/s, y la del sólido a 600 K, 1.56×10⁻⁷ m²/s:</p>
+<p>$$\frac{a}{v^2} = 3.7~\mu\text{s} \quad \text{a} \quad 17~\mu\text{s}$$</p>
+<p><em>Paso 4.</em> El pulso de flujo másico dura unas 0.3 µs (Fig. 2.8, lectura visual), entre 10 y 60 veces menos.</p>
+<p><em>Implicaciones sobre el modelo.</em> La ablación del pulso es transitoria; la validación con Kemp comprueba la cinética y el balance de energía de un régimen que el propulsor no alcanza.</p>
+<p>Vacío: tipo B (S10.5)</p>
+<p><a class="boton" href="https://colab.research.google.com/github/sarahaleja/PPT/blob/main/simulaciones/paso10_validacion.ipynb">Ver simulación del Paso 10</a></p></div></div><div class="resultado"><div><b class="etq">Síntesis</b><div class="valor"><p>las soluciones analíticas de la validación (Ecs. 2.27 a 2.29) son correctas y los resultados numéricos coinciden con ellas. Sin embargo, el primer caso se resuelve con propiedades constantes distintas de las de la Tabla 2.1, en un régimen de segundos y milímetros y sin fusión; el segundo describe una ablación estacionaria que el pulso no alcanza y depende de una diferencia de entalpía no reportada. Ninguno de los dos ejercita la condición de Stefan, la transformación de coordenadas ni la resolución de la capa de reacción, que son las partes del modelo en que encontré las inconsistencias de los Pasos 5, 8 y 9.</p></div></div><div class="sig"><b class="etq">Implicación para el paso siguiente</b><p>con la validación examinada, el paso siguiente analiza los resultados del modelo: el proceso básico de ablación y la influencia de la inductancia del circuito (Figs. 2.8 a 2.14).</p></div></div></article><article class="paso" id="paso-11"><div class="paso-cab"><div class="eyebrow">Paso 11</div><h2>Resultados</h2><p class="pregunta"><strong>Objetivo:</strong> contrastar los resultados de Wu et al. con las observaciones de los pasos anteriores y con mi reproducción del modelo, y evaluar las conclusiones sobre la influencia de la inductancia.</p><p class="viene"><strong>Referencia en el modelo original:</strong> sección 2.3, Figs. 2.8 a 2.14 y Tabla 2.1 (pp. 31 a 37).</p><div class="aclara"><p>Las simulaciones de este paso son mi reproducción del modelo con el simulador de las tres etapas descrito en el Paso 4 (cambio de fase, Ecs. 2.6 a 2.10), con las ecuaciones de Wu et al. tal como están impresas y, para comparar, con la Ec. 2.11 corregida (C6).</p></div><div class="aclara"><p><img alt="Influencia de la inductancia: Figs. 2.13 y 2.14 frente a mis simulaciones" src="../animaciones/paso11_inductancia.svg" /></p></div></div><div class="colcab"><div>Formulación original</div><div>Evaluación</div></div><div class="fila"><div class="res"><p><strong>Proceso básico de ablación</strong></p>
+<p>Con los parámetros de la Tabla 2.1, la superficie alcanza 600 K "after a relaxation time of approximately 0.5 μs", su temperatura máxima es de "1439 K at 0.84 μs", el flujo másico máximo ocurre a 0.86 µs y "the ablated mass of the propellant accounts for more than 95% of the total ablated mass" durante el primer ciclo de la densidad de flujo (p. 31). A 15 µs quedan unas 1.6 µm de fundido (p. 33).</p>
+<p><em>Función en el modelo.</em> Es el caso de referencia con que los autores describen el proceso de ablación.</p></div><div class="nota"><p class="sello sello-ambiguo">Pendiente de verificación</p>
+<p><strong>S11.1 · Contraste de los resultados con los pasos anteriores (pendiente de verificación)</strong></p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Resultado</th>
+<th>Wu et al.</th>
+<th>Mi reproducción</th>
+<th>Observación</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>tiempo hasta 600 K</td>
+<td>~0.5 µs</td>
+<td>0.26 µs con $R_r$ = 0</td>
+<td>requiere $R_r \approx$ 0.6 (S3.9)</td>
+</tr>
+<tr>
+<td>$T_s$ máxima</td>
+<td>1439 K</td>
+<td>1368 a 1491 K</td>
+<td>depende de la malla; 1437 K con celdas de 20 nm (S9.3)</td>
+</tr>
+<tr>
+<td>flujo másico máximo</td>
+<td>~185 kg/(m²·s)</td>
+<td>156 a 200 kg/(m²·s)</td>
+<td>requiere el término convectivo de la Ec. 2.10 (S4.10)</td>
+</tr>
+<tr>
+<td>espesor fundido máximo</td>
+<td>~2.15 µm</td>
+<td>1.59 µm impreso; 0.58 µm con C6</td>
+<td>término de flujo en la interfaz (S5.3 y S5.4)</td>
+</tr>
+<tr>
+<td>fundido a 15 µs</td>
+<td>~1.6 µm</td>
+<td>1.38 µm impreso; 0 con C6</td>
+<td>ídem</td>
+</tr>
+<tr>
+<td>masa por pulso</td>
+<td>~37 µg (inferida)</td>
+<td>80 a 152 µg</td>
+<td>depende de $R_r$ y de la densidad de flujo (S6.6)</td>
+</tr>
+<tr>
+<td>masa en el primer ciclo</td>
+<td>más del 95 %</td>
+<td>58 a 74 %</td>
+<td>pendiente</td>
+</tr>
+</tbody>
+</table></div>
+<p>Las lecturas de las Figs. 2.8 a 2.10 son visuales. Con las ecuaciones tal como están impresas, mi reproducción da el orden de magnitud de todos los resultados de los autores; las diferencias se concentran en las magnitudes que dependen de datos no reportados ($R_r$, $C_s$, la malla). Con la Ec. 2.11 corregida, el espesor fundido y su persistencia se reducen por un factor de 3 a 4.</p></div></div><div class="fila"><div class="res"><p><strong>Influencia de la inductancia</strong></p>
+<p>"Keeping other calculation parameters unchanged, the equivalent inductance values of the external circuit are set to 4, 24, and 44 nH" (p. 34). Los autores concluyen que al disminuir la inductancia "the damping of the discharge circuit increases, the peak heat flux increases, the oscillation decreases, and the energy is released rapidly" (p. 34), y que con baja inductancia "there is a large amount of ablated propellant, while the thickness of the molten propellant is small" (p. 36).</p>
+<p><em>Función en el modelo.</em> Sustenta la recomendación de reducir la inductancia para mejorar la utilización del propelente.</p></div><div class="nota"><p class="sello sello-correcto">Consistencia física; información insuficiente</p>
+<p><strong>S11.2 · Inductancia externa o total (información insuficiente)</strong></p>
+<p>El texto llama a los valores "inductance values of the external circuit", pero la Tabla 2.1 da una inductancia equivalente total de 51.33 nH, que no figura entre ellos. Calculé el máximo de la densidad de flujo con las dos lecturas:</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>$L$ en el circuito</th>
+<th>$\zeta$</th>
+<th>Máximo de $0.05~\lvert V_C I\rvert/A_g$</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>4 nH (total)</td>
+<td>0.69</td>
+<td>3.1×10⁹ W/m²</td>
+</tr>
+<tr>
+<td>24 nH (total)</td>
+<td>0.28</td>
+<td>1.6×10⁹ W/m²</td>
+</tr>
+<tr>
+<td>44 nH (total)</td>
+<td>0.21</td>
+<td>1.2×10⁹ W/m²</td>
+</tr>
+<tr>
+<td>4 + 7.33 nH</td>
+<td>0.41</td>
+<td>2.2×10⁹ W/m²</td>
+</tr>
+</tbody>
+</table></div>
+<p>La Fig. 2.11 muestra máximos de unos 3.0×10⁹, 1.7×10⁹ y 1.35×10⁹ W/m² (lectura visual), compatibles con la primera lectura: los valores son inductancias totales y el caso de referencia de 51.33 nH no forma parte del estudio.</p>
+<p><strong>S11.3 · Tendencias con la inductancia (consistencia física)</strong></p>
+<p>El amortiguamiento relativo $\zeta = (R/2)\sqrt{C/L}$ crece al disminuir $L$, y el máximo de corriente aumenta, como afirman los autores. Simulé los tres casos con las ecuaciones impresas:</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>$L$</th>
+<th>Flujo másico máximo, Fig. 2.13</th>
+<th>Mi reproducción</th>
+<th>Espesor máximo, Fig. 2.14</th>
+<th>Mi reproducción</th>
+<th>Fin del fundido, Fig. 2.14</th>
+<th>Mi reproducción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>4 nH</td>
+<td>~1250 kg/(m²·s)</td>
+<td>585 kg/(m²·s)</td>
+<td>~1.3 µm</td>
+<td>1.06 µm</td>
+<td>~12 µs</td>
+<td>7.5 µs</td>
+</tr>
+<tr>
+<td>24 nH</td>
+<td>~460 kg/(m²·s)</td>
+<td>290 kg/(m²·s)</td>
+<td>~1.65 µm</td>
+<td>1.24 µm</td>
+<td>~22 µs</td>
+<td>19.4 µs</td>
+</tr>
+<tr>
+<td>44 nH</td>
+<td>~300 kg/(m²·s)</td>
+<td>217 kg/(m²·s)</td>
+<td>~1.85 µm</td>
+<td>1.52 µm</td>
+<td>~29 µs</td>
+<td>31.9 µs</td>
+</tr>
+</tbody>
+</table></div>
+<p>Las lecturas de las Figs. 2.13 y 2.14 son visuales. Mi reproducción sigue las mismas tendencias: menor inductancia, mayor flujo másico máximo, menor espesor fundido y resolidificación más temprana. El flujo másico máximo de los autores es más sensible a la inductancia que el mío, lo que es compatible con la dependencia de la temperatura superficial respecto de la malla (S9.3).</p>
+<p><strong>S11.4 · Masa total frente a flujo másico máximo (pendiente de verificación)</strong></p>
+<p>Los autores no reportan la masa ablacionada por pulso para ningún caso; la afirmación de que la baja inductancia produce "a large amount of ablated propellant" se apoya en el flujo másico máximo. Integrado en el tiempo, el flujo másico de mi reproducción da 109, 120 y 143 µg para 4, 24 y 44 nH con las ecuaciones impresas, y 86, 71 y 77 µg con la Ec. 2.11 corregida: el pulso es más intenso pero más corto, y la masa total no aumenta al reducir la inductancia. La reducción del espesor fundido sí es robusta: de 1.52 a 1.06 µm con las ecuaciones impresas y de 0.54 a 0.22 µm con C6.</p>
+<p><em>Implicaciones sobre el modelo.</em> La recomendación de reducir la inductancia se sostiene por la menor capa fundida, asociada en el texto a la emisión de partículas, que el modelo no representa (S0.10 y S7.5), y no por una mayor masa ablacionada. La masa por pulso, que es la magnitud comparable con el propulsor, debería reportarse.</p>
+<p>Vacío: tipo B (S11.2); tipo C (S11.4, emisión de partículas)</p>
+<p><a class="boton" href="https://colab.research.google.com/github/sarahaleja/PPT/blob/main/simulaciones/paso11_resultados.ipynb">Ver simulación del Paso 11</a></p></div></div><div class="resultado"><div><b class="etq">Síntesis</b><div class="valor"><p>con las ecuaciones tal como están impresas, mi reproducción alcanza el orden de magnitud de todos los resultados de Wu et al. y las mismas tendencias con la inductancia, que son inductancias totales y no externas. Las diferencias se concentran en magnitudes que dependen de datos no reportados. El espesor fundido, base de las conclusiones sobre la ablación tardía, se reduce por un factor de 3 a 4 con la condición de Stefan corregida, y la masa total por pulso no aumenta al reducir la inductancia, aunque sí lo haga el flujo másico máximo.</p></div></div><div class="sig"><b class="etq">Implicación para el paso siguiente</b><p>no hay un paso siguiente en el capítulo y la auditoría queda completa. Los vacíos de tipo A se cierran con las correcciones C1 a C10, los de tipo B con el bloque del material y los de tipo C, la liberación de volátiles, la ablación tardía y la emisión de partículas, con el modelo de tiempos característicos (<code>04_acople.md</code>).</p></div></div></article><section class="resumen" id="referencias"><h2>Referencias</h2><ul>
 <li>Wu, J. et al. (2025). <em>Numerical Simulation of Pulsed Plasma Thruster</em>, cap. 2. Springer. https://doi.org/10.1007/978-981-97-7958-1_2 (CC BY 4.0).</li>
 <li>Alexeev, Yu. A., Kazeev, M. N. y Kozlov, V. F. (2003). Propellant energy flux measurements in pulsed plasma thruster. IEPC-2003-0039. Referencia [9] de Wu et al.; no consultado.</li>
 <li>Gatsonis, N. A., Juric, D., Stechmann, D. P. y Byrne, L. (2007). Numerical analysis of Teflon ablation in pulsed plasma thrusters. AIAA 2007-5227, 43rd AIAA/ASME/SAE/ASEE Joint Propulsion Conference.</li>
 <li>Clark, B. L. (1971). An experimental and analytical investigation of Teflon ablation heat transfer parameters by the method of nonlinear estimation. Cornell University. Citado a través de Gatsonis et al. (2007).</li>
+<li>Kemp, N. H. (1968). Surface recession velocity of an ablating polymer. AIAA Journal, 6(9), 1790 a 1791. Referencia [8] de Wu et al.; no consultado.</li>
 <li>Arai, N. (1979). Transient ablation of Teflon in intense radiative and convective environments. AIAA Journal, 17(6), 634 a 640. Referencia [10] de Wu et al., impresa como "Aral N."; no consultado.</li>
 <li>Arai, N. (1979). An analytical investigation of the transient ablation of Teflon in convective and radiative environments. Institute of Space and Aeronautical Science, University of Tokyo. Referencia [11] de Wu et al.; no consultado.</li>
 </ul></section>

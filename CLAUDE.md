@@ -94,7 +94,8 @@ python3 scripts/md_a_html.py docs/02_correcciones.md paginas/correcciones.html
 | 7 | Enfriamiento natural (Ecs. 2.16–2.20) | Ambiguo (C8; S7.5 tipo C) |
 | 8 | Transformación de coordenadas (Ecs. 2.21, 2.23–2.26) | Error (C9) |
 | 9 | Malla (Ec. 2.22) | Ambiguo (C10 propuesta) |
-| 10–11 | | Pendiente |
+| 10 | Validación (Ecs. 2.27–2.29) | Consistente, alcance limitado |
+| 11 | Resultados (Figs. 2.8–2.14) | Reproducido en orden de magnitud |
 
 C1 densidad de referencia (ρ_ref = 1933 frente a ρ_c(298) = 2168; solo afecta la recesión). C2 flujo: la Fig. 2.8 corresponde a
 0.05|V_C I|/A_g, que entrega 9.1 % de E0 = 13.5 J; propuesta 0.05 I²R_eq/A_g (5 %). C3 convención de signos (x desde la cola;
@@ -106,13 +107,12 @@ C8 notación única en el enfriamiento (Q_m = Q_p; la Ec. 2.18 usa C_m: respalda
 C9 Ec. 2.26 con 1/(s−θ)², Q = Q_p; transformación indefinida si s − θ = 0. C10 malla: T_s máx 1368 (80 nm), 1437 (20 nm, = Wu),
 1483 (4 nm); ṁ y espesor estables (<10 %). Simulador: `simulaciones/ablacion_wu.py` (celdas de 8 nm, ~90 s por 50 µs con numba).
 
-## Hallazgos ya calculados para los pasos 4–11 (falta escribirlos)
+## Auditoría del capítulo 2: completa
 
-- Paso 10 (Ecs. 2.27–2.29): 2.27 correcta (ΔT_s(1 s) = 195 K, coincide con Fig. 2.6); la validación usa ρ = 1914, c = 707.9,
-  k = 0.2477 (distintas de la tabla); régimen de segundos y mm frente a µs y nm; Kemp con raíz, correcta; estado estacionario
-  a/v² ≈ 11 µs nunca se alcanza en el pulso. Repite los escenarios 1 y 6 de Gatsonis et al. (2007).
-- Paso 11 (Figs. 2.8–2.14): flujo máximo ~1.1e9 W/m², masa ~150–185 kg/(m²s) × 0.3 µs ≈ 30 µg en 6.75 cm² (lectura visual);
-  recesión Fig. 2.10 ~0.08 µm; espesor fundido sobreestimado 3–4 veces; tendencias con la inductancia correctas (ζ ∝ 1/√L).
+Pasos 0 a 11 escritos. P10: 2.27 correcta (ΔT_s = 195 K); propiedades de validación ≠ Tabla 2.1; sin fusión ni fronteras móviles;
+Kemp con raíz correcta; Δh de la Fig. 2.7 ≈ 2e4–6e4 J/kg (≪ H_p); a/v² ≈ 4–17 µs ≫ 0.3 µs. P11: L = 4, 24, 44 nH son totales;
+tendencias reproducidas; masa por pulso no crece al bajar L (109, 120, 143 µg). Siguiente: `docs/03_fisica_material.md` y `docs/04_acople.md`.
+No verifiqué la relación con los escenarios de Gatsonis et al. (2007).
 
 ## Estrategia para los vacíos
 

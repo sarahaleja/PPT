@@ -13,6 +13,8 @@ Notebooks de verificación numérica asociados a los pasos del modelo. Cada uno 
 | [`paso7_enfriamiento.ipynb`](paso7_enfriamiento.ipynb) | Paso 7, enfriamiento natural | Tiempo de reacción frente a la temperatura, ablación después de la descarga y resolidificación |
 | [`paso8_transformacion.ipynb`](paso8_transformacion.ipynb) | Paso 8, transformación de coordenadas | Derivación simbólica de las Ecs. 2.23 a 2.26 y unidades del factor difusivo |
 | [`paso9_malla.ipynb`](paso9_malla.ipynb) | Paso 9, malla | Serie geométrica, espesor de la capa de reacción y sensibilidad de T_s y del flujo másico a la malla |
+| [`paso10_validacion.ipynb`](paso10_validacion.ipynb) | Paso 10, validación | Solución del pulso rectangular, entalpía implícita en la Fig. 2.7 y tiempo para el régimen estacionario |
+| [`paso11_resultados.ipynb`](paso11_resultados.ipynb) | Paso 11, resultados | Inductancias del estudio paramétrico y tendencias de las Figs. 2.13 y 2.14 con la masa por pulso |
 
 Scripts de apoyo:
 
