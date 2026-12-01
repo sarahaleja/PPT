@@ -326,7 +326,76 @@ cuál es la forma corregida.</p>
 </tbody>
 </table></div>
 <p>Para el arco propongo la opción A: con $\alpha_c$ = 5.6 m⁻¹ la absorción en la capa calentada es del orden de 10⁻⁶ (S1.7), así que quitar la fuente no cambia la temperatura de la superficie, y el balance de energía queda cerrado.</p>
-<p><em>Alcance.</em> El efecto sobre la temperatura superficial de un pulso es despreciable; lo que se corrige es el balance de energía de la barra completa.</p></div></div><div class="resultado"><div><b class="etq">Síntesis</b><div class="valor"><p>el flujo del arco entra solo por la superficie y la Ec. 2.3 queda sin fuente en volumen.</p></div></div><div class="sig"><b class="etq">Implicación para el paso siguiente</b><p>en la etapa de cambio de fase (Paso 4, Ecs. 2.7 y 2.10) se aplica el mismo criterio.</p></div></div></article><section class="resumen" id="referencias"><h2>Referencias</h2><ul>
+<p><em>Alcance.</em> El efecto sobre la temperatura superficial de un pulso es despreciable; lo que se corrige es el balance de energía de la barra completa.</p></div></div><div class="resultado"><div><b class="etq">Síntesis</b><div class="valor"><p>el flujo del arco entra solo por la superficie y la Ec. 2.3 queda sin fuente en volumen.</p></div></div><div class="sig"><b class="etq">Implicación para el paso siguiente</b><p>en la etapa de cambio de fase (Paso 4, Ecs. 2.7 y 2.10) se aplica el mismo criterio.</p></div></div></article><article class="paso" id="c5"><div class="paso-cab"><div class="eyebrow">Corrección C5</div><h2>Interfaz y superficie fundida en la etapa de cambio de fase (corrección propuesta para el término convectivo)</h2><p class="viene"><strong>Viene de:</strong> Paso 4 (cambio de fase, Ecs. 2.6 a 2.10), filas "Continuidad de temperatura en la interfaz" (S4.1) y "Condición de frontera en la superficie fundida" (S4.7 a S4.10).</p></div><div class="colcab"><div>Planteamiento de Wu</div><div>Corrección</div></div><div class="fila"><div class="res"><p><strong>Continuidad de temperatura</strong></p>
+<p>$$T_c(x = s_m) = T_a(x = s_m) T_m \qquad (2.6)$$</p>
+<p>Impresa así, la ecuación iguala una temperatura con un producto de temperaturas.</p></div><div class="nota"><p>Restituyo el signo igual omitido, de acuerdo con la Fig. 2.3:</p>
+<p>$$T_c(s_m) = T_a(s_m) = T_m \qquad (2.6~\text{corregida})$$</p></div></div><div class="fila"><div class="res"><p><strong>Condición en la superficie fundida</strong></p>
+<p>$$-k_a \left.\frac{\partial T_a}{\partial x}\right|_{x=s} = (1-R_r) I_0 - \sigma\varepsilon T_s^4 - \dot m~C_s~T_s \qquad (2.10)$$</p>
+<p>El miembro izquierdo tiene el signo de la Ec. 2.4 (C3); la Fig. 2.3 escribe el último término como $\dot m~C_s~\partial T_g/\partial x$, con unidades de W/m³; y $C_s$ no se define.</p></div><div class="nota"><p>Con $x$ desde la cola (C3), la forma dimensionalmente homogénea de la Ec. 2.10 y el calor específico del fundido en la superficie:</p>
+<p>$$k_a \left.\frac{\partial T_a}{\partial x}\right|_{x=s} = (1-R_r) I_0 - \sigma\varepsilon T_s^4 - \dot m~C_a(T_s)~T_s \qquad (2.10~\text{corregida})$$</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Elección</th>
+<th>Valor</th>
+<th>Justificación</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>último término</td>
+<td>$\dot m~C_s~T_s$, no $\dot m~C_s~\partial T_g/\partial x$</td>
+<td>única forma con unidades de W/m²</td>
+</tr>
+<tr>
+<td>$C_s$</td>
+<td>$C_a(T_s)$</td>
+<td>la masa que abandona el dominio es fundido a la temperatura superficial</td>
+</tr>
+<tr>
+<td>referencia de temperatura</td>
+<td>0 K, como en la ecuación impresa</td>
+<td>con esta elección mi simulación se aproxima a la $T_s$ máxima y al flujo másico reportados (S4.10)</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>Alcance.</em> Las dos primeras partes son correcciones de escritura. La elección de $C_s$ y de la referencia es una propuesta: el texto no permite fijarlas y el término retira el 17 % de la energía del arco en mi simulación, de modo que cualquier reproducción del modelo debe declararlas. Una formulación con la masa ablacionada eliminada explícitamente del dominio haría innecesario el término.</p></div></div><div class="resultado"><div><b class="etq">Síntesis</b><div class="valor"><p>la interfaz está a $T_m$ y la superficie fundida pierde, además de la radiación, la energía sensible $\dot m~C_a(T_s)~T_s$ de la masa ablacionada.</p></div></div><div class="sig"><b class="etq">Implicación para el paso siguiente</b><p>la condición de Stefan del Paso 5 (frente de fusión, Ecs. 2.11 a 2.13) se escribe con la misma convención.</p></div></div></article><article class="paso" id="c6"><div class="paso-cab"><div class="eyebrow">Corrección C6</div><h2>Condición de Stefan sin el flujo del arco en la interfaz</h2><p class="viene"><strong>Viene de:</strong> Paso 5 (frente de fusión, Ecs. 2.11 a 2.13), fila "Condición de Stefan en la interfaz" (S5.1 a S5.3).</p></div><div class="colcab"><div>Planteamiento de Wu</div><div>Corrección</div></div><div class="fila"><div class="res"><p><strong>Balance de energía en la interfaz</strong></p>
+<p>$$\begin{aligned} \rho_m H_m v_m = {} &amp; k_{mc} \left.\frac{dT_c}{dx}\right|_{s_m} - k_{ma} \left.\frac{dT_a}{dx}\right|_{s_m} \\ &amp; + (1-R_r)~I(x,t)\big|_{x=s_m} \qquad (2.11) \end{aligned}$$</p>
+<p>La ecuación tiene los signos de la coordenada de profundidad, suma el flujo del arco en la interfaz y no da valores para $\rho_m$, $k_{mc}$ ni $k_{ma}$. Con el término de flujo, el material recibe el 195 % de la energía incidente y el espesor fundido se triplica (S5.3 y S5.4).</p></div><div class="nota"><p>En el límite de interfaz delgada solo intervienen los flujos conductivos, que son discontinuos; el flujo del arco atraviesa la interfaz y se absorbe en volumen, donde ya lo contabiliza la Ec. 2.3. Con $x$ desde la cola (C3):</p>
+<p>$$\rho_m H_m v_m = k_a(T_m) \left.\frac{\partial T_a}{\partial x}\right|_{s_m^+} - k_c(T_m) \left.\frac{\partial T_c}{\partial x}\right|_{s_m^-} \qquad (2.11~\text{corregida})$$</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Parámetro</th>
+<th>Expresión</th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$\rho_m$</td>
+<td>$\left[\rho_c(T_m) + \rho_a(T_m)\right]/2$</td>
+<td>1743 kg/m³</td>
+</tr>
+<tr>
+<td>$k_{mc}$</td>
+<td>$k_c(T_m)$</td>
+<td>0.417 W/(m·K)</td>
+</tr>
+<tr>
+<td>$k_{ma}$</td>
+<td>$k_a(T_m)$</td>
+<td>0.245 W/(m·K)</td>
+</tr>
+</tbody>
+</table></div>
+<p>La Ec. 2.12 se corrige de la misma manera, dividiendo por $\rho_m H_m$. Un valor positivo de $v_m$ indica fusión (la interfaz avanza hacia la cola) y uno negativo, resolidificación.</p>
+<p><em>Alcance.</em> Es una corrección de formulación con efecto numérico grande: el espesor fundido máximo pasa de 1.59 µm a 0.58 µm y el fundido desaparece a 12 µs en lugar de 37 µs (S5.4). Si se quisiera representar una radiación que se absorbe en el frente, debería retirarse esa misma fracción de la superficie y del volumen (C4), de modo que la energía entre una sola vez.</p></div></div><div class="resultado"><div><b class="etq">Síntesis</b><div class="valor"><p>la interfaz avanza solo por la diferencia de los flujos conductivos; con las propiedades de la Tabla 2.1, el fundido no supera unos 0.6 µm.</p></div></div><div class="sig"><b class="etq">Implicación para el paso siguiente</b><p>la posición de la interfaz (Ec. 2.13, C7) se integra con esta velocidad, y el espesor fundido que alimenta la etapa de enfriamiento (Paso 7, Ecs. 2.16 a 2.20) se reduce en consecuencia.</p></div></div></article><article class="paso" id="c7"><div class="paso-cab"><div class="eyebrow">Corrección C7</div><h2>Posición de la interfaz referida al inicio de la fusión</h2><p class="viene"><strong>Viene de:</strong> Paso 5 (frente de fusión, Ecs. 2.11 a 2.13), fila "Posición de la interfaz" (S5.5).</p></div><div class="colcab"><div>Planteamiento de Wu</div><div>Corrección</div></div><div class="fila"><div class="res"><p><strong>Integración de la velocidad de la interfaz</strong></p>
+<p>$$s_m = s - \int v_m~dt \qquad (2.13)$$</p>
+<p>Con $s$ igual a la posición actual de la superficie, que retrocede en $\Delta s$, la interfaz queda desplazada en la recesión acumulada y el espesor fundido se sobreestima en esa misma cantidad.</p></div><div class="nota"><p>La velocidad de la Ec. 2.12 es relativa a la barra, de modo que la integral debe partir de la posición de la superficie en el instante $t_0$ en que comienza la fusión:</p>
+<p>$$s_m(t) = s(t_0) - \int_{t_0}^{t} v_m~dt' \qquad (2.13~\text{corregida})$$</p>
+<p>El espesor fundido es entonces $s(t) - s_m(t) = \int_{t_0}^{t} v_m~dt' - \Delta s(t)$.</p>
+<p><em>Alcance.</em> Es una corrección de escritura. Su efecto es del orden de la recesión, entre el 7 y el 11 % del espesor fundido máximo en mis simulaciones; en un método de entalpía en malla fija, como el que empleo, la posición de la interfaz se obtiene directamente del campo de fracción fundida y la corrección se cumple por construcción.</p></div></div><div class="resultado"><div><b class="etq">Síntesis</b><div class="valor"><p>la interfaz se integra desde la posición de la superficie al comenzar la fusión; la recesión se resta una sola vez.</p></div></div><div class="sig"><b class="etq">Implicación para el paso siguiente</b><p>la recesión de la superficie (Paso 6, Ecs. 2.14 y 2.15) se examina sin que afecte a la posición de la interfaz.</p></div></div></article><section class="resumen" id="referencias"><h2>Referencias</h2><ul>
 <li>Wu, J. et al. (2025). <em>Numerical Simulation of Pulsed Plasma Thruster</em>, cap. 2. Springer. https://doi.org/10.1007/978-981-97-7958-1_2 (CC BY 4.0).</li>
 <li>Alexeev, Yu. A., Kazeev, M. N. y Kozlov, V. F. (2003). Propellant energy flux measurements in pulsed plasma thruster. IEPC-2003-0039.</li>
 <li>Gatsonis, N. A., Juric, D., Stechmann, D. P. y Byrne, L. (2007). Numerical analysis of Teflon ablation in pulsed plasma thrusters. AIAA 2007-5227.</li>

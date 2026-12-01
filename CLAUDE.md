@@ -62,7 +62,7 @@ Vacío: tipo A | B | C (desde el Paso 4)
 - Matemáticas: no usar `\,` (GitHub lo altera); usar `~`. En tablas usar `\lvert ... \rvert` en vez de `|`.
 - Sin gráficas de matplotlib en los documentos. Solo diagramas explicativos en `animaciones/` (generador .py + SVG fijo para GitHub;
   si existe `NOMBRE.html`, el conversor reemplaza la imagen por ese fragmento interactivo). Página limitada a 1180 px.
-- Numeración de supuestos por paso: S0.x, S1.x, ... Corrección siguiente: C5.
+- Numeración de supuestos por paso: S0.x, S1.x, ... Corrección siguiente: C8.
 
 ## Construir y verificar
 
@@ -88,21 +88,19 @@ python3 scripts/md_a_html.py docs/02_correcciones.md paginas/correcciones.html
 | 1 | Propiedades (Tabla 2.1) | Ambiguo (C1 propuesta) |
 | 2 | Fuente de calor | Ambiguo (C2 propuesta) |
 | 3 | Calentamiento sin fusión (Ecs. 2.1–2.5) | Error (C3, C4) |
-| 4–11 | | Pendiente |
+| 4 | Cambio de fase (Ecs. 2.6–2.10) | Error (C5) |
+| 5 | Frente de fusión (Ecs. 2.11–2.13) | Error (C6, C7) |
+| 6–11 | | Pendiente |
 
 C1 densidad de referencia (ρ_ref = 1933 frente a ρ_c(298) = 2168; solo afecta la recesión). C2 flujo: la Fig. 2.8 corresponde a
 0.05|V_C I|/A_g, que entrega 9.1 % de E0 = 13.5 J; propuesta 0.05 I²R_eq/A_g (5 %). C3 convención de signos (x desde la cola;
-calor que entra +k ∂T/∂x). C4 energía del arco contada dos veces (superficie + volumen; 5.4 % en 1 cm).
+calor que entra +k ∂T/∂x). C4 energía del arco contada dos veces (superficie + volumen; 5.4 % en 1 cm). C5 Ec. 2.6 sin signo igual; Ec. 2.10 con signo C3,
+forma ṁ C_a(T_s) T_s (la Fig. 2.3 da W/m³); el término retira el 17 % de la energía y lleva T_s máx 1527 → 1470 K y ṁ máx 460 → 156
+(Wu: 1439 K, ~185). C6 Stefan sin (1−R_r)I(s_m): con él el material recibe 195 % y el fundido llega a 1.59 µm (Wu 2.15), sin él 0.58 µm.
+C7 s_m = s(t0) − ∫v_m dt. Simulador: `simulaciones/ablacion_wu.py` (celdas de 8 nm, ~90 s por 50 µs con numba).
 
 ## Hallazgos ya calculados para los pasos 4–11 (falta escribirlos)
 
-- Paso 4 (Ecs. 2.6–2.10): Ec. 2.8 bien escrita, exp(−B_p/T). Ec. 2.10: la Fig. 2.3 escribe −ṁ C_s ∂T_g/∂x (W/m³, dimensionalmente
-  incorrecto) y la ecuación −ṁ C_s T_s (W/m²); justificar el término (posible doble conteo con Q_p). Signos C3 y doble conteo C4 con α_a.
-- Paso 5 (Ecs. 2.11–2.13): el término +(1−R_r)I(x,t) en la condición de Stefan suma en la interfaz casi todo el flujo superficial
-  (α ≈ 0): v_m ≈ I0/(ρ H_m) ≈ 8 m/s. Explicación más probable de que la Fig. 2.10 dé un fundido de ~2.1 µm a ~3 µs, cuando mi
-  simulación con la Tabla 2.1 da 0.59 µm máximo (resolidifica a ~12.5 µs; Wu mantiene la superficie en 600 K hasta ~37 µs).
-  Cota analítica: con T_s ≤ 1440 K la isoterma de 600 K no pasa de ~1.05 µm a 3 µs. Ec. 2.13 s_m = s − ∫v_m dt cuenta la recesión
-  dos veces (debe ser θ0 − ∫v_m dt). ρ_m (promedio ~1743) sin valor numérico.
 - Paso 6 (Ecs. 2.14–2.15): ρ_ref (C1); ṁ = ∫ρ_a/τ_quim supone liberación inmediata (Da → 0): punto de entrada del modelo nuevo.
 - Paso 7 (Ecs. 2.16–2.20): ρ_m cambia de significado (en 2.11 es promedio, en 2.16 es fundido); 2.18 −σε(T⁴−T∞⁴) − ṁ C_m T.
 - Paso 8 (Ecs. 2.21, 2.23–2.26): 2.23, 2.24 y 2.25 correctas; en 2.26 falta el cuadrado, 1/(s−θ)² (el término da W/m² en vez de W/m³);
@@ -126,7 +124,8 @@ C física ausente (lo cierra el modelo nuevo de τ). Desde el Paso 4 cada fila l
 
 ## Fuentes
 
-- Wu et al. (2025), CC BY 4.0. PDF subido en la sesión original; capítulo 2 = páginas 33–50 del PDF.
+- Wu et al. (2025), CC BY 4.0. PDF en Drive, "Sarah Cabeza/MODELO NUMÉRICO/Numerical Simulation of Pulsed Plasma Thruster.pdf"
+  (19 MB: el conector no lo descarga; pedirlo como archivo subido). Capítulo 2 = páginas 33–50 del PDF (página del libro + 12).
 - Drive, carpeta "Sarah Cabeza" (compartida por dfcoral): Gatsonis, Juric, Stechmann y Byrne (2007), AIAA 2007-5227
   ("Numerical Analysis of Teflon Ablation in Pulsed Plasma Thrusters.pdf", fuente con texto codificado: leer como imagen);
   marco teórico (docx) y presentación del bloque invariante.

@@ -23,6 +23,12 @@ Cómo se cierran los vacíos que deja la auditoría del modelo de Wu (`01_modelo
 | Densidad de referencia sin fuente | Paso 1 (S1.5) | B | densidad del material inicial (C1) | recesión |
 | Coeficiente de reflexión no reportado | Paso 1 (S1.6) | B | escenario con sensibilidad | tiempo hasta 600 K |
 | Fracción de energía al arco (5 %) | Paso 2 (S2.8) | B | inferencia con datos del motor | masa por pulso |
+| Signo igual omitido en la Ec. 2.6 | Paso 4 (S4.1) | A | C5 | no aplica |
+| Término convectivo de la Ec. 2.10: signo y dimensiones | Paso 4 (S4.7 y S4.8) | A | C3 y C5 | no aplica |
+| Calor específico $C_s$ y referencia de temperatura | Paso 4 (S4.9 y S4.10) | B | propuesta de C5; energía sensible del fundido en el bloque del material | $T_s$ máxima y flujo másico |
+| Flujo del arco sumado en la interfaz | Paso 5 (S5.3) | A | C6 | espesor fundido frente a la Fig. 2.10 |
+| $\rho_m$, $k_{mc}$ y $k_{ma}$ sin valor | Paso 5 (S5.2) | B | Tabla 2.1 evaluada en $T_m$ (C6) | no aplica |
+| Recesión contada dos veces en la Ec. 2.13 | Paso 5 (S5.5) | A | C7 | espesor fundido |
 | Liberación inmediata del monómero | Paso 0 (S0.8), Ec. 2.15 | C | $\tau_{trans}$ y Da | masa por pulso, acumulación |
 | Emisión de partículas | Paso 0 (S0.10) | C | Da, $\tau_{ac}$, $\tau_{visc}$ | masa no vaporizada |
 | Retardo de ablación | Paso 7 (pendiente) | C | $\tau_{quim}(T_s(t))$ frente a $\delta^2/a$ | ablación después del pulso |
