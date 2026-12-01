@@ -1,0 +1,34 @@
+name: Compilar y verificar páginas
+
+# Regenera los diagramas, las páginas HTML y el índice científico, y falla si el resultado difiere de lo versionado
+# o si la verificación de contenido y enlaces no pasa. GitHub Pages sigue sirviendo los archivos de la rama, con las
+# mismas rutas públicas (index.html, paginas/, animaciones/, vendor/).
+
+on:
+  push:
+    branches: [main, reorganizacion-repositorio]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  compilar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install markdown==3.11.4
+      - name: Diagramas
+        run: for f in animaciones/generar_*.py; do python3 "$f"; done
+      - name: Páginas
+        run: |
+          python3 scripts/md_a_html.py docs/modelo_wu paginas/modelo_wu.html
+          python3 scripts/md_a_html.py docs/correcciones paginas/correcciones.html
+          python3 scripts/md_a_html.py docs/03_fisica_material.md paginas/fisica_material.html
+      - name: Índice científico
+        run: python3 scripts/indice.py
+      - name: Lo versionado está al día
+        run: git diff --exit-code -- paginas animaciones contexto/indice.md
+      - name: Contenido y enlaces
+        run: python3 scripts/verificar.py
