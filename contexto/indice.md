@@ -30,12 +30,14 @@ Leer por rango: `sed -n 'A,Bp' archivo` o Read con offset. Las líneas son las d
 | `docs/correcciones/c09.md` | 1 | 30 | C9: Ecuación transformada del fundido |
 | `docs/correcciones/c10.md` | 1 | 31 | C10: Orientación y resolución de la malla (corrección propuesta) |
 | `docs/correcciones/zz_referencias.md` | 1 | 5 | Referencias |
-| `docs/03_fisica_material.md` | 9 | 58 | 1. Estabilidad molecular |
-| `docs/03_fisica_material.md` | 18 | 58 | 2. Estructura cristalina y densidad |
-| `docs/03_fisica_material.md` | 27 | 58 | 3. Respuesta acústica y térmica |
-| `docs/03_fisica_material.md` | 35 | 58 | 4. Relojes del material |
-| `docs/03_fisica_material.md` | 46 | 58 | 5. Número de Damköhler en la piel de reacción |
-| `docs/03_fisica_material.md` | 55 | 58 | Pendiente |
+| `docs/03_fisica_material.md` | 7 | 577 | 1. Estabilidad molecular |
+| `docs/03_fisica_material.md` | 103 | 577 | 2. Conformación, estructura cristalina y densidad |
+| `docs/03_fisica_material.md` | 198 | 577 | 3. Propiedades térmicas y mecánicas, y su rango de validez |
+| `docs/03_fisica_material.md` | 266 | 577 | 4. Del enlace roto a la masa perdida: los relojes del material |
+| `docs/03_fisica_material.md` | 403 | 577 | 5. Número de Damköhler en la piel de reacción |
+| `docs/03_fisica_material.md` | 524 | 577 | 6. Mapa de regímenes |
+| `docs/03_fisica_material.md` | 554 | 577 | Resumen de pendientes del bloque |
+| `docs/03_fisica_material.md` | 568 | 577 | Referencias |
 | `docs/04_acople.md` | 8 | 58 | 1. Tipos de vacío |
 | `docs/04_acople.md` | 16 | 58 | 2. Vacíos identificados |
 | `docs/04_acople.md` | 47 | 58 | 3. Arquitectura del modelo nuevo |
@@ -156,14 +158,14 @@ Leer por rango: `sed -n 'A,Bp' archivo` o Read con offset. Las líneas son las d
 | 2.5 | `docs/modelo_wu/paso03.md:190` | c03, c08, paso00, paso03, paso07 |
 | 2.6 | `docs/modelo_wu/paso04.md:17` | 04_acople, c02, c05, paso00, paso03, paso04, paso05, paso06, paso08, paso11 |
 | 2.7 | `docs/modelo_wu/paso04.md:55` | c04, c09, paso00, paso01, paso04, paso08 |
-| 2.8 | `docs/modelo_wu/paso04.md:88` | c08, paso00, paso01, paso04, paso06, paso07 |
+| 2.8 | `docs/modelo_wu/paso04.md:88` | 03_fisica_material, c08, paso00, paso01, paso04, paso06, paso07 |
 | 2.9 | `docs/modelo_wu/paso04.md:90` | paso01, paso04 |
 | 2.10 | `docs/modelo_wu/paso04.md:126` | 04_acople, c03, c05, c08, paso01, paso02, paso04, paso05, paso06, paso07, paso09, paso11 |
 | 2.11 | `docs/modelo_wu/paso05.md:13` | c03, c05, c06, c07, c08, paso01, paso04, paso05, paso06, paso07, paso09, paso11 |
 | 2.12 | `docs/modelo_wu/paso05.md:15` | c06, c07, paso05 |
 | 2.13 | `docs/modelo_wu/paso05.md:130` | 04_acople, c06, paso05 |
 | 2.14 | `docs/modelo_wu/paso06.md:43` | 04_acople, c01, c07, paso00, paso01, paso04, paso05, paso06 |
-| 2.15 | `docs/modelo_wu/paso06.md:15` | 04_acople, c01, paso00, paso01, paso06, paso07 |
+| 2.15 | `docs/modelo_wu/paso06.md:15` | 03_fisica_material, 04_acople, c01, paso00, paso01, paso06, paso07 |
 | 2.16 | `docs/modelo_wu/paso07.md:15` | c06, c08, paso00, paso01, paso06, paso07 |
 | 2.17 | `docs/modelo_wu/paso07.md:17` | paso07 |
 | 2.18 | `docs/modelo_wu/paso07.md:53` | c08, paso07 |
@@ -212,3 +214,5 @@ Leer por rango: `sed -n 'A,Bp' archivo` o Read con offset. Las líneas son las d
 | `paso10_validacion.ipynb` | `docs/modelo_wu/paso10.md:119` |
 | `paso11_inductancia` | `docs/modelo_wu/paso11.md:9` |
 | `paso11_resultados.ipynb` | `docs/modelo_wu/paso11.md:82` |
+| `fisica_relojes` | `docs/03_fisica_material.md:372` |
+| `fisica_regimenes` | `docs/03_fisica_material.md:536` |

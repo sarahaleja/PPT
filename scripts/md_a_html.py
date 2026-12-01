@@ -87,14 +87,16 @@ def resultado(bloque):
     lineas = [l[1:].strip() for l in bloque.strip().splitlines() if l.startswith(">")]
     lineas = [l for l in lineas if l]
     res = next((l for l in lineas if l.startswith(("**Resultado", "**Síntesis"))), "")
-    sig = next((l for l in lineas if "Con este resultado" in l or "Implicación para el paso siguiente" in l), "")
+    sig = next((l for l in lineas if "Con este resultado" in l or "Implicación para el paso siguiente" in l
+                or l.startswith("**Vacío que cierra")), "")
+    etq_sig = "Vacío que cierra" if sig.startswith("**Vacío que cierra") else "Implicación para el paso siguiente"
     res = re.sub(r"^\*\*(Resultado|Síntesis)[^*]*:\*\*\s*", "", res)
-    sig = re.sub(r"^\*\*(Con este resultado →|Implicación para el paso siguiente:?)\*\*\s*", "", sig)
+    sig = re.sub(r"^\*\*(Con este resultado →|Implicación para el paso siguiente:?|Vacío que cierra:?)\*\*\s*", "", sig)
     if not res and not sig:
         return ""
     return ('<div class="resultado"><div><b class="etq">Síntesis</b>'
             f'<div class="valor">{md2h(res)}</div></div>'
-            f'<div class="sig"><b class="etq">Implicación para el paso siguiente</b>{md2h(sig)}</div></div>')
+            f'<div class="sig"><b class="etq">{etq_sig}</b>{md2h(sig)}</div></div>')
 
 out = []
 for sec in secciones:
