@@ -277,13 +277,20 @@ def flujo_animado():
            'border-radius:6px}.ac1 figcaption{font-size:.85rem;color:var(--tenue,#5b6575)}.ac1-ctrl{display:flex;flex-wrap:wrap;gap:6px;align-items:center;'
            'font-size:.82rem;color:var(--tenue,#5b6575)}.ac1-ctrl button{font:inherit;font-size:.8rem;color:var(--acento,#1f4f9a);background:var(--hoja,#fff);'
            'border:1px solid var(--acento,#1f4f9a);border-radius:4px;padding:3px 9px;cursor:pointer}.ac1-ctrl button[aria-pressed="true"]{background:var(--acento,#1f4f9a);'
-           'color:#fff}.ac1-ctrl input[type=range]{flex:1;min-width:140px}.ac1-ctrl span{margin-right:2px}</style>')
-    ctrl = ('<div class="ac1-ctrl"><span>Camino:</span><button data-c="serie" aria-pressed="true">serie, integral</button>'
-            '<button data-c="compacta" aria-pressed="false">serie, compacta</button><button data-c="paralelo" aria-pressed="false">paralelo</button></div>'
-            '<div class="ac1-ctrl"><span>D<sub>v</sub> [m²/s]:</span><button data-d="1e-08" aria-pressed="false">10<sup>−8</sup></button>'
-            '<button data-d="1e-09" aria-pressed="false">10<sup>−9</sup></button><button data-d="1e-10" aria-pressed="true">10<sup>−10</sup></button>'
-            '<button data-d="1e-11" aria-pressed="false">10<sup>−11</sup></button></div>'
-            '<div class="ac1-ctrl"><button id="ac1-play">Pausar</button><input id="ac1-t" type="range" min="0" max="1000" value="0" aria-label="Tiempo"></div>')
+           'color:#fff}.ac1-ctrl input[type=range]{flex:1;min-width:140px}.ac1-ctrl span{margin-right:2px}.ac1-desc{margin:0 0 4px;font-size:.84rem;color:var(--tinta,#1b2330);background:var(--acento-suave,#eaf0f9);border-radius:4px;padding:6px 10px}</style>')
+    ctrl = ('<div class="ac1-ctrl"><span>Cómo sale el monómero:</span>'
+            '<button data-c="serie" aria-pressed="true">Serie: se forma y después sale</button>'
+            '<button data-c="compacta" aria-pressed="false">Serie compacta: A/(1+Da)</button>'
+            '<button data-c="paralelo" aria-pressed="false">Paralelo: 1/τ = 1/τ<sub>quim</sub> + 1/τ<sub>trans</sub></button></div>'
+            '<p class="ac1-desc" id="ac1-dc"></p>'
+            '<div class="ac1-ctrl"><span>Difusión del monómero, D<sub>v</sub> [m²/s]:</span>'
+            '<button data-d="1e-08" aria-pressed="false">10<sup>−8</sup> muy rápida</button>'
+            '<button data-d="1e-09" aria-pressed="false">10<sup>−9</sup> rápida</button>'
+            '<button data-d="1e-10" aria-pressed="true">10<sup>−10</sup> lenta</button>'
+            '<button data-d="1e-11" aria-pressed="false">10<sup>−11</sup> muy lenta</button></div>'
+            '<p class="ac1-desc" id="ac1-dd"></p>'
+            '<div class="ac1-ctrl"><button id="ac1-play">Pausar</button><span>Tiempo:</span>'
+            '<input id="ac1-t" type="range" min="0" max="1000" value="0" aria-label="Tiempo"></div>')
     js = """<script>
 (function () {
   const D = __DATOS__, svg = document.querySelector(".ac1-svg"); if (!svg) return;
@@ -335,10 +342,23 @@ def flujo_animado():
     const j = dibujar(); emitir(corriendo ? j : 0, dt);
     requestAnimationFrame(paso);
   }
+  const DESC_C = {
+    serie: "Serie, integral de memoria: el enlace se rompe, el monómero queda disuelto en la piel y sale después por difusión. Se suman los tiempos, τ = τ<sub>quim</sub> + τ<sub>trans</sub>. No se pierde masa: sale la misma que en Wu, pero más tarde.",
+    compacta: "Serie, forma compacta: se usa directamente A<sub>ef</sub> = A<sub>p</sub>/(1+Da) en el flujo másico. Sale menos gas; la fracción Da/(1+Da), el monómero en tránsito, no se cuenta. Hay que decir adónde va esa masa.",
+    paralelo: "Paralelo: la fórmula de Coral, 1/τ = 1/τ<sub>quim</sub> + 1/τ<sub>cin</sub>, con τ<sub>cin</sub> = τ<sub>trans</sub>. Se suman las frecuencias, como si el transporte fuera otra salida que no necesita la reacción; por eso sale masa aunque la reacción esté apagada."
+  };
+  const DESC_D = {
+    "1e-08": "D<sub>v</sub> = 10<sup>−8</sup> m²/s: el monómero cruza la piel en 11.5 ns, Da ≈ 0.16. Control químico: igual que Wu.",
+    "1e-09": "D<sub>v</sub> = 10<sup>−9</sup> m²/s: cruza la piel en 0.115 µs, Da ≈ 1.6. Régimen mixto: pequeño retraso.",
+    "1e-10": "D<sub>v</sub> = 10<sup>−10</sup> m²/s: cruza la piel en 1.15 µs, Da ≈ 16. Control por transporte: el monómero se acumula y sale tarde.",
+    "1e-11": "D<sub>v</sub> = 10<sup>−11</sup> m²/s: cruza la piel en 11.5 µs, Da ≈ 160. La piel se sobresatura; al resolidificarse quedan 31 de 80 µg atrapados."
+  };
+  function describir() { $("ac1-dc").innerHTML = DESC_C[camino]; $("ac1-dd").innerHTML = DESC_D[dv]; }
   document.querySelectorAll(".ac1-ctrl button[data-c]").forEach(b => b.addEventListener("click", () => {
-    camino = b.dataset.c; document.querySelectorAll(".ac1-ctrl button[data-c]").forEach(x => x.setAttribute("aria-pressed", x === b)); dibujar(); }));
+    camino = b.dataset.c; document.querySelectorAll(".ac1-ctrl button[data-c]").forEach(x => x.setAttribute("aria-pressed", x === b)); describir(); dibujar(); }));
   document.querySelectorAll(".ac1-ctrl button[data-d]").forEach(b => b.addEventListener("click", () => {
-    dv = b.dataset.d; document.querySelectorAll(".ac1-ctrl button[data-d]").forEach(x => x.setAttribute("aria-pressed", x === b)); dibujar(); }));
+    dv = b.dataset.d; document.querySelectorAll(".ac1-ctrl button[data-d]").forEach(x => x.setAttribute("aria-pressed", x === b)); describir(); dibujar(); }));
+  describir();
   const boton = $("ac1-play");
   boton.addEventListener("click", () => { corriendo = !corriendo; boton.textContent = corriendo ? "Pausar" : "Reproducir"; });
   boton.textContent = corriendo ? "Pausar" : "Reproducir";

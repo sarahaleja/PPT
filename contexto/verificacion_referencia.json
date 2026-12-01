@@ -3,13 +3,13 @@
   "modelo_wu": "23bfc7b5c536c41e3e8365c79447669158113ac025c4b37c3f7f460862a44498",
   "correcciones": "81e778159cb3123b6ed53ccb3fa8ca19c39ed0dd5af18db9ae97a61fee43465b",
   "fisica_material": "2fb9ee353426ced58cfade05ec3c44f32bf77388d14680aeaafb2b545b20bbba",
-  "acople": "704e163ca625facdcc4dcc35a88af7ec88a03dcd2b36494ceb59e382489b38a7"
+  "acople": "177c79c881e41b18b50e33e71d5e6f2fa61fe71be843a13d28aa0af8e74e8dac"
  },
  "paginas": {
   "paginas/modelo_wu.html": "99fed82f094e31caa28fa84c85fe401f27fb9f60adc9a13c84af9de75f93674e",
   "paginas/correcciones.html": "69f0a7cda8ea4b810f0e88a51404bb057369078cea58d9b58efec682f4c2927d",
   "paginas/fisica_material.html": "d69c9f140eab1dee4f0a736aaa97cc590e8aa4ff067fd25fd36ca41c6920a765",
-  "paginas/acople.html": "28029964b0419effb635e5cb2ab7776bff5aec049b462ec808d481ead927c8eb",
+  "paginas/acople.html": "b331b94af4b7d90f6671aa4d62882a9a739561a27838176d658ab0fc7eea8ac7",
   "index.html": "3cdce8fa152467e7f10ad3d143ad271531f2930b219af9c38de7d6c4738ee12c"
  },
  "conteos": {
@@ -36,10 +36,10 @@
   },
   "acople": {
    "ecuaciones": 20,
-   "numeros_con_unidad": 68,
+   "numeros_con_unidad": 77,
    "observaciones": 0,
    "correcciones": 0,
-   "huella": "c899a65b96147784958fa3e9bd29e77a5da494dc70f2990e44822d34a66906bb"
+   "huella": "002a27fa38f57c52738e5abfda8a2ab503e2659e8857818c9cca1a3089da72a8"
   }
  }
 }

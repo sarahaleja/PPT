@@ -219,6 +219,31 @@ Comparo los dos caminos con la historia de mi reproducción del modelo de Wu: co
 
 ![Flujo másico que sale frente al tiempo: Wu frente a los dos caminos](../animaciones/acople_flujo.svg)
 
+*Qué muestra la animación.* Cuánta masa sale del PTFE en cada instante del pulso, $j_m(t)$, cuando el monómero tarda en salir, comparada con el modelo de Wu, en el que sale apenas se forma. El trazo gris tenue es Wu: su máximo, 156 kg/(m²·s), ocurre hacia 0.7 µs, cuando la superficie alcanza 1470 K, y las dos jorobas siguientes siguen las oscilaciones de la corriente del arco. El trazo de color es el caso elegido, que se dibuja a medida que avanza el tiempo.
+
+*La piel de reacción.* La franja gris es el polímero; la rosada, junto a la línea negra de la superficie, es la piel de reacción de unos 11 nm, que se ilumina mientras hay reacción. Los puntos a la derecha son el gas que sale, más numerosos cuanto mayor es $j_m$, y los círculos rojos dentro de la piel son burbujas, que aparecen cuando el monómero disuelto supera la masa que la piel puede contener. El indicador "monómero disuelto, $\rho_v/\rho_a$" mide cuánto monómero ya se formó pero sigue atrapado; la marca 1 indica que hay tanto monómero disuelto como masa tiene la piel.
+
+*Botones "Cómo sale el monómero".* Cada uno es una forma de combinar los tiempos de la reacción y del transporte:
+
+| Botón | Qué significa | Qué se observa |
+|---|---|---|
+| Serie: se forma y después sale | integral de memoria: el monómero queda disuelto y sale después por difusión; se suman los tiempos, $\tau = \tau_{quim} + \tau_{trans}$ | la masa total es la de Wu, 80.3 µg, pero sale más tarde y con un máximo menor |
+| Serie compacta: $A/(1+Da)$ | se usa $A_{ef} = A_p/(1+Da)$ directamente en el flujo másico | sale menos gas; la tercera lectura muestra la masa en tránsito que la fórmula no cuenta |
+| Paralelo: $1/\tau = 1/\tau_{quim} + 1/\tau_{trans}$ | la fórmula del profesor Coral con $\tau_{cin} = \tau_{trans}$: se suman las frecuencias | la curva no se apaga aunque la reacción se detenga; la tercera lectura muestra la masa retirada sin reacción |
+
+*Botones "Difusión del monómero, $D_v$".* $D_v$ es el coeficiente de difusión del tetrafluoroetileno en el PTFE fundido, en m²/s: mide qué tan rápido el monómero atraviesa la piel para salir, y fija $\tau_{trans} = \delta^2/D_v$.
+
+| Botón | $\tau_{trans}$ en la piel | Da | Régimen |
+|---|---|---|---|
+| 10⁻⁸ muy rápida | 11.5 ns | 0.16 | control químico: igual que Wu |
+| 10⁻⁹ rápida | 0.115 µs | 1.6 | mixto: pequeño retraso |
+| 10⁻¹⁰ lenta | 1.15 µs | 16 | control por transporte: el monómero se acumula y sale tarde |
+| 10⁻¹¹ muy lenta | 11.5 µs | 160 | la piel se sobresatura; 31 de 80 µg quedan atrapados al resolidificarse |
+
+*Lecturas y tiempo.* Bajo la figura se leen el tiempo, la masa liberada hasta ese instante frente a la de Wu, y un tercer dato que depende del camino: $j_m$ en serie, la masa sin contar en la forma compacta y la masa sin reacción en paralelo. El botón detiene la animación y el control deslizante recorre el tiempo.
+
+*Un recorrido sugerido.* Con el camino en serie, $D_v$ = 10⁻⁸ m²/s reproduce a Wu; al bajar a 10⁻¹⁰ m²/s la curva se aplana y el indicador sube; con 10⁻¹¹ m²/s aparecen las burbujas y queda masa atrapada, que sería la ablación tardía que Wu no predice. Con el camino en paralelo y 10⁻⁹ m²/s, la masa crece sin límite. El valor de $D_v$ decide si el supuesto de Wu es válido o si aparecen masa atrapada y ablación tardía, y es el dato que falta medir (P-5).
+
 #### Valores, estado e interpretación
 
 | $D_v$ [m²/s] | $\tau_{trans}$ | Da | $j_m$ máximo [kg/(m²·s)] | mitad de la masa | liberada antes de resolidificar | atrapada | $\rho_v/\rho_a$ máximo | paralelo |
