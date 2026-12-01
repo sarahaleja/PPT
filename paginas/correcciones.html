@@ -213,6 +213,13 @@ h3, .res h4, .nota h4 { font-family: var(--font-texto); font-weight: bold; }
 .res li, .nota li { line-height: 1.75; }
 .res ol, .nota ol, .res ul, .nota ul { gap: 14px; }
 .res li mjx-container, .nota li mjx-container { margin: 4px 2px; }
+/* ---- Equilibrio de columnas en toda la página ---- */
+@media (min-width: 781px) {
+  .colcab, .fila, .resultado { grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); }
+  .fila { align-items: start; }
+  .fila > .res { position: sticky; top: 12px; }
+  .fila > .nota { align-self: stretch; }
+}
 </style>
 </head>
 <body>
