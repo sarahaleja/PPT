@@ -24,3 +24,7 @@ No verificada (Paso 10). Depende de leer Gatsonis como imagen (ver `contexto/fue
 ## P-3. Fichas bibliográficas
 
 Crear `bibliografia/fichas/` (plan, condición C-2), empezando por Wu y Gatsonis.
+
+## P-4. Medición real de tokens de las cuatro pruebas comparativas
+
+Procedimiento en `contexto/pruebas_comparativas.md`. Requiere ejecutar las tareas con `claude -p --output-format json` en ambas ramas; no se hizo en la sesión de la reorganización por falta de contexto.
